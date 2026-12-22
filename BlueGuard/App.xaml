@@ -8,9 +8,15 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <!-- Other merged dictionaries here -->
             </ResourceDictionary.MergedDictionaries>
-            <!-- Other app resources here -->
+            <!-- BlueGuard's own blue, whatever accent colour Windows uses (the Windows default blue ramp). -->
+            <Color x:Key="SystemAccentColor">#0078D4</Color>
+            <Color x:Key="SystemAccentColorLight1">#0093F9</Color>
+            <Color x:Key="SystemAccentColorLight2">#60CDFF</Color>
+            <Color x:Key="SystemAccentColorLight3">#99EBFF</Color>
+            <Color x:Key="SystemAccentColorDark1">#005FB8</Color>
+            <Color x:Key="SystemAccentColorDark2">#003D92</Color>
+            <Color x:Key="SystemAccentColorDark3">#001968</Color>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

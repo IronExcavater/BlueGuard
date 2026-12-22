@@ -1,10 +1,15 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using BlueGuard.Core.Protection;
 using BlueGuard.Resources;
+using BlueGuard.Views;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace BlueGuard.Tray;
@@ -12,44 +17,91 @@ namespace BlueGuard.Tray;
 internal sealed class TrayService : IDisposable
 {
     // SecondWindow ignores MenuFlyoutPresenterStyle, so width has to be set per item.
-    private const double MenuItemMinWidth = 200;
-
-    // IconSource converts via System.Drawing.Icon — .ico only, no PNG.
-    private static readonly Uri IconOnUri = new("ms-appx:///Assets/ToggleOn.ico");
-    private static readonly Uri IconOffUri = new("ms-appx:///Assets/ToggleOff.ico");
+    private const double MenuItemMinWidth = 220;
 
     private readonly TaskbarIcon _icon;
 
-    public MenuToggle Protection { get; }
-    public MenuToggle Startup { get; }
-    public MenuToggle ReopenAfterToggle { get; }
+    // Pause offers the same lengths as the window; once anything is paused it becomes Resume.
+    private readonly MenuFlyoutSubItem _pause = new()
+    {
+        Text = Strings.SettingsPauseButton,
+        Icon = new FontIcon { Glyph = "\uF8AE" },
+        MinWidth = MenuItemMinWidth,
+    };
+    private readonly MenuFlyoutItem _resume = new()
+    {
+        Text = Strings.TrayMenuResume,
+        // The accent play icon marks it as the thing to do while paused; ThemeResource keeps it right across themes.
+        Icon = (IconElement)XamlReader.Load("""
+            <FontIcon xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Glyph="&#xF5B0;"
+                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            """),
+        MinWidth = MenuItemMinWidth,
+    };
+    private readonly MenuFlyoutSeparator _pauseSeparator = Separator();
+    private string? _statusIcon;
 
+    public MenuToggle Protection { get; }
+    public MenuToggle Bluetooth { get; }
+    public MenuToggle WiFi { get; }
+    public MenuToggle Startup { get; }
+    public MenuToggle KeepOpen { get; }
+
+    public event EventHandler<TimeSpan>? PauseRequested;
+    public event EventHandler? ResumeRequested;
+    public event EventHandler? ToggleProtectionRequested;
+    public event EventHandler? SettingsRequested;
     public event EventHandler? ExitRequested;
 
     public TrayService()
     {
-        Protection = new MenuToggle(Strings.TrayMenuProtection, MenuItemMinWidth);
-        Startup = new MenuToggle(Strings.TrayMenuStartup, MenuItemMinWidth);
-        ReopenAfterToggle = new MenuToggle(Strings.TrayMenuReopenAfterToggle, MenuItemMinWidth);
+        Protection = new MenuToggle(Strings.TrayMenuProtection, MenuItemMinWidth, "\uEA18");
+        Bluetooth = new MenuToggle(Strings.RadioBluetooth, MenuItemMinWidth, "\uE7F6");
+        WiFi = new MenuToggle(Strings.RadioWiFi, MenuItemMinWidth, "\uE701", "\uEB5E");
+        Startup = new MenuToggle(Strings.TrayMenuStartup, MenuItemMinWidth, "\uE7E8");
+        KeepOpen = new MenuToggle(Strings.TrayMenuReopenAfterToggle, MenuItemMinWidth, "\uE718", "\uE77A");
 
-        Protection.Toggled += (_, enabled) => UpdateTrayIcon(enabled);
+        foreach (var (duration, text) in SettingsWindow.PauseOptions)
+        {
+            var option = new MenuFlyoutItem { Text = text() };
+            option.Click += (_, _) => PauseRequested?.Invoke(this, duration);
+            _pause.Items.Add(option);
+        }
+        _resume.Click += (_, _) => ResumeRequested?.Invoke(this, EventArgs.Empty);
 
+        // Items that open a window or exit close the menu even when toggles keep it open.
+        var openSettings = Item("\uE8A7", Strings.TrayMenuOpenSettings);
+        openSettings.Click += (_, _) =>
+        {
+            _icon!.CloseContextMenu();
+            SettingsRequested?.Invoke(this, EventArgs.Empty);
+        };
         var settings = new MenuFlyoutSubItem
         {
             Text = Strings.TrayMenuSettings,
+            Icon = new FontIcon { Glyph = "\uE713" },
             MinWidth = MenuItemMinWidth,
-            Items = { ReopenAfterToggle.Item },
+            Items = { Startup.Item, KeepOpen.Item, Separator(), openSettings },
         };
+        // Toggles never close the menu on their own (see MenuToggle), so it's closed here unless it should stay.
+        foreach (var toggle in new[] { Protection, Bluetooth, WiFi, Startup, KeepOpen })
+            toggle.Toggled += (_, _) =>
+            {
+                if (!KeepOpen.IsChecked) _icon!.CloseContextMenu();
+            };
 
-        var exit = new MenuFlyoutItem { Text = Strings.TrayMenuExit, MinWidth = MenuItemMinWidth };
+        var exit = Item("\uE7E8", Strings.TrayMenuExit);
         exit.Click += (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty);
-
-        // Without this, the separator's touch margin can eat clicks meant for the item above it.
-        var separator = new MenuFlyoutSeparator { IsHitTestVisible = false };
 
         var flyout = new MenuFlyout
         {
-            Items = { Protection.Item, Startup.Item, settings, separator, exit },
+            Items =
+            {
+                // Pause or resume first, then what's protected (each with its status), how the app behaves, the way out.
+                _pause, _resume, _pauseSeparator,
+                Protection.Item, Bluetooth.Item, WiFi.Item, Separator(),
+                settings, exit,
+            },
         };
 
         _icon = new TaskbarIcon
@@ -59,27 +111,66 @@ internal sealed class TrayService : IDisposable
             MenuActivation = PopupActivationMode.LeftOrRightClick,
             ContextMenuMode = ContextMenuMode.SecondWindow,
             ContextFlyout = flyout,
+            // Middle-click flips protection without opening the menu.
+            MiddleClickCommand = MiddleClick(),
         };
+    }
+
+    public void Create() => _icon.ForceCreate();
+
+    public void Update(UiState state)
+    {
+        Protection.IsChecked = state.ProtectionOn;
+        Bluetooth.IsChecked = state.Bluetooth.Enabled;
+        WiFi.IsChecked = state.WiFi.Enabled;
+        Bluetooth.Item.IsEnabled = WiFi.Item.IsEnabled = state.ProtectionOn;
+        Startup.IsChecked = state.Startup;
+        KeepOpen.IsChecked = state.ReopenAfterToggle;
+
+        // A radio's status sits under its switch; "Protected" is what the switch already says.
+        Bluetooth.Status = Detail(state.Bluetooth);
+        WiFi.Status = Detail(state.WiFi);
+        Protection.Hint = state.Shortcut;
+
+        var guarded = state.Radios.Where(r => r.IsGuarded).ToList();
+        IEnumerable<string> lines = guarded.Count == 0 ? [Strings.StatusOff] : guarded.Select(r => Strings.StatusLine(r.Name, r.Summary));
+        _icon.ToolTipText = string.Join('\n', lines.Prepend(Strings.AppName));
+
+        _pause.Visibility = guarded.Count > 0 && !state.AnyPaused ? Visibility.Visible : Visibility.Collapsed;
+        _resume.Visibility = state.AnyPaused ? Visibility.Visible : Visibility.Collapsed;
+        _pauseSeparator.Visibility = guarded.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         // CloseContextMenuOnItemClick (2.5.0-beta.1) replaces our old close-then-reopen hack —
         // false just cancels the close, so "stay open" needs no window handles or timing tricks.
-        ReopenAfterToggle.Toggled += (_, enabled) => _icon.CloseContextMenuOnItemClick = !enabled;
+        _icon.CloseContextMenuOnItemClick = !state.ReopenAfterToggle;
+
+        // IconSource converts via System.Drawing.Icon — .ico only, no PNG.
+        if (_statusIcon != state.StatusIcon)
+        {
+            _statusIcon = state.StatusIcon;
+            _icon.IconSource = new BitmapImage(new Uri($"ms-appx:///Assets/Status/{_statusIcon}.ico"));
+        }
     }
 
-    public void Create()
+    private static string Detail(RadioUi radio) =>
+        radio.Status is ProtectionStatus.Active or ProtectionStatus.Off ? "" : radio.Summary;
+
+    private XamlUICommand MiddleClick()
     {
-        _icon.CloseContextMenuOnItemClick = !ReopenAfterToggle.IsChecked;
-        _icon.ForceCreate();
+        var command = new XamlUICommand();
+        command.ExecuteRequested += (_, _) => ToggleProtectionRequested?.Invoke(this, EventArgs.Empty);
+        return command;
     }
 
-    public void SetProtectionEnabled(bool enabled)
+    private static MenuFlyoutItem Item(string glyph, string text) => new()
     {
-        Protection.IsChecked = enabled;
-        UpdateTrayIcon(enabled);
-    }
+        Text = text,
+        Icon = new FontIcon { Glyph = glyph },
+        MinWidth = MenuItemMinWidth,
+    };
 
-    private void UpdateTrayIcon(bool enabled) =>
-        _icon.IconSource = new BitmapImage(enabled ? IconOnUri : IconOffUri);
+    // Without IsHitTestVisible = false, the separator's touch margin can eat clicks meant for the item above it.
+    private static MenuFlyoutSeparator Separator() => new() { IsHitTestVisible = false };
 
     public void Dispose() => _icon.Dispose();
 }

@@ -1,78 +1,247 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
-using BlueGuard.Bluetooth;
-using BlueGuard.Core.Bluetooth;
+using BlueGuard.Core.Protection;
 using BlueGuard.Core.Settings;
 using BlueGuard.Core.Startup;
 using BlueGuard.Notifications;
+using BlueGuard.Protection;
+using BlueGuard.Resources;
 using BlueGuard.Settings;
 using BlueGuard.Startup;
 using BlueGuard.Tray;
-using BlueGuard.Windows;
+using BlueGuard.Views;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.Windows.AppLifecycle;
 
 namespace BlueGuard;
 
 public partial class App : Application
 {
+    private static readonly TimeSpan PauseDuration = TimeSpan.FromHours(1);
+
     private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
+    private readonly NotificationService _notifications = new();
 
     private HostWindow? _host;
-    private NotificationService? _notifications;
-    private ProtectionNotificationHandler? _protectionNotifications;
+    private SettingsWindow? _window;
     private AppSettings _settings = null!;
     private IProtectionService _protection = null!;
     private IStartupService _startup = null!;
     private TrayService _tray = null!;
+    private bool _startupEnabled;
+    private bool _hotkeyAvailable;
 
     public App() => InitializeComponent();
 
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         _settings = new AppSettings(new LocalSettingsStore());
-        _protection = new ProtectionService();
+        _protection = new ProtectionService(_settings);
         _startup = new StartupService();
         _tray = new TrayService();
 
         _host = new HostWindow();
         _host.Activate();
 
-        _notifications = new NotificationService();
-        _protectionNotifications = new ProtectionNotificationHandler(_protection, _tray, _settings, _dispatcher, _notifications);
+        _protection.Changed += (_, _) => _dispatcher.TryEnqueue(SyncUi);
+        _protection.Restored += OnRestored;
 
-        _tray.Protection.Toggled += OnProtectionToggled;
-        _tray.Startup.Toggled += OnStartupToggled;
-        _tray.ReopenAfterToggle.Toggled += (_, enabled) => _settings.ReopenAfterToggle = enabled;
-        _tray.ExitRequested += OnExitRequested;
+        _tray.Protection.Toggled += (_, on) => SetProtection(on);
+        _tray.Bluetooth.Toggled += (_, on) => SetRadio(RadioType.Bluetooth, on);
+        _tray.WiFi.Toggled += (_, on) => SetRadio(RadioType.WiFi, on);
+        _tray.Startup.Toggled += (_, on) => SetStartup(on);
+        _tray.KeepOpen.Toggled += (_, on) => { _settings.ReopenAfterToggle = on; SyncUi(); };
+        _tray.PauseRequested += (_, duration) => PauseAll(duration);
+        _tray.ResumeRequested += (_, _) => ResumeAll();
+        _tray.ToggleProtectionRequested += (_, _) => SetProtection(!_settings.ProtectionEnabled);
+        _tray.SettingsRequested += (_, _) => ShowSettings();
+        _tray.ExitRequested += (_, _) => ExitApp();
 
-        _tray.Startup.IsChecked = await _startup.IsEnabledAsync();
-        _tray.ReopenAfterToggle.IsChecked = _settings.ReopenAfterToggle;
-        _tray.SetProtectionEnabled(_settings.ProtectionEnabled);
+        ApplyHotkey();
+        _startupEnabled = await _startup.IsEnabledAsync();
+        SyncUi();
         _tray.Create();
+
+        // Later launches are redirected here by Program.Main. Sign-in launches stay in the tray.
+        var instance = AppInstance.GetCurrent();
+        instance.Activated += (_, _) => _dispatcher.TryEnqueue(ShowSettings);
+        if (instance.GetActivatedEventArgs().Kind != ExtendedActivationKind.StartupTask)
+            ShowSettings();
 
         if (_settings.ProtectionEnabled)
             await _protection.StartAsync();
     }
 
-    private async void OnProtectionToggled(object? sender, bool enabled)
+    private async void SetProtection(bool on)
     {
-        _settings.ProtectionEnabled = enabled;
-        if (enabled) await _protection.StartAsync();
+        _settings.ProtectionEnabled = on;
+        if (on) await _protection.StartAsync();
         else await _protection.StopAsync();
     }
 
-    private async void OnStartupToggled(object? sender, bool enabled)
+    private async void SetStartup(bool on)
     {
-        if (!await _startup.SetEnabledAsync(enabled))
-            _tray.Startup.IsChecked = !enabled;
-        else
-            _settings.LaunchAtStartup = enabled;
+        if (await _startup.SetEnabledAsync(on))
+            _settings.LaunchAtStartup = on;
+        _startupEnabled = await _startup.IsEnabledAsync();
+        SyncUi();
     }
 
-    private void OnExitRequested(object? sender, EventArgs e)
+    private async void SetRadio(RadioType radio, bool on)
     {
+        if (radio == RadioType.Bluetooth) _settings.ProtectBluetooth = on;
+        else _settings.ProtectWiFi = on;
+        await _protection.SetRadioEnabledAsync(radio, on);
+        SyncUi();
+    }
+
+    // The tray pauses or resumes every guarded radio at once; the window does one at a time.
+    private void PauseAll(TimeSpan duration)
+    {
+        foreach (var radio in Enum.GetValues<RadioType>().Where(r => _protection.GetStatus(r) == ProtectionStatus.Active))
+            _protection.Pause(radio, duration);
+    }
+
+    private void ResumeAll()
+    {
+        foreach (var radio in Enum.GetValues<RadioType>())
+            _protection.Resume(radio);
+    }
+
+    private void ApplyHotkey()
+    {
+        _hotkeyAvailable = true;
+        if (!_settings.HotkeyEnabled)
+        {
+            GlobalHotkey.Unregister();
+            return;
+        }
+        _hotkeyAvailable = GlobalHotkey.Register(WinRT.Interop.WindowNative.GetWindowHandle(_host), () =>
+        {
+            // Nothing on screen changes much when the tray is hidden, so the shortcut says what it did.
+            SetProtection(!_settings.ProtectionEnabled);
+            _notifications.ShowBrief(_settings.ProtectionEnabled ? Strings.StatusOn : Strings.StatusOff);
+        });
+    }
+
+    private void ShowSettings()
+    {
+        if (_window is null)
+        {
+            _window = new SettingsWindow();
+            _window.ProtectionToggled += (_, on) => SetProtection(on);
+            _window.RadioToggled += (_, e) => SetRadio(e.Radio, e.On);
+            _window.PauseRequested += (_, e) => _protection.Pause(e.Radio, e.Duration);
+            _window.ResumeRequested += (_, radio) => _protection.Resume(radio);
+            _window.AirplaneToggled += (_, on) => { _settings.RespectAirplaneMode = on; SyncUi(); };
+            _window.NotifyToggled += (_, on) => { _settings.NotifyOnRestore = on; SyncUi(); };
+            _window.ExitRequested += (_, _) => ExitApp();
+            _window.StartupToggled += (_, on) => SetStartup(on);
+            _window.ReopenToggled += (_, on) => { _settings.ReopenAfterToggle = on; SyncUi(); };
+            _window.HotkeyToggled += (_, on) => { _settings.HotkeyEnabled = on; ApplyHotkey(); SyncUi(); };
+            _window.Closed += (_, _) => _window = null;
+        }
+
+        SyncUi();
+        _window.Activate();
+#if DEBUG
+        _ = CaptureStoreScreenshotsAsync(_window);
+#endif
+    }
+
+#if DEBUG
+    // Creating LocalState\capture makes the next settings window render Store screenshots into it.
+    private async Task CaptureStoreScreenshotsAsync(SettingsWindow window)
+    {
+        if (await global::Windows.Storage.ApplicationData.Current.LocalFolder.TryGetItemAsync("capture")
+            is not global::Windows.Storage.StorageFolder folder) return;
+
+        await Task.Delay(1500);
+        var wifi = new RadioUi(RadioType.WiFi, true, ProtectionStatus.Active, null);
+        UiState Sample(RadioUi bluetooth) => new(true, bluetooth, wifi,
+            RespectAirplaneMode: true, NotifyOnRestore: true, Startup: true, ReopenAfterToggle: true,
+            HotkeyEnabled: true, Shortcut: GlobalHotkey.Keys, HotkeyAvailable: true);
+
+        var active = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Active, null));
+        var paused = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Paused, DateTimeOffset.Now.AddHours(1)));
+        await window.CaptureAsync(folder, "active-dark", active, ElementTheme.Dark);
+        await window.CaptureAsync(folder, "active-light", active, ElementTheme.Light);
+        await window.CaptureAsync(folder, "paused-dark", paused, ElementTheme.Dark);
+        await window.CaptureAsync(folder, "paused-light", paused, ElementTheme.Light);
+        await folder.CreateFileAsync("done");
+        window.Close();
+    }
+#endif
+
+    // One place pushes state to the tray and the window, so neither can drift from the other.
+    private void SyncUi()
+    {
+        var state = new UiState(
+            ProtectionOn: _protection.IsEnabled || _settings.ProtectionEnabled,
+            Bluetooth: Radio(RadioType.Bluetooth, _settings.ProtectBluetooth),
+            WiFi: Radio(RadioType.WiFi, _settings.ProtectWiFi),
+            RespectAirplaneMode: _settings.RespectAirplaneMode,
+            NotifyOnRestore: _settings.NotifyOnRestore,
+            Startup: _startupEnabled,
+            ReopenAfterToggle: _settings.ReopenAfterToggle,
+            HotkeyEnabled: _settings.HotkeyEnabled,
+            Shortcut: _settings.HotkeyEnabled && _hotkeyAvailable ? GlobalHotkey.Keys : "",
+            HotkeyAvailable: _hotkeyAvailable);
+
+        _tray.Update(state);
+        _window?.Update(state);
+    }
+
+    private RadioUi Radio(RadioType radio, bool enabled) =>
+        new(radio, enabled, _protection.GetStatus(radio), _protection.PausedUntil(radio));
+
+    private static string RadioName(RadioType radio) =>
+        radio == RadioType.Bluetooth ? Strings.RadioBluetooth : Strings.RadioWiFi;
+
+    // Raised on a background thread; toast callbacks also arrive on one.
+    private void OnRestored(object? sender, RadioRestoredEventArgs e)
+    {
+        var name = RadioName(e.Radio);
+        void OnToast(string argument) => _dispatcher.TryEnqueue(() => HandleToast(argument, e.Radio));
+
+        if (!e.Success)
+        {
+            _notifications.Show(Strings.NotificationRestoredBodyFailed(name), OnToast);
+            return;
+        }
+
+        // Failures always notify; successes only if the user wants to hear about them.
+        if (!_settings.NotifyOnRestore) return;
+        _notifications.Show(Strings.NotificationRestoredBody(name), OnToast,
+            (Strings.TrayMenuPause, NotificationService.PauseArgument),
+            (Strings.NotificationRestoredActionTurnOff, NotificationService.TurnOffArgument));
+    }
+
+    private async void HandleToast(string argument, RadioType radio)
+    {
+        switch (argument)
+        {
+            case NotificationService.PauseArgument:
+                _protection.Pause(radio, PauseDuration);
+                break;
+            case NotificationService.TurnOffArgument:
+                if (radio == RadioType.Bluetooth) _settings.ProtectBluetooth = false;
+                else _settings.ProtectWiFi = false;
+                await _protection.TurnOffAsync(radio);
+                SyncUi();
+                break;
+            default:
+                ShowSettings();
+                break;
+        }
+    }
+
+    private void ExitApp()
+    {
+        _window?.Close();
+        GlobalHotkey.Unregister();
         _tray.Dispose();
         Exit();
     }

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BlueGuard</value>
+  </data>
+  <data name="TrayMenuProtection" xml:space="preserve">
+    <value>Proteção</value>
+  </data>
+  <data name="TrayMenuStartup" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="TrayMenuReopenAfterToggle" xml:space="preserve">
+    <value>Manter o menu da bandeja aberto</value>
+  </data>
+  <data name="TrayMenuPause" xml:space="preserve">
+    <value>Pausar por 1 hora</value>
+  </data>
+  <data name="TrayMenuResume" xml:space="preserve">
+    <value>Retomar proteção</value>
+  </data>
+  <data name="StatusProtected" xml:space="preserve">
+    <value>Protegido</value>
+  </data>
+  <data name="StatusPaused" xml:space="preserve">
+    <value>Pausado até {0}</value>
+  </data>
+  <data name="StatusNoAdapter" xml:space="preserve">
+    <value>Nenhum adaptador encontrado</value>
+  </data>
+  <data name="StatusAccessDenied" xml:space="preserve">
+    <value>O acesso aos rádios está bloqueado</value>
+  </data>
+  <data name="StatusOff" xml:space="preserve">
+    <value>A proteção está desativada</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NotificationRestoredBody" xml:space="preserve">
+    <value>{0} foi desligado e restaurado automaticamente.</value>
+  </data>
+  <data name="NotificationRestoredBodyFailed" xml:space="preserve">
+    <value>{0} foi desligado e não pôde ser restaurado automaticamente.</value>
+  </data>
+  <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
+    <value>Desligar mesmo assim</value>
+  </data>
+  <data name="SettingsProtectionDescription" xml:space="preserve">
+    <value>Liga os rádios novamente sempre que forem desligados.</value>
+  </data>
+  <data name="SettingsRadioDescription" xml:space="preserve">
+    <value>Liga o {0} novamente sempre que ele for desligado.</value>
+  </data>
+  <data name="SettingsNoAdapterDescription" xml:space="preserve">
+    <value>Nenhum adaptador encontrado. A proteção começa assim que um for conectado.</value>
+  </data>
+  <data name="SettingsAirplaneHeader" xml:space="preserve">
+    <value>Respeitar o modo avião</value>
+  </data>
+  <data name="SettingsAirplaneDescription" xml:space="preserve">
+    <value>Mantém os rádios desligados enquanto o modo avião estiver ativado.</value>
+  </data>
+  <data name="SettingsStartupDescription" xml:space="preserve">
+    <value>Inicia o BlueGuard na área de notificação ao entrar no Windows.</value>
+  </data>
+  <data name="SettingsAccessDeniedDescription" xml:space="preserve">
+    <value>Permita que o BlueGuard controle os rádios nas configurações de privacidade do Windows.</value>
+  </data>
+  <data name="SettingsOpenPrivacySettings" xml:space="preserve">
+    <value>Abrir configurações</value>
+  </data>
+  <data name="SettingsPauseButton" xml:space="preserve">
+    <value>Pausar proteção</value>
+  </data>
+  <data name="PauseFor15Minutes" xml:space="preserve">
+    <value>Por 15 minutos</value>
+  </data>
+  <data name="PauseFor1Hour" xml:space="preserve">
+    <value>Por 1 hora</value>
+  </data>
+  <data name="PauseFor4Hours" xml:space="preserve">
+    <value>Por 4 horas</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="AboutSourceCode" xml:space="preserve">
+    <value>Código-fonte</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>Relatar um problema</value>
+  </data>
+  <data name="RadioBluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="RadioWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="SettingsReopenDescription" xml:space="preserve">
+    <value>O menu continua aberto depois de clicar em uma opção, para você alterar várias seguidas.</value>
+  </data>
+  <data name="SettingsNotifyHeader" xml:space="preserve">
+    <value>Notificar ao restaurar</value>
+  </data>
+  <data name="SettingsNotifyDescription" xml:space="preserve">
+    <value>Mostra uma notificação sempre que um rádio é religado. Falhas são sempre mostradas.</value>
+  </data>
+  <data name="StatusPausedShort" xml:space="preserve">
+    <value>Pausado</value>
+  </data>
+  <data name="StatusAttention" xml:space="preserve">
+    <value>Requer atenção</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>Configurações de Bluetooth</value>
+  </data>
+  <data name="OpenWiFiSettings" xml:space="preserve">
+    <value>Configurações de Wi-Fi</value>
+  </data>
+  <data name="SectionRadios" xml:space="preserve">
+    <value>Rádios</value>
+  </data>
+  <data name="SectionBehavior" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="SectionStartup" xml:space="preserve">
+    <value>Inicialização e bandeja</value>
+  </data>
+  <data name="TrayMenuOpenSettings" xml:space="preserve">
+    <value>Todas as configurações…</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>Ativado</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="PauseUntilResumed" xml:space="preserve">
+    <value>Até eu retomar</value>
+  </data>
+  <data name="StatusPausedIndefinitely" xml:space="preserve">
+    <value>Pausado até você retomar</value>
+  </data>
+  <data name="SettingsHotkeyHeader" xml:space="preserve">
+    <value>Atalho de teclado</value>
+  </data>
+  <data name="SettingsHotkeyDescription" xml:space="preserve">
+    <value>Pressione {0} em qualquer lugar para ativar ou desativar a proteção.</value>
+  </data>
+  <data name="SettingsHotkeyInUse" xml:space="preserve">
+    <value>{0} já está sendo usado por outro aplicativo.</value>
+  </data>
+  <data name="StatusOn" xml:space="preserve">
+    <value>A proteção está ativada</value>
+  </data>
+</root>

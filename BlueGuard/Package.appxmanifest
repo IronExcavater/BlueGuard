@@ -16,7 +16,7 @@
   <Properties>
     <DisplayName>BlueGuard</DisplayName>
     <PublisherDisplayName>Niclas Rogulski</PublisherDisplayName>
-    <Logo>Assets\StoreLogo.png</Logo>
+    <Logo>Assets\Logo\StoreLogo.png</Logo>
   </Properties>
 
   <Dependencies>
@@ -35,10 +35,10 @@
         DisplayName="BlueGuard"
         Description="Keep your Bluetooth always on. BlueGuard monitors and automatically restores Bluetooth when it gets disabled."
         BackgroundColor="transparent"
-        Square150x150Logo="Assets\Square150x150Logo.png"
-        Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" />
-        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+        Square150x150Logo="Assets\Logo\Square150x150Logo.png"
+        Square44x44Logo="Assets\Logo\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Logo\Wide310x150Logo.png" Square71x71Logo="Assets\Logo\Square71x71Logo.png" />
+        <uap:SplashScreen Image="Assets\Logo\SplashScreen.png" />
       </uap:VisualElements>
       <Extensions>
         <desktop:Extension Category="windows.startupTask" Executable="BlueGuard.exe" EntryPoint="Windows.FullTrustApplication">

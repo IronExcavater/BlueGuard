@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Globalization;
 using Windows.ApplicationModel.Resources;
 
 namespace BlueGuard.Resources;
@@ -19,9 +20,64 @@ internal static class Strings
     internal static string TrayMenuStartup => Loader.GetString(nameof(TrayMenuStartup));
     internal static string TrayMenuExit => Loader.GetString(nameof(TrayMenuExit));
     internal static string TrayMenuSettings => Loader.GetString(nameof(TrayMenuSettings));
+    internal static string TrayMenuOpenSettings => Loader.GetString(nameof(TrayMenuOpenSettings));
+    internal static string StateOn => Loader.GetString(nameof(StateOn));
+    internal static string StateOff => Loader.GetString(nameof(StateOff));
     internal static string TrayMenuReopenAfterToggle => Loader.GetString(nameof(TrayMenuReopenAfterToggle));
+    internal static string TrayMenuPause => Loader.GetString(nameof(TrayMenuPause));
+    internal static string TrayMenuResume => Loader.GetString(nameof(TrayMenuResume));
 
-    internal static string NotificationRestoredBody => Loader.GetString(nameof(NotificationRestoredBody));
-    internal static string NotificationRestoredBodyFailed => Loader.GetString(nameof(NotificationRestoredBodyFailed));
+    internal static string StatusProtected => Loader.GetString(nameof(StatusProtected));
+    // DateTimeOffset.MaxValue is a pause with no end.
+    internal static string StatusPaused(DateTimeOffset until) => until == DateTimeOffset.MaxValue
+        ? Loader.GetString("StatusPausedIndefinitely")
+        : Format(nameof(StatusPaused), until.ToLocalTime().ToString("t", CultureInfo.CurrentCulture));
+    internal static string StatusNoAdapter => Loader.GetString(nameof(StatusNoAdapter));
+    internal static string StatusAccessDenied => Loader.GetString(nameof(StatusAccessDenied));
+    internal static string StatusPausedShort => Loader.GetString(nameof(StatusPausedShort));
+    internal static string StatusAttention => Loader.GetString(nameof(StatusAttention));
+    internal static string StatusOff => Loader.GetString(nameof(StatusOff));
+    internal static string StatusLine(string radio, string status) => Format(nameof(StatusLine), radio, status);
+
+    internal static string NotificationRestoredBody(string radio) => Format(nameof(NotificationRestoredBody), radio);
+    internal static string NotificationRestoredBodyFailed(string radio) => Format(nameof(NotificationRestoredBodyFailed), radio);
     internal static string NotificationRestoredActionTurnOff => Loader.GetString(nameof(NotificationRestoredActionTurnOff));
+
+    internal static string SettingsProtectionDescription => Loader.GetString(nameof(SettingsProtectionDescription));
+    internal static string SettingsRadioDescription(string radio) => Format(nameof(SettingsRadioDescription), radio);
+    internal static string SettingsNoAdapterDescription => Loader.GetString(nameof(SettingsNoAdapterDescription));
+    internal static string SettingsAirplaneHeader => Loader.GetString(nameof(SettingsAirplaneHeader));
+    internal static string SettingsAirplaneDescription => Loader.GetString(nameof(SettingsAirplaneDescription));
+    internal static string SettingsNotifyHeader => Loader.GetString(nameof(SettingsNotifyHeader));
+    internal static string SettingsNotifyDescription => Loader.GetString(nameof(SettingsNotifyDescription));
+    internal static string SettingsReopenDescription => Loader.GetString(nameof(SettingsReopenDescription));
+    internal static string SettingsStartupDescription => Loader.GetString(nameof(SettingsStartupDescription));
+    internal static string SettingsAccessDeniedDescription => Loader.GetString(nameof(SettingsAccessDeniedDescription));
+    internal static string SettingsOpenPrivacySettings => Loader.GetString(nameof(SettingsOpenPrivacySettings));
+    internal static string SettingsPauseButton => Loader.GetString(nameof(SettingsPauseButton));
+    internal static string PauseFor15Minutes => Loader.GetString(nameof(PauseFor15Minutes));
+    internal static string PauseFor1Hour => Loader.GetString(nameof(PauseFor1Hour));
+    internal static string PauseFor4Hours => Loader.GetString(nameof(PauseFor4Hours));
+    internal static string PauseUntilResumed => Loader.GetString(nameof(PauseUntilResumed));
+    internal static string SettingsHotkeyHeader => Loader.GetString(nameof(SettingsHotkeyHeader));
+    internal static string SettingsHotkeyDescription(string keys) => Format(nameof(SettingsHotkeyDescription), keys);
+    internal static string SettingsHotkeyInUse(string keys) => Format(nameof(SettingsHotkeyInUse), keys);
+    internal static string StatusOn => Loader.GetString(nameof(StatusOn));
+
+    internal static string MoreOptions => Loader.GetString(nameof(MoreOptions));
+    internal static string OpenBluetoothSettings => Loader.GetString(nameof(OpenBluetoothSettings));
+    internal static string OpenWiFiSettings => Loader.GetString(nameof(OpenWiFiSettings));
+    internal static string AboutVersion(string version) => Format(nameof(AboutVersion), version);
+    internal static string AboutSourceCode => Loader.GetString(nameof(AboutSourceCode));
+    internal static string AboutReportIssue => Loader.GetString(nameof(AboutReportIssue));
+
+    internal static string RadioBluetooth => Loader.GetString(nameof(RadioBluetooth));
+    internal static string RadioWiFi => Loader.GetString(nameof(RadioWiFi));
+
+    internal static string SectionRadios => Loader.GetString(nameof(SectionRadios));
+    internal static string SectionBehavior => Loader.GetString(nameof(SectionBehavior));
+    internal static string SectionStartup => Loader.GetString(nameof(SectionStartup));
+
+    private static string Format(string key, params object[] args) =>
+        string.Format(CultureInfo.CurrentCulture, Loader.GetString(key), args);
 }

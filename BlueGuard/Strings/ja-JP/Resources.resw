@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BlueGuard</value>
+  </data>
+  <data name="TrayMenuProtection" xml:space="preserve">
+    <value>保護</value>
+  </data>
+  <data name="TrayMenuStartup" xml:space="preserve">
+    <value>Windows と同時に起動</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="TrayMenuReopenAfterToggle" xml:space="preserve">
+    <value>トレイ メニューを開いたままにする</value>
+  </data>
+  <data name="TrayMenuPause" xml:space="preserve">
+    <value>1 時間一時停止</value>
+  </data>
+  <data name="TrayMenuResume" xml:space="preserve">
+    <value>保護を再開</value>
+  </data>
+  <data name="StatusProtected" xml:space="preserve">
+    <value>保護中</value>
+  </data>
+  <data name="StatusPaused" xml:space="preserve">
+    <value>{0} まで一時停止中</value>
+  </data>
+  <data name="StatusNoAdapter" xml:space="preserve">
+    <value>アダプターが見つかりません</value>
+  </data>
+  <data name="StatusAccessDenied" xml:space="preserve">
+    <value>無線へのアクセスがブロックされています</value>
+  </data>
+  <data name="StatusOff" xml:space="preserve">
+    <value>保護はオフです</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NotificationRestoredBody" xml:space="preserve">
+    <value>{0} がオフになったため、自動的に復元しました。</value>
+  </data>
+  <data name="NotificationRestoredBodyFailed" xml:space="preserve">
+    <value>{0} がオフになりましたが、自動的に復元できませんでした。</value>
+  </data>
+  <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
+    <value>それでもオフにする</value>
+  </data>
+  <data name="SettingsProtectionDescription" xml:space="preserve">
+    <value>無線がオフになるたびに、自動的にオンに戻します。</value>
+  </data>
+  <data name="SettingsRadioDescription" xml:space="preserve">
+    <value>{0} がオフになるたびに、自動的にオンに戻します。</value>
+  </data>
+  <data name="SettingsNoAdapterDescription" xml:space="preserve">
+    <value>アダプターが見つかりません。接続されるとすぐに保護を開始します。</value>
+  </data>
+  <data name="SettingsAirplaneHeader" xml:space="preserve">
+    <value>機内モードを優先する</value>
+  </data>
+  <data name="SettingsAirplaneDescription" xml:space="preserve">
+    <value>機内モードがオンの間は無線をオフのままにします。</value>
+  </data>
+  <data name="SettingsStartupDescription" xml:space="preserve">
+    <value>サインイン時に BlueGuard を通知領域で起動します。</value>
+  </data>
+  <data name="SettingsAccessDeniedDescription" xml:space="preserve">
+    <value>Windows のプライバシー設定で、BlueGuard による無線の制御を許可してください。</value>
+  </data>
+  <data name="SettingsOpenPrivacySettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="SettingsPauseButton" xml:space="preserve">
+    <value>保護を一時停止</value>
+  </data>
+  <data name="PauseFor15Minutes" xml:space="preserve">
+    <value>15 分間</value>
+  </data>
+  <data name="PauseFor1Hour" xml:space="preserve">
+    <value>1 時間</value>
+  </data>
+  <data name="PauseFor4Hours" xml:space="preserve">
+    <value>4 時間</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="AboutSourceCode" xml:space="preserve">
+    <value>ソース コード</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="RadioBluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="RadioWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="SettingsReopenDescription" xml:space="preserve">
+    <value>オプションをクリックした後もメニューが開いたままになり、続けて複数を変更できます。</value>
+  </data>
+  <data name="SettingsNotifyHeader" xml:space="preserve">
+    <value>復元時に通知</value>
+  </data>
+  <data name="SettingsNotifyDescription" xml:space="preserve">
+    <value>無線がオンに戻るたびに通知を表示します。失敗した場合は常に表示されます。</value>
+  </data>
+  <data name="StatusPausedShort" xml:space="preserve">
+    <value>一時停止中</value>
+  </data>
+  <data name="StatusAttention" xml:space="preserve">
+    <value>対応が必要</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>Bluetooth の設定</value>
+  </data>
+  <data name="OpenWiFiSettings" xml:space="preserve">
+    <value>Wi-Fi の設定</value>
+  </data>
+  <data name="SectionRadios" xml:space="preserve">
+    <value>無線</value>
+  </data>
+  <data name="SectionBehavior" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="SectionStartup" xml:space="preserve">
+    <value>起動とトレイ</value>
+  </data>
+  <data name="TrayMenuOpenSettings" xml:space="preserve">
+    <value>すべての設定…</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="PauseUntilResumed" xml:space="preserve">
+    <value>再開するまで</value>
+  </data>
+  <data name="StatusPausedIndefinitely" xml:space="preserve">
+    <value>再開するまで一時停止中</value>
+  </data>
+  <data name="SettingsHotkeyHeader" xml:space="preserve">
+    <value>キーボード ショートカット</value>
+  </data>
+  <data name="SettingsHotkeyDescription" xml:space="preserve">
+    <value>どこでも {0} を押すと、保護のオンとオフを切り替えられます。</value>
+  </data>
+  <data name="SettingsHotkeyInUse" xml:space="preserve">
+    <value>{0} は別のアプリで既に使用されています。</value>
+  </data>
+  <data name="StatusOn" xml:space="preserve">
+    <value>保護はオンです</value>
+  </data>
+</root>

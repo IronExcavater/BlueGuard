@@ -14,18 +14,15 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Program.cs supplies Main, for single-instance redirection. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Content Include="Assets\SplashScreen.png" />
-    <Content Include="Assets\Square150x150Logo.png" />
-    <Content Include="Assets\Square71x71Logo.png" />
-    <Content Include="Assets\Square44x44Logo.png" />
-    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
-    <Content Include="Assets\StoreLogo.png" />
-    <Content Include="Assets\Wide310x150Logo.png" />
-    <Content Include="Assets\ToggleOn.ico" />
-    <Content Include="Assets\ToggleOff.ico" />
-    <Content Include="Notifications\Templates\*.xml" />
+    <Content Include="Assets\Logo\**" />
+    <Content Include="Assets\Status\**" />
+    <!-- Sources for build/render_assets.py; the SDK would otherwise package the SVGs as content. -->
+    <Content Remove="Assets\Source\**" />
+    <None Remove="Assets\Source\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -43,7 +40,15 @@
   <ItemGroup>
     <PackageReference Include="H.NotifyIcon.WinUI" Version="2.5.0-beta.1" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.1839" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.1.3" />
+    <!-- The Windows App SDK's parts, without the AI, ML and Widgets ones the metapackage adds: BlueGuard
+         uses none of them, and they made the package twice the size. Keep the versions in step with
+         the Microsoft.WindowsAppSDK 2.1.3 metapackage they come from. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.Base" Version="2.0.4" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.0.21" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.0.13" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.1.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.1.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.1.3" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BlueGuard.Core\BlueGuard.Core.csproj" />

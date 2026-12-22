@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BlueGuard</value>
+  </data>
+  <data name="TrayMenuProtection" xml:space="preserve">
+    <value>保护</value>
+  </data>
+  <data name="TrayMenuStartup" xml:space="preserve">
+    <value>随 Windows 启动</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="TrayMenuReopenAfterToggle" xml:space="preserve">
+    <value>保持托盘菜单打开</value>
+  </data>
+  <data name="TrayMenuPause" xml:space="preserve">
+    <value>暂停 1 小时</value>
+  </data>
+  <data name="TrayMenuResume" xml:space="preserve">
+    <value>恢复保护</value>
+  </data>
+  <data name="StatusProtected" xml:space="preserve">
+    <value>已受保护</value>
+  </data>
+  <data name="StatusPaused" xml:space="preserve">
+    <value>已暂停至 {0}</value>
+  </data>
+  <data name="StatusNoAdapter" xml:space="preserve">
+    <value>未找到适配器</value>
+  </data>
+  <data name="StatusAccessDenied" xml:space="preserve">
+    <value>无线电访问已被阻止</value>
+  </data>
+  <data name="StatusOff" xml:space="preserve">
+    <value>保护已关闭</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="NotificationRestoredBody" xml:space="preserve">
+    <value>{0} 已被关闭，并已自动恢复。</value>
+  </data>
+  <data name="NotificationRestoredBodyFailed" xml:space="preserve">
+    <value>{0} 已被关闭，无法自动恢复。</value>
+  </data>
+  <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
+    <value>仍然关闭</value>
+  </data>
+  <data name="SettingsProtectionDescription" xml:space="preserve">
+    <value>无线电被关闭时立即重新打开。</value>
+  </data>
+  <data name="SettingsRadioDescription" xml:space="preserve">
+    <value>{0} 被关闭时立即重新打开。</value>
+  </data>
+  <data name="SettingsNoAdapterDescription" xml:space="preserve">
+    <value>未找到适配器。连接后将立即开始保护。</value>
+  </data>
+  <data name="SettingsAirplaneHeader" xml:space="preserve">
+    <value>遵从飞行模式</value>
+  </data>
+  <data name="SettingsAirplaneDescription" xml:space="preserve">
+    <value>飞行模式开启时保持无线电关闭。</value>
+  </data>
+  <data name="SettingsStartupDescription" xml:space="preserve">
+    <value>登录时在通知区域启动 BlueGuard。</value>
+  </data>
+  <data name="SettingsAccessDeniedDescription" xml:space="preserve">
+    <value>请在 Windows 隐私设置中允许 BlueGuard 控制无线电。</value>
+  </data>
+  <data name="SettingsOpenPrivacySettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="SettingsPauseButton" xml:space="preserve">
+    <value>暂停保护</value>
+  </data>
+  <data name="PauseFor15Minutes" xml:space="preserve">
+    <value>15 分钟</value>
+  </data>
+  <data name="PauseFor1Hour" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="PauseFor4Hours" xml:space="preserve">
+    <value>4 小时</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="AboutSourceCode" xml:space="preserve">
+    <value>源代码</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="RadioBluetooth" xml:space="preserve">
+    <value>蓝牙</value>
+  </data>
+  <data name="RadioWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="SettingsReopenDescription" xml:space="preserve">
+    <value>单击选项后菜单保持打开，便于连续更改多项。</value>
+  </data>
+  <data name="SettingsNotifyHeader" xml:space="preserve">
+    <value>恢复时通知</value>
+  </data>
+  <data name="SettingsNotifyDescription" xml:space="preserve">
+    <value>每次重新打开无线电时显示通知。失败时始终显示。</value>
+  </data>
+  <data name="StatusPausedShort" xml:space="preserve">
+    <value>已暂停</value>
+  </data>
+  <data name="StatusAttention" xml:space="preserve">
+    <value>需要注意</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>蓝牙设置</value>
+  </data>
+  <data name="OpenWiFiSettings" xml:space="preserve">
+    <value>Wi-Fi 设置</value>
+  </data>
+  <data name="SectionRadios" xml:space="preserve">
+    <value>无线电</value>
+  </data>
+  <data name="SectionBehavior" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="SectionStartup" xml:space="preserve">
+    <value>启动和托盘</value>
+  </data>
+  <data name="TrayMenuOpenSettings" xml:space="preserve">
+    <value>所有设置…</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="PauseUntilResumed" xml:space="preserve">
+    <value>直到我恢复</value>
+  </data>
+  <data name="StatusPausedIndefinitely" xml:space="preserve">
+    <value>已暂停，直到你恢复</value>
+  </data>
+  <data name="SettingsHotkeyHeader" xml:space="preserve">
+    <value>键盘快捷方式</value>
+  </data>
+  <data name="SettingsHotkeyDescription" xml:space="preserve">
+    <value>在任意位置按 {0} 可打开或关闭保护。</value>
+  </data>
+  <data name="SettingsHotkeyInUse" xml:space="preserve">
+    <value>{0} 已被其他应用使用。</value>
+  </data>
+  <data name="StatusOn" xml:space="preserve">
+    <value>保护已打开</value>
+  </data>
+</root>

@@ -34,6 +34,7 @@ internal sealed class ProtectionService : IProtectionService
         }
 
         PowerManager.SystemSuspendStatusChanged += OnSuspendStatusChanged;
+        PowerManager.EnergySaverStatusChanged += (_, _) => OnEnergySaverChanged();
     }
 
     public bool IsEnabled { get; private set; }
@@ -44,7 +45,7 @@ internal sealed class ProtectionService : IProtectionService
     public ProtectionStatus GetStatus(RadioType radio)
     {
         var guard = _guards[radio];
-        return ProtectionRules.Resolve(IsEnabled && guard.IsRunning, PausedUntil(radio) is not null, guard.Availability);
+        return ProtectionRules.Resolve(IsEnabled && guard.IsRunning, IsPaused(radio), guard.Availability);
     }
 
     public DateTimeOffset? PausedUntil(RadioType radio)
@@ -119,9 +120,23 @@ internal sealed class ProtectionService : IProtectionService
 
     private bool ShouldRestore(RadioType radio) =>
         ProtectionRules.ShouldRestore(
-            paused: PausedUntil(radio) is not null,
+            paused: IsPaused(radio),
             airplaneModeOn: Registry.GetValue(AirplaneModeKey, "", 0) is 1,
             respectAirplaneMode: _settings.RespectAirplaneMode);
+
+    // Energy Saver counts as a pause while the user wants it to; it has no end time of its own.
+    private bool IsPaused(RadioType radio) => PausedUntil(radio) is not null || EnergySaverPause;
+
+    public bool EnergySaverPause => _settings.PauseOnEnergySaver && PowerManager.EnergySaverStatus == EnergySaverStatus.On;
+
+    // Also called when the setting changes. Radios switched off meanwhile come back once it ends.
+    public void OnEnergySaverChanged()
+    {
+        RaiseChanged();
+        if (!EnergySaverPause)
+            foreach (var guard in _guards.Values.Where(g => g.IsRunning))
+                _ = guard.RefreshAsync();
+    }
 
     private void OnSuspendStatusChanged(object? sender, object e)
     {

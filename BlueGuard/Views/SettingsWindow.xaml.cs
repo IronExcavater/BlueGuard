@@ -36,6 +36,9 @@ public sealed partial class SettingsWindow : Window
     private readonly ToggleSwitch _startupSwitch = Switch();
     private readonly ToggleSwitch _reopenSwitch = Switch();
     private readonly ToggleSwitch _hotkeySwitch = Switch();
+    private readonly Button _shortcutButton = new();
+    private bool _recording;
+    private readonly ToggleSwitch _energySaverSwitch = Switch();
     private readonly Row _hotkeyRow;
 
     private string? _statusIcon;
@@ -51,6 +54,9 @@ public sealed partial class SettingsWindow : Window
     internal event EventHandler<bool>? StartupToggled;
     internal event EventHandler<bool>? ReopenToggled;
     internal event EventHandler<bool>? HotkeyToggled;
+    internal event EventHandler<(int Modifiers, int Key)>? ShortcutChanged;
+    internal event EventHandler<bool>? ShortcutRecording;
+    internal event EventHandler<bool>? EnergySaverToggled;
     internal event EventHandler? ExitRequested;
 
     public SettingsWindow()
@@ -80,7 +86,6 @@ public sealed partial class SettingsWindow : Window
         // An overlay set before the taskbar button exists is dropped, so it's applied again once shown.
         Activated += (_, _) => ApplyOverlay();
         BuildMoreMenu();
-        RightHeaderPanel.PointerEntered += (_, _) => NonClient.ClearCaptionHover(Microsoft.UI.Win32Interop.GetWindowFromWindowId(AppWindow.Id));
 
         // The master switch sits in the title bar; the radios below dim while it's off.
         ProtectionLabel.Text = Strings.TrayMenuProtection;
@@ -92,8 +97,14 @@ public sealed partial class SettingsWindow : Window
 
         BehaviorHeader.Text = Strings.SectionBehavior;
         Add(BehaviorRows, "\uE709", _airplaneSwitch).Set(Strings.SettingsAirplaneHeader, Strings.SettingsAirplaneDescription);
+        Add(BehaviorRows, "\uEC0A", _energySaverSwitch).Set(Strings.SettingsEnergySaverHeader, Strings.SettingsEnergySaverDescription);
         Add(BehaviorRows, "\uEA8F", _notifySwitch).Set(Strings.SettingsNotifyHeader, Strings.SettingsNotifyDescription);
-        _hotkeyRow = Add(BehaviorRows, "\uE765", _hotkeySwitch);
+        _hotkeyRow = Add(BehaviorRows, "\uE765", _shortcutButton, _hotkeySwitch);
+        ToolTipService.SetToolTip(_shortcutButton, Strings.SettingsHotkeyChange);
+        AutomationProperties.SetName(_shortcutButton, Strings.SettingsHotkeyChange);
+        _shortcutButton.Click += (_, _) => SetRecording(true);
+        _shortcutButton.LostFocus += (_, _) => SetRecording(false);
+        _shortcutButton.PreviewKeyDown += OnShortcutKey;
 
         StartupHeader.Text = Strings.SectionStartup;
         Add(StartupRows, "\uE7E8", _startupSwitch).Set(Strings.TrayMenuStartup, Strings.SettingsStartupDescription);
@@ -105,6 +116,7 @@ public sealed partial class SettingsWindow : Window
         Wire(_startupSwitch, on => StartupToggled?.Invoke(this, on));
         Wire(_reopenSwitch, on => ReopenToggled?.Invoke(this, on));
         Wire(_hotkeySwitch, on => HotkeyToggled?.Invoke(this, on));
+        Wire(_energySaverSwitch, on => EnergySaverToggled?.Invoke(this, on));
     }
 
     internal void Update(UiState state)
@@ -136,8 +148,11 @@ public sealed partial class SettingsWindow : Window
         _startupSwitch.IsOn = state.Startup;
         _reopenSwitch.IsOn = state.ReopenAfterToggle;
         _hotkeySwitch.IsOn = state.HotkeyEnabled;
+        _energySaverSwitch.IsOn = state.PauseOnEnergySaver;
+        _shortcutButton.IsEnabled = state.HotkeyEnabled;
+        if (!_recording) _shortcutButton.Content = state.Shortcut;
         _hotkeyRow.Set(Strings.SettingsHotkeyHeader, state.HotkeyAvailable
-            ? Strings.SettingsHotkeyDescription(Tray.GlobalHotkey.Keys) : Strings.SettingsHotkeyInUse(Tray.GlobalHotkey.Keys));
+            ? Strings.SettingsHotkeyDescription : Strings.SettingsHotkeyInUse(state.Shortcut));
 
         _syncing = false;
         if (RootGrid.IsLoaded) FitToContent(center: false);
@@ -255,6 +270,42 @@ public sealed partial class SettingsWindow : Window
             MoreMenu.Items.Add(item);
     }
 
+    private void SetRecording(bool recording)
+    {
+        if (_recording == recording) return;
+        _recording = recording;
+        if (recording) _shortcutButton.Content = Strings.SettingsHotkeyRecording;
+        ShortcutRecording?.Invoke(this, recording); // the app re-syncs, which puts the keys back
+    }
+
+    // Taken in PreviewKeyDown, ahead of the window's Esc-to-close accelerator and the button's own Enter/Space.
+    private void OnShortcutKey(object sender, KeyRoutedEventArgs e)
+    {
+        if (!_recording) return;
+        e.Handled = true;
+        if (e.Key == VirtualKey.Escape)
+        {
+            SetRecording(false);
+            return;
+        }
+        if (e.Key is VirtualKey.Control or VirtualKey.Menu or VirtualKey.Shift or VirtualKey.LeftControl or VirtualKey.RightControl
+            or VirtualKey.LeftMenu or VirtualKey.RightMenu or VirtualKey.LeftShift or VirtualKey.RightShift
+            or VirtualKey.LeftWindows or VirtualKey.RightWindows)
+            return; // still waiting for the key itself
+
+        static bool Down(VirtualKey key) =>
+            Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(global::Windows.UI.Core.CoreVirtualKeyStates.Down);
+        var modifiers = (Down(VirtualKey.Control) ? Tray.GlobalHotkey.Control : 0)
+            | (Down(VirtualKey.Menu) ? Tray.GlobalHotkey.Alt : 0)
+            | (Down(VirtualKey.Shift) ? Tray.GlobalHotkey.Shift : 0);
+        // Ctrl or Alt is required, so a plain letter can't take over typing everywhere.
+        if ((modifiers & (Tray.GlobalHotkey.Control | Tray.GlobalHotkey.Alt)) == 0) return;
+
+        _recording = false;
+        ShortcutChanged?.Invoke(this, (modifiers, (int)e.Key));
+        ShortcutRecording?.Invoke(this, false);
+    }
+
     // The window is exactly as tall as its content, which changes as descriptions change.
     private void FitToContent(bool center)
     {
@@ -277,7 +328,8 @@ public sealed partial class SettingsWindow : Window
         var toggle = Switch();
         var pause = new Button { Style = Style("IconButton"), Content = new FontIcon { Glyph = "\uF8AE", FontSize = 14 } };
         var privacy = new HyperlinkButton { Content = Strings.SettingsOpenPrivacySettings, NavigateUri = new Uri("ms-settings:privacy-radios") };
-        var badge = new InfoBadge { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, -6, -6) };
+        // The same badges the taskbar button shows, so status reads the same everywhere.
+        var badge = new Image { Width = 14, Height = 14, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, -6, -6) };
 
         var row = new RadioRow(AddRow(ProtectionRows, glyph, badge, privacy, pause, toggle), toggle, pause, privacy, badge);
 
@@ -302,7 +354,7 @@ public sealed partial class SettingsWindow : Window
     // Every row but the first draws the divider above it.
     private Row Add(StackPanel list, string glyph, params FrameworkElement[] actions) => AddRow(list, glyph, null, actions);
 
-    private Row AddRow(StackPanel list, string glyph, InfoBadge? badge, params FrameworkElement[] actions)
+    private Row AddRow(StackPanel list, string glyph, Image? badge, params FrameworkElement[] actions)
     {
         var icon = new Grid { Width = 20, VerticalAlignment = VerticalAlignment.Center, Children = { new FontIcon { Glyph = glyph, Style = Style("RowIcon") } } };
         if (badge is not null) icon.Children.Add(badge);
@@ -377,8 +429,10 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
-    private sealed class RadioRow(Row row, ToggleSwitch toggle, Button pause, HyperlinkButton privacy, InfoBadge badge)
+    private sealed class RadioRow(Row row, ToggleSwitch toggle, Button pause, HyperlinkButton privacy, Image badge)
     {
+        private string? _badgeName;
+
         public bool Paused { get; private set; }
 
         public void Update(RadioUi radio, bool protectionOn)
@@ -386,24 +440,30 @@ public sealed partial class SettingsWindow : Window
             toggle.IsOn = radio.Enabled;
             toggle.IsEnabled = protectionOn;
             row.Content.Opacity = protectionOn ? 1 : 0.5;
-            Paused = radio.Status == ProtectionStatus.Paused;
+            Paused = radio.PausedUntil is not null;
 
             // The description adds what the title and badge can't: what it does, until when, or what's wrong.
-            var (description, badgeStyle) = radio.Status switch
+            var (description, badgeName) = radio.Status switch
             {
-                ProtectionStatus.Active => (Strings.SettingsRadioDescription(radio.Name), "SuccessIconInfoBadgeStyle"),
-                ProtectionStatus.Paused => (Strings.StatusPaused(radio.PausedUntil!.Value), "CautionIconInfoBadgeStyle"),
-                ProtectionStatus.NoAdapter => (Strings.SettingsNoAdapterDescription, "CriticalIconInfoBadgeStyle"),
-                ProtectionStatus.AccessDenied => (Strings.SettingsAccessDeniedDescription, "CriticalIconInfoBadgeStyle"),
+                ProtectionStatus.Active => (Strings.SettingsRadioDescription(radio.Name), "Active"),
+                ProtectionStatus.Paused => (radio.Summary, "Paused"),
+                ProtectionStatus.NoAdapter => (Strings.SettingsNoAdapterDescription, "Alert"),
+                ProtectionStatus.AccessDenied => (Strings.SettingsAccessDeniedDescription, "Alert"),
                 _ => (Strings.SettingsRadioDescription(radio.Name), null),
             };
             row.Set(radio.Name, description);
 
-            badge.Visibility = ShowIf(badgeStyle is not null);
-            if (badgeStyle is not null) badge.Style = (Style)Application.Current.Resources[badgeStyle];
+            badge.Visibility = ShowIf(badgeName is not null);
+            if (badgeName is not null && badgeName != _badgeName)
+                badge.Source = new BitmapImage(new Uri($"ms-appx:///Assets/Status/{badgeName}Overlay.png"))
+                {
+                    DecodePixelType = DecodePixelType.Logical,
+                    DecodePixelWidth = 14,
+                };
+            _badgeName = badgeName;
 
             privacy.Visibility = ShowIf(radio.Status == ProtectionStatus.AccessDenied);
-            pause.Visibility = ShowIf(radio.Status is ProtectionStatus.Active or ProtectionStatus.Paused);
+            pause.Visibility = ShowIf(radio.Status == ProtectionStatus.Active || Paused);
             ((FontIcon)pause.Content).Glyph = Paused ? "\uF5B0" : "\uF8AE";
             var tip = Paused ? Strings.TrayMenuResume : Strings.SettingsPauseButton;
             ToolTipService.SetToolTip(pause, tip);

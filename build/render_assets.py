@@ -85,6 +85,8 @@ def main() -> None:
             frames = [render(svg, tmp).resize((s, s), Image.LANCZOS) for s in (16, 20, 24, 32, 48)]
             frames[-1].save(status_dir / f"{name}Overlay.ico", format="ICO",
                             sizes=[f.size for f in frames], append_images=frames[:-1])
+            # The same badge on the radio rows of the settings window.
+            render(svg, tmp).resize((64, 64), Image.LANCZOS).save(status_dir / f"{name}Overlay.png")
 
 
 if __name__ == "__main__":

@@ -167,12 +167,27 @@
     <value>Raccourci clavier</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>Appuyez sur {0} n'importe où pour activer ou désactiver la protection.</value>
+    <value>Active ou désactive la protection depuis n'importe où.</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>Appuyez sur des touches…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>Modifier le raccourci</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} est déjà utilisé par une autre application.</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>Protection activée</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>Suspendu tant que l'économiseur d'énergie est activé</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>Suspendre pendant l'économiseur d'énergie</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Laisser les radios désactivées tant que l'économiseur d'énergie de Windows est activé, pour préserver la batterie.</value>
   </data>
 </root>

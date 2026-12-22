@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using BlueGuard.Common;
 using BlueGuard.Core.Protection;
 using BlueGuard.Core.Settings;
 using BlueGuard.Core.Startup;
@@ -27,7 +28,7 @@ public partial class App : Application
     private HostWindow? _host;
     private SettingsWindow? _window;
     private AppSettings _settings = null!;
-    private IProtectionService _protection = null!;
+    private ProtectionService _protection = null!;
     private IStartupService _startup = null!;
     private TrayService _tray = null!;
     private bool _startupEnabled;
@@ -59,6 +60,10 @@ public partial class App : Application
         _tray.SettingsRequested += (_, _) => ShowSettings();
         _tray.ExitRequested += (_, _) => ExitApp();
 
+        EfficiencyMode.Set(true);
+        var host = WinRT.Interop.WindowNative.GetWindowHandle(_host);
+        GlobalHotkey.Attach(host);
+        GlobalHotkey.DisplayChanged += () => _tray.OnDisplayChanged(host);
         ApplyHotkey();
         _startupEnabled = await _startup.IsEnabledAsync();
         SyncUi();
@@ -110,6 +115,9 @@ public partial class App : Application
             _protection.Resume(radio);
     }
 
+    private int HotkeyModifiers => _settings.HotkeyModifiers is 0 ? GlobalHotkey.DefaultModifiers : _settings.HotkeyModifiers;
+    private int HotkeyKey => _settings.HotkeyKey is 0 ? GlobalHotkey.DefaultKey : _settings.HotkeyKey;
+
     private void ApplyHotkey()
     {
         _hotkeyAvailable = true;
@@ -118,7 +126,7 @@ public partial class App : Application
             GlobalHotkey.Unregister();
             return;
         }
-        _hotkeyAvailable = GlobalHotkey.Register(WinRT.Interop.WindowNative.GetWindowHandle(_host), () =>
+        _hotkeyAvailable = GlobalHotkey.Register(HotkeyModifiers, HotkeyKey, () =>
         {
             // Nothing on screen changes much when the tray is hidden, so the shortcut says what it did.
             SetProtection(!_settings.ProtectionEnabled);
@@ -140,10 +148,29 @@ public partial class App : Application
             _window.ExitRequested += (_, _) => ExitApp();
             _window.StartupToggled += (_, on) => SetStartup(on);
             _window.ReopenToggled += (_, on) => { _settings.ReopenAfterToggle = on; SyncUi(); };
+            _window.EnergySaverToggled += (_, on) => { _settings.PauseOnEnergySaver = on; _protection.OnEnergySaverChanged(); };
             _window.HotkeyToggled += (_, on) => { _settings.HotkeyEnabled = on; ApplyHotkey(); SyncUi(); };
-            _window.Closed += (_, _) => _window = null;
+            _window.ShortcutChanged += (_, keys) =>
+            {
+                (_settings.HotkeyModifiers, _settings.HotkeyKey) = keys;
+                ApplyHotkey();
+                SyncUi();
+            };
+            // While a new shortcut is being typed, the old one mustn't fire (and swallow the keys).
+            _window.ShortcutRecording += (_, recording) =>
+            {
+                if (recording) GlobalHotkey.Unregister();
+                else ApplyHotkey();
+                SyncUi();
+            };
+            _window.Closed += (_, _) =>
+            {
+                _window = null;
+                EfficiencyMode.Set(true);
+            };
         }
 
+        EfficiencyMode.Set(false);
         SyncUi();
         _window.Activate();
 #if DEBUG
@@ -162,7 +189,8 @@ public partial class App : Application
         var wifi = new RadioUi(RadioType.WiFi, true, ProtectionStatus.Active, null);
         UiState Sample(RadioUi bluetooth) => new(true, bluetooth, wifi,
             RespectAirplaneMode: true, NotifyOnRestore: true, Startup: true, ReopenAfterToggle: true,
-            HotkeyEnabled: true, Shortcut: GlobalHotkey.Keys, HotkeyAvailable: true);
+            HotkeyEnabled: true, Shortcut: GlobalHotkey.Describe(GlobalHotkey.DefaultModifiers, GlobalHotkey.DefaultKey),
+            HotkeyAvailable: true, PauseOnEnergySaver: false);
 
         var active = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Active, null));
         var paused = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Paused, DateTimeOffset.Now.AddHours(1)));
@@ -187,8 +215,9 @@ public partial class App : Application
             Startup: _startupEnabled,
             ReopenAfterToggle: _settings.ReopenAfterToggle,
             HotkeyEnabled: _settings.HotkeyEnabled,
-            Shortcut: _settings.HotkeyEnabled && _hotkeyAvailable ? GlobalHotkey.Keys : "",
-            HotkeyAvailable: _hotkeyAvailable);
+            Shortcut: GlobalHotkey.Describe(HotkeyModifiers, HotkeyKey),
+            HotkeyAvailable: _hotkeyAvailable,
+            PauseOnEnergySaver: _settings.PauseOnEnergySaver);
 
         _tray.Update(state);
         _window?.Update(state);

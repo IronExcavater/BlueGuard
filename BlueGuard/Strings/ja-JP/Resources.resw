@@ -167,12 +167,27 @@
     <value>キーボード ショートカット</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>どこでも {0} を押すと、保護のオンとオフを切り替えられます。</value>
+    <value>どこからでも保護のオンとオフを切り替えます。</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>キーを押してください…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>ショートカットを変更</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} は別のアプリで既に使用されています。</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>保護はオンです</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>省エネ機能がオンの間は一時停止中</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>省エネ機能の間は一時停止</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Windows の省エネ機能がオンの間は無線をオフのままにして、バッテリーを節約します。</value>
   </data>
 </root>

@@ -49,6 +49,25 @@ public sealed class AppSettings(ISettingsStore store)
         set => store.Set(nameof(HotkeyEnabled), value);
     }
 
+    // RegisterHotKey modifier flags and virtual-key code; 0 means the default, Ctrl+Alt+B.
+    public int HotkeyModifiers
+    {
+        get => store.Get(nameof(HotkeyModifiers), defaultValue: 0);
+        set => store.Set(nameof(HotkeyModifiers), value);
+    }
+
+    public int HotkeyKey
+    {
+        get => store.Get(nameof(HotkeyKey), defaultValue: 0);
+        set => store.Set(nameof(HotkeyKey), value);
+    }
+
+    public bool PauseOnEnergySaver
+    {
+        get => store.Get(nameof(PauseOnEnergySaver), defaultValue: false);
+        set => store.Set(nameof(PauseOnEnergySaver), value);
+    }
+
     // A pause "until I resume" outlasts the app; timed pauses don't.
     public bool IsPausedUntilResumed(RadioType radio) => store.Get($"{radio}PausedUntilResumed", defaultValue: false);
 

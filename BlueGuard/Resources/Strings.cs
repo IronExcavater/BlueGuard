@@ -60,8 +60,13 @@ internal static class Strings
     internal static string PauseFor4Hours => Loader.GetString(nameof(PauseFor4Hours));
     internal static string PauseUntilResumed => Loader.GetString(nameof(PauseUntilResumed));
     internal static string SettingsHotkeyHeader => Loader.GetString(nameof(SettingsHotkeyHeader));
-    internal static string SettingsHotkeyDescription(string keys) => Format(nameof(SettingsHotkeyDescription), keys);
+    internal static string SettingsHotkeyDescription => Loader.GetString(nameof(SettingsHotkeyDescription));
+    internal static string SettingsHotkeyRecording => Loader.GetString(nameof(SettingsHotkeyRecording));
+    internal static string SettingsHotkeyChange => Loader.GetString(nameof(SettingsHotkeyChange));
     internal static string SettingsHotkeyInUse(string keys) => Format(nameof(SettingsHotkeyInUse), keys);
+    internal static string StatusPausedEnergySaver => Loader.GetString(nameof(StatusPausedEnergySaver));
+    internal static string SettingsEnergySaverHeader => Loader.GetString(nameof(SettingsEnergySaverHeader));
+    internal static string SettingsEnergySaverDescription => Loader.GetString(nameof(SettingsEnergySaverDescription));
     internal static string StatusOn => Loader.GetString(nameof(StatusOn));
 
     internal static string MoreOptions => Loader.GetString(nameof(MoreOptions));

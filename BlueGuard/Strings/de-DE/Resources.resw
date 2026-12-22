@@ -167,12 +167,27 @@
     <value>Tastenkombination</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>Drücke überall {0}, um den Schutz ein- oder auszuschalten.</value>
+    <value>Schaltet den Schutz von überall ein oder aus.</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>Tasten drücken…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>Tastenkombination ändern</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} wird bereits von einer anderen App verwendet.</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>Schutz ist ein</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>Pausiert, solange der Energiesparmodus aktiv ist</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>Im Energiesparmodus pausieren</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Funkverbindungen ausgeschaltet lassen, solange der Windows-Energiesparmodus aktiv ist, um Akku zu sparen.</value>
   </data>
 </root>

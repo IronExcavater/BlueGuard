@@ -167,12 +167,27 @@
     <value>键盘快捷方式</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>在任意位置按 {0} 可打开或关闭保护。</value>
+    <value>随时随地打开或关闭保护。</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>请按键…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>更改快捷方式</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} 已被其他应用使用。</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>保护已打开</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>节能模式开启期间已暂停</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>节能模式期间暂停</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Windows 节能模式开启时保持无线电关闭，以节省电量。</value>
   </data>
 </root>

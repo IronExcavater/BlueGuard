@@ -167,12 +167,27 @@
     <value>Atalho de teclado</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>Pressione {0} em qualquer lugar para ativar ou desativar a proteção.</value>
+    <value>Ativa ou desativa a proteção de qualquer lugar.</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>Pressione as teclas…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>Alterar atalho</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} já está sendo usado por outro aplicativo.</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>A proteção está ativada</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>Pausado enquanto a Economia de energia estiver ativada</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>Pausar durante a Economia de energia</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Mantém os rádios desligados enquanto a Economia de energia do Windows estiver ativada, para poupar bateria.</value>
   </data>
 </root>

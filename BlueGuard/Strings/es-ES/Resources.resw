@@ -167,12 +167,27 @@
     <value>Método abreviado de teclado</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>Presiona {0} en cualquier lugar para activar o desactivar la protección.</value>
+    <value>Activa o desactiva la protección desde cualquier lugar.</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>Presiona teclas…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>Cambiar método abreviado</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>Otra aplicación ya usa {0}.</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>La protección está activada</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>En pausa mientras el ahorro de energía está activado</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>Pausar durante el ahorro de energía</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Mantiene las radios desactivadas mientras el ahorro de energía de Windows está activado, para ahorrar batería.</value>
   </data>
 </root>

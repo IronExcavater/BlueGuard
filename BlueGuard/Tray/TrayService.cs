@@ -6,6 +6,7 @@ using BlueGuard.Resources;
 using BlueGuard.Views;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -118,6 +119,31 @@ internal sealed class TrayService : IDisposable
 
     public void Create() => _icon.ForceCreate();
 
+    private DispatcherQueueTimer? _rebuild;
+
+    // H.NotifyIcon builds the menu's window once and keeps it. After monitors sleep, wake or change
+    // resolution it can be left with the old display's scale and sizes, which opens the menu in the
+    // wrong place; leaving and re-entering SecondWindow mode builds it afresh. A burst of changes
+    // (several monitors waking) rebuilds once, after things settle.
+    public void OnDisplayChanged(nint hostWindow)
+    {
+        if (_rebuild is null)
+        {
+            _rebuild = DispatcherQueue.GetForCurrentThread().CreateTimer();
+            _rebuild.Interval = TimeSpan.FromSeconds(2);
+            _rebuild.IsRepeating = false;
+            _rebuild.Tick += (_, _) =>
+            {
+                var stale = MenuWindows.FindHidden(except: hostWindow);
+                _icon.ContextMenuMode = ContextMenuMode.PopupMenu;
+                _icon.ContextMenuMode = ContextMenuMode.SecondWindow;
+                MenuWindows.Close(stale);
+            };
+        }
+        _rebuild.Stop();
+        _rebuild.Start();
+    }
+
     public void Update(UiState state)
     {
         Protection.IsChecked = state.ProtectionOn;
@@ -130,7 +156,7 @@ internal sealed class TrayService : IDisposable
         // A radio's status sits under its switch; "Protected" is what the switch already says.
         Bluetooth.Status = Detail(state.Bluetooth);
         WiFi.Status = Detail(state.WiFi);
-        Protection.Hint = state.Shortcut;
+        Protection.Hint = state.HotkeyEnabled && state.HotkeyAvailable ? state.Shortcut : "";
 
         var guarded = state.Radios.Where(r => r.IsGuarded).ToList();
         IEnumerable<string> lines = guarded.Count == 0 ? [Strings.StatusOff] : guarded.Select(r => Strings.StatusLine(r.Name, r.Summary));

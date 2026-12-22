@@ -167,12 +167,27 @@
     <value>Keyboard shortcut</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
-    <value>Press {0} anywhere to turn protection on or off.</value>
+    <value>Turn protection on or off from anywhere.</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>Press keys…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>Change shortcut</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} is already used by another app.</value>
   </data>
   <data name="StatusOn" xml:space="preserve">
     <value>Protection is on</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>Paused while Energy Saver is on</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>Pause during Energy Saver</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Leave radios off while Windows Energy Saver is on, to save battery.</value>
   </data>
 </root>

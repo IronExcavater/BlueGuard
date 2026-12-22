@@ -16,7 +16,7 @@ internal sealed record RadioUi(RadioType Radio, bool Enabled, ProtectionStatus S
     // Short form, for the tray menu and tooltip.
     public string Summary => Status switch
     {
-        ProtectionStatus.Paused => Strings.StatusPaused(PausedUntil!.Value),
+        ProtectionStatus.Paused => PausedUntil is { } until ? Strings.StatusPaused(until) : Strings.StatusPausedEnergySaver,
         ProtectionStatus.NoAdapter => Strings.StatusNoAdapter,
         ProtectionStatus.AccessDenied => Strings.StatusAccessDenied,
         _ => Strings.StatusProtected,
@@ -26,11 +26,12 @@ internal sealed record RadioUi(RadioType Radio, bool Enabled, ProtectionStatus S
 // Everything the tray and the settings window show, built in one place by App.SyncUi.
 internal sealed record UiState(
     bool ProtectionOn, RadioUi Bluetooth, RadioUi WiFi, bool RespectAirplaneMode, bool NotifyOnRestore, bool Startup,
-    bool ReopenAfterToggle, bool HotkeyEnabled, string Shortcut, bool HotkeyAvailable)
+    bool ReopenAfterToggle, bool HotkeyEnabled, string Shortcut, bool HotkeyAvailable, bool PauseOnEnergySaver)
 {
     public IEnumerable<RadioUi> Radios => [Bluetooth, WiFi];
 
-    public bool AnyPaused => Radios.Any(r => r.Status == ProtectionStatus.Paused);
+    // Pauses the user set, which Resume can end; an Energy Saver pause ends with Energy Saver.
+    public bool AnyPaused => Radios.Any(r => r.PausedUntil is not null);
 
     // Matches the files in Assets/Status. Problems win over pauses; one guarded radio counts as active.
     public string StatusIcon

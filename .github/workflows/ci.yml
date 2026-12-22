@@ -194,15 +194,17 @@ jobs:
     environment: release
     env:
       PRODUCT_ID: 9PJCVF6HD9K6
-      TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
-      SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
-      CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
-      CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
 
+    # The secrets are given only to the steps that use them, so no third-party action sees them.
     steps:
       - name: Check credentials
         id: credentials
         shell: pwsh
+        env:
+          TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
+          SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
+          CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
         run: |
           $ready = [bool]($env:TENANT_ID -and $env:SELLER_ID -and $env:CLIENT_ID -and $env:CLIENT_SECRET)
           if (-not $ready) { "::notice::Partner Center secrets aren't set, so the Store upload is skipped." }
@@ -253,11 +255,16 @@ jobs:
 
       - name: Set up Microsoft Store Developer CLI
         if: steps.credentials.outputs.ready == 'true'
-        uses: microsoft/microsoft-store-apppublisher@v1.1
+        uses: microsoft/microsoft-store-apppublisher@15abd1c50fcc164b19cb240fb04ef3c49bf715a2 # v1.1
 
       - name: Submit to Partner Center
         if: steps.credentials.outputs.ready == 'true'
         shell: pwsh
+        env:
+          TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
+          SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
+          CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
         run: |
           msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
           $version = "${{ github.ref_name }}".TrimStart("v")

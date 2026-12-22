@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BlueGuard</value>
+  </data>
+  <data name="TrayMenuProtection" xml:space="preserve">
+    <value>保護</value>
+  </data>
+  <data name="TrayMenuStartup" xml:space="preserve">
+    <value>隨 Windows 啟動</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="TrayMenuReopenAfterToggle" xml:space="preserve">
+    <value>讓系統匣選單保持開啟</value>
+  </data>
+  <data name="TrayMenuPause" xml:space="preserve">
+    <value>暫停 1 小時</value>
+  </data>
+  <data name="TrayMenuResume" xml:space="preserve">
+    <value>繼續保護</value>
+  </data>
+  <data name="StatusProtected" xml:space="preserve">
+    <value>已受保護</value>
+  </data>
+  <data name="StatusPaused" xml:space="preserve">
+    <value>已暫停至 {0}</value>
+  </data>
+  <data name="StatusNoAdapter" xml:space="preserve">
+    <value>找不到介面卡</value>
+  </data>
+  <data name="StatusAccessDenied" xml:space="preserve">
+    <value>無線電存取已遭封鎖</value>
+  </data>
+  <data name="StatusOff" xml:space="preserve">
+    <value>保護已關閉</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NotificationRestoredBody" xml:space="preserve">
+    <value>{0} 已被關閉，並已自動恢復。</value>
+  </data>
+  <data name="NotificationRestoredBodyFailed" xml:space="preserve">
+    <value>{0} 已被關閉，但無法自動恢復。</value>
+  </data>
+  <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
+    <value>仍要關閉</value>
+  </data>
+  <data name="SettingsRadioDescription" xml:space="preserve">
+    <value>{0} 被關閉時立即重新開啟。</value>
+  </data>
+  <data name="SettingsNoAdapterDescription" xml:space="preserve">
+    <value>找不到介面卡。連接介面卡後會立即開始保護。</value>
+  </data>
+  <data name="SettingsAirplaneHeader" xml:space="preserve">
+    <value>遵從飛航模式</value>
+  </data>
+  <data name="SettingsAirplaneDescription" xml:space="preserve">
+    <value>飛航模式開啟時保持無線電關閉。</value>
+  </data>
+  <data name="SettingsStartupDescription" xml:space="preserve">
+    <value>登入時在通知區域啟動 BlueGuard。</value>
+  </data>
+  <data name="SettingsAccessDeniedDescription" xml:space="preserve">
+    <value>請在 Windows 隱私權設定中允許 BlueGuard 控制無線電。</value>
+  </data>
+  <data name="SettingsOpenPrivacySettings" xml:space="preserve">
+    <value>開啟設定</value>
+  </data>
+  <data name="SettingsPauseButton" xml:space="preserve">
+    <value>暫停保護</value>
+  </data>
+  <data name="PauseFor15Minutes" xml:space="preserve">
+    <value>15 分鐘</value>
+  </data>
+  <data name="PauseFor1Hour" xml:space="preserve">
+    <value>1 小時</value>
+  </data>
+  <data name="PauseFor4Hours" xml:space="preserve">
+    <value>4 小時</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="AboutSourceCode" xml:space="preserve">
+    <value>原始碼</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>回報問題</value>
+  </data>
+  <data name="RadioBluetooth" xml:space="preserve">
+    <value>藍牙</value>
+  </data>
+  <data name="RadioWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="SettingsReopenDescription" xml:space="preserve">
+    <value>按一下選項後系統匣選單會保持開啟，方便你連續變更多個設定。</value>
+  </data>
+  <data name="SettingsNotifyHeader" xml:space="preserve">
+    <value>恢復時通知</value>
+  </data>
+  <data name="SettingsNotifyDescription" xml:space="preserve">
+    <value>每次重新開啟無線電時顯示通知。失敗時一律顯示。</value>
+  </data>
+  <data name="StatusPausedShort" xml:space="preserve">
+    <value>已暫停</value>
+  </data>
+  <data name="StatusAttention" xml:space="preserve">
+    <value>需要注意</value>
+  </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>關閉保護</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>開啟保護</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>保護開啟時，只要有東西關閉藍牙或 Wi-Fi，BlueGuard 就會重新開啟。</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>暫停{0}保護</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>繼續{0}保護</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>更多選項</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>藍牙設定</value>
+  </data>
+  <data name="OpenWiFiSettings" xml:space="preserve">
+    <value>Wi-Fi 設定</value>
+  </data>
+  <data name="SectionRadios" xml:space="preserve">
+    <value>無線電</value>
+  </data>
+  <data name="SectionBehavior" xml:space="preserve">
+    <value>行為</value>
+  </data>
+  <data name="SectionStartup" xml:space="preserve">
+    <value>啟動與系統匣</value>
+  </data>
+  <data name="TrayMenuOpenSettings" xml:space="preserve">
+    <value>所有設定…</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="PauseUntilResumed" xml:space="preserve">
+    <value>直到我繼續</value>
+  </data>
+  <data name="StatusPausedIndefinitely" xml:space="preserve">
+    <value>已暫停，直到你繼續</value>
+  </data>
+  <data name="SettingsHotkeyHeader" xml:space="preserve">
+    <value>鍵盤快速鍵</value>
+  </data>
+  <data name="SettingsHotkeyDescription" xml:space="preserve">
+    <value>隨時隨地開啟或關閉保護。</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>請按下按鍵…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>變更快速鍵：按一下，然後按下新的按鍵</value>
+  </data>
+  <data name="SettingsHotkeyInUse" xml:space="preserve">
+    <value>{0} 已被其他應用程式使用。</value>
+  </data>
+  <data name="StatusOn" xml:space="preserve">
+    <value>保護已開啟</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>節能模式開啟期間已暫停</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>節能模式期間暫停</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Windows 節能模式開啟時保持無線電關閉，以節省電量。</value>
+  </data>
+</root>

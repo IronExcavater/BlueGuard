@@ -33,7 +33,7 @@
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
         DisplayName="BlueGuard"
-        Description="Keep your Bluetooth always on. BlueGuard monitors and automatically restores Bluetooth when it gets disabled."
+        Description="Keeps Bluetooth and Wi-Fi switched on, turning them back on whenever something switches them off."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Logo\Square150x150Logo.png"
         Square44x44Logo="Assets\Logo\Square44x44Logo.png">

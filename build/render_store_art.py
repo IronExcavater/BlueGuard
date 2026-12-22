@@ -130,7 +130,7 @@ def main(captures):
                "and notifications are up to you.",
                window(c / "active-dark.png", 1260, 260, 920, crop=behavior))
     screenshot(4, "Made for<br>Windows 11.",
-               "Mica, light and dark themes, in seven languages. Pause each radio on its own, for as long as you need.",
+               "Mica, light and dark themes, in 14 languages. Pause each radio on its own, for as long as you need.",
                window(c / "paused-light.png", 1200, 260, 900) +
                window(c / "active-dark.png", 1760, 150, 1140))
 

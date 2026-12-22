@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BlueGuard</value>
+  </data>
+  <data name="TrayMenuProtection" xml:space="preserve">
+    <value>Protezione</value>
+  </data>
+  <data name="TrayMenuStartup" xml:space="preserve">
+    <value>Avvia con Windows</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="TrayMenuReopenAfterToggle" xml:space="preserve">
+    <value>Tieni aperto il menu</value>
+  </data>
+  <data name="TrayMenuPause" xml:space="preserve">
+    <value>Sospendi per 1 ora</value>
+  </data>
+  <data name="TrayMenuResume" xml:space="preserve">
+    <value>Riprendi la protezione</value>
+  </data>
+  <data name="StatusProtected" xml:space="preserve">
+    <value>Protetto</value>
+  </data>
+  <data name="StatusPaused" xml:space="preserve">
+    <value>In pausa fino a {0}</value>
+  </data>
+  <data name="StatusNoAdapter" xml:space="preserve">
+    <value>Nessuna scheda trovata</value>
+  </data>
+  <data name="StatusAccessDenied" xml:space="preserve">
+    <value>L'accesso alle radio è bloccato</value>
+  </data>
+  <data name="StatusOff" xml:space="preserve">
+    <value>La protezione è disattivata</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NotificationRestoredBody" xml:space="preserve">
+    <value>{0} è stato disattivato e riattivato automaticamente.</value>
+  </data>
+  <data name="NotificationRestoredBodyFailed" xml:space="preserve">
+    <value>{0} è stato disattivato e non è stato possibile riattivarlo automaticamente.</value>
+  </data>
+  <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
+    <value>Disattiva comunque</value>
+  </data>
+  <data name="SettingsRadioDescription" xml:space="preserve">
+    <value>Riattiva {0} ogni volta che viene disattivato.</value>
+  </data>
+  <data name="SettingsNoAdapterDescription" xml:space="preserve">
+    <value>Nessuna scheda trovata. La protezione inizia non appena ne viene collegata una.</value>
+  </data>
+  <data name="SettingsAirplaneHeader" xml:space="preserve">
+    <value>Rispetta la modalità aereo</value>
+  </data>
+  <data name="SettingsAirplaneDescription" xml:space="preserve">
+    <value>Lascia le radio disattivate mentre la modalità aereo è attiva.</value>
+  </data>
+  <data name="SettingsStartupDescription" xml:space="preserve">
+    <value>Avvia BlueGuard nell'area di notifica quando accedi.</value>
+  </data>
+  <data name="SettingsAccessDeniedDescription" xml:space="preserve">
+    <value>Consenti a BlueGuard di controllare le radio nelle impostazioni di privacy di Windows.</value>
+  </data>
+  <data name="SettingsOpenPrivacySettings" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
+  <data name="SettingsPauseButton" xml:space="preserve">
+    <value>Sospendi la protezione</value>
+  </data>
+  <data name="PauseFor15Minutes" xml:space="preserve">
+    <value>Per 15 minuti</value>
+  </data>
+  <data name="PauseFor1Hour" xml:space="preserve">
+    <value>Per 1 ora</value>
+  </data>
+  <data name="PauseFor4Hours" xml:space="preserve">
+    <value>Per 4 ore</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Versione {0}</value>
+  </data>
+  <data name="AboutSourceCode" xml:space="preserve">
+    <value>Codice sorgente</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>Segnala un problema</value>
+  </data>
+  <data name="RadioBluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="RadioWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="SettingsReopenDescription" xml:space="preserve">
+    <value>Il menu dell'area di notifica resta aperto dopo aver fatto clic su un'opzione, così puoi modificarne diverse di seguito.</value>
+  </data>
+  <data name="SettingsNotifyHeader" xml:space="preserve">
+    <value>Notifica il ripristino</value>
+  </data>
+  <data name="SettingsNotifyDescription" xml:space="preserve">
+    <value>Mostra una notifica ogni volta che una radio viene riattivata. Gli errori vengono sempre mostrati.</value>
+  </data>
+  <data name="StatusPausedShort" xml:space="preserve">
+    <value>In pausa</value>
+  </data>
+  <data name="StatusAttention" xml:space="preserve">
+    <value>Richiede attenzione</value>
+  </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>Disattiva la protezione</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>Attiva la protezione</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>Quando la protezione è attiva, BlueGuard riattiva Bluetooth e Wi-Fi ogni volta che qualcosa li disattiva.</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>Sospendi la protezione di {0}</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>Riprendi la protezione di {0}</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Altre opzioni</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>Impostazioni Bluetooth</value>
+  </data>
+  <data name="OpenWiFiSettings" xml:space="preserve">
+    <value>Impostazioni Wi-Fi</value>
+  </data>
+  <data name="SectionRadios" xml:space="preserve">
+    <value>Radio</value>
+  </data>
+  <data name="SectionBehavior" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="SectionStartup" xml:space="preserve">
+    <value>Avvio e area di notifica</value>
+  </data>
+  <data name="TrayMenuOpenSettings" xml:space="preserve">
+    <value>Tutte le impostazioni…</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>Attivato</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="PauseUntilResumed" xml:space="preserve">
+    <value>Finché non riprendo</value>
+  </data>
+  <data name="StatusPausedIndefinitely" xml:space="preserve">
+    <value>In pausa finché non riprendi</value>
+  </data>
+  <data name="SettingsHotkeyHeader" xml:space="preserve">
+    <value>Scelta rapida da tastiera</value>
+  </data>
+  <data name="SettingsHotkeyDescription" xml:space="preserve">
+    <value>Attiva o disattiva la protezione da qualsiasi punto.</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>Premi i tasti…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>Cambia scelta rapida: fai clic, poi premi i nuovi tasti</value>
+  </data>
+  <data name="SettingsHotkeyInUse" xml:space="preserve">
+    <value>{0} è già usato da un'altra app.</value>
+  </data>
+  <data name="StatusOn" xml:space="preserve">
+    <value>La protezione è attiva</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>In pausa mentre il risparmio energia è attivo</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>Sospendi durante il risparmio energia</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>Lascia le radio disattivate mentre il risparmio energia di Windows è attivo, per risparmiare batteria.</value>
+  </data>
+</root>

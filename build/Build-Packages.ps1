@@ -37,8 +37,11 @@ try {
         } else {
             "-p:AppxPackageSigningEnabled=false"
         })
+        # AppxBundle=Never: one package holding every language and scale. A per-arch bundle would split
+        # those into resource packs, which the bundle step below doesn't carry.
         dotnet publish $project --configuration Release --runtime "win-$($target.Runtime)" --self-contained true `
             -p:Platform=$($target.Platform) -p:GenerateAppxPackageOnBuild=true `
+            -p:AppxBundle=Never `
             -p:PublishReadyToRun=false -p:PublishTrimmed=false @signing | Out-Host  # not into $packages
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed for $($target.Platform)" }
 

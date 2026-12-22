@@ -1,11 +1,14 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using BlueGuard.Core.Protection;
 using BlueGuard.Resources;
 using BlueGuard.Views;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
+using Microsoft.UI;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -115,9 +118,31 @@ internal sealed class TrayService : IDisposable
             // Middle-click flips protection without opening the menu.
             MiddleClickCommand = MiddleClick(),
         };
+        Protection.Item.Loaded += (_, _) => FadeOnClose();
+    }
+
+    private static readonly PropertyInfo? MenuFlyoutProperty =
+        typeof(TaskbarIcon).GetProperty("ContextMenuFlyout", BindingFlags.NonPublic | BindingFlags.Instance);
+    private MenuFlyout? _fadingMenu;
+
+    // The tray menu lives in a private flyout in H.NotifyIcon's own window, rebuilt after display
+    // changes; each new one gets the same close fade as the window's menus, and its window waits for it.
+    // ponytail: a private member of 2.5.0-beta.1; if a later version renames it the menu just closes unfaded.
+    [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(TaskbarIcon))]
+    private void FadeOnClose()
+    {
+        if (MenuFlyoutProperty?.GetValue(_icon) is not MenuFlyout menu || menu == _fadingMenu || Protection.Item.XamlRoot is not { } root) return;
+        _fadingMenu = menu;
+        MenuFade.Attach(menu);
+        MenuWindows.HoldHides(Win32Interop.GetWindowFromWindowId(root.ContentIslandEnvironment.AppWindowId), () => MenuFade.IsFading);
     }
 
     public void Create() => _icon.ForceCreate();
+
+#if DEBUG
+    // Store screenshots render the menu's own items; this instance's icon is never created.
+    internal MenuFlyout Menu => (MenuFlyout)_icon.ContextFlyout;
+#endif
 
     private DispatcherQueueTimer? _rebuild;
 

@@ -10,8 +10,34 @@ namespace BlueGuard.Tray;
 // and closed after the new one exists.
 internal static unsafe partial class MenuWindows
 {
-    private const uint WmClose = 0x0010;
+    private const uint WmClose = 0x0010, WmWindowPosChanging = 0x0046, SwpHideWindow = 0x0080;
     private static readonly List<nint> Found = [];
+    private static Func<bool>? _holdHide;
+
+    // H.NotifyIcon hides a menu window straight after hiding its menu, which would cut a fade off.
+    // While hold() is true that hide is dropped; the menu's own Closed handler hides the window again
+    // once it really closes.
+    public static void HoldHides(nint hwnd, Func<bool> hold)
+    {
+        _holdHide = hold;
+        SetWindowSubclass(hwnd, &OnMenuMessage, 2, 0); // a second call for the same window just replaces it
+    }
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvStdcall)])]
+    private static nint OnMenuMessage(nint hwnd, uint msg, nint wParam, nint lParam, nuint id, nuint data)
+    {
+        if (msg == WmWindowPosChanging && (((WindowPos*)lParam)->Flags & SwpHideWindow) != 0 && _holdHide?.Invoke() == true)
+            ((WindowPos*)lParam)->Flags &= ~SwpHideWindow;
+        return DefSubclassProc(hwnd, msg, wParam, lParam);
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WindowPos
+    {
+        public nint Hwnd, InsertAfter;
+        public int X, Y, Width, Height;
+        public uint Flags;
+    }
 
     public static List<nint> FindHidden(nint except)
     {
@@ -52,4 +78,11 @@ internal static unsafe partial class MenuWindows
     [LibraryImport("user32.dll", EntryPoint = "PostMessageW")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool PostMessage(nint hwnd, uint msg, nint wParam, nint lParam);
+
+    [LibraryImport("comctl32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetWindowSubclass(nint hwnd, delegate* unmanaged[Stdcall]<nint, uint, nint, nint, nuint, nuint, nint> proc, nuint id, nuint data);
+
+    [LibraryImport("comctl32.dll")]
+    private static partial nint DefSubclassProc(nint hwnd, uint msg, nint wParam, nint lParam);
 }

@@ -64,9 +64,6 @@
   <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
     <value>それでもオフにする</value>
   </data>
-  <data name="SettingsProtectionDescription" xml:space="preserve">
-    <value>無線がオフになるたびに、自動的にオンに戻します。</value>
-  </data>
   <data name="SettingsRadioDescription" xml:space="preserve">
     <value>{0} がオフになるたびに、自動的にオンに戻します。</value>
   </data>
@@ -130,8 +127,26 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>対応が必要</value>
   </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>保護をオフにする</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>保護をオンにする</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>保護がオンの間、Bluetooth や Wi-Fi がオフにされると、BlueGuard が自動的にオンに戻します。</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>{0} の保護を一時停止</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>{0} の保護を再開</value>
+  </data>
   <data name="MoreOptions" xml:space="preserve">
     <value>その他のオプション</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>閉じる</value>
   </data>
   <data name="OpenBluetoothSettings" xml:space="preserve">
     <value>Bluetooth の設定</value>
@@ -173,7 +188,7 @@
     <value>キーを押してください…</value>
   </data>
   <data name="SettingsHotkeyChange" xml:space="preserve">
-    <value>ショートカットを変更</value>
+    <value>ショートカットを変更: クリックしてから新しいキーを押します</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} は別のアプリで既に使用されています。</value>

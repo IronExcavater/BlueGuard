@@ -64,9 +64,6 @@
   <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
     <value>Trotzdem ausschalten</value>
   </data>
-  <data name="SettingsProtectionDescription" xml:space="preserve">
-    <value>Schaltet Funkverbindungen wieder ein, sobald sie ausgeschaltet werden.</value>
-  </data>
   <data name="SettingsRadioDescription" xml:space="preserve">
     <value>Schaltet {0} wieder ein, sobald es ausgeschaltet wird.</value>
   </data>
@@ -130,8 +127,26 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Aktion erforderlich</value>
   </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>Schutz ausschalten</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>Schutz einschalten</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>Solange der Schutz aktiv ist, schaltet BlueGuard Bluetooth und WLAN wieder ein, sobald etwas sie ausschaltet.</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>{0}-Schutz pausieren</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>{0}-Schutz fortsetzen</value>
+  </data>
   <data name="MoreOptions" xml:space="preserve">
     <value>Weitere Optionen</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>Schließen</value>
   </data>
   <data name="OpenBluetoothSettings" xml:space="preserve">
     <value>Bluetooth-Einstellungen</value>
@@ -173,7 +188,7 @@
     <value>Tasten drücken…</value>
   </data>
   <data name="SettingsHotkeyChange" xml:space="preserve">
-    <value>Tastenkombination ändern</value>
+    <value>Tastenkombination ändern: klicken, dann die neuen Tasten drücken</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} wird bereits von einer anderen App verwendet.</value>

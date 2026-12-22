@@ -1,5 +1,10 @@
 <Project>
   <PropertyGroup>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- .NET's standard layout: every project's bin, obj and publish output under artifacts/. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <!-- MSIX tooling doesn't follow the artifacts layout on its own. -->
+    <AppxPackageDir>$(MSBuildThisFileDirectory)artifacts\AppPackages\</AppxPackageDir>
+    <PlatformSpecificBundleArtifactsListDir>$(MSBuildThisFileDirectory)artifacts\obj\BundleArtifacts\</PlatformSpecificBundleArtifactsListDir>
   </PropertyGroup>
 </Project>

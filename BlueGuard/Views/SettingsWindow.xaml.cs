@@ -69,28 +69,22 @@ public sealed partial class SettingsWindow : Window
         SystemBackdrop = new MicaBackdrop();
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
-            // A small tray utility: Close is the only caption button.
+            // A small tray utility: no resizing, and no system caption buttons (see CloseButton).
             presenter.IsMaximizable = false;
             presenter.IsMinimizable = false;
             presenter.IsResizable = false;
+            presenter.SetBorderAndTitleBar(hasBorder: true, hasTitleBar: false);
         }
-        AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
-        ApplyCaptionColors();
-        RootGrid.ActualThemeChanged += (_, _) => ApplyCaptionColors();
-        RootGrid.Loaded += (_, _) =>
-        {
-            FitTitleBar();
-            RootGrid.XamlRoot.Changed += (_, _) => FitTitleBar();
-            FitToContent(center: true);
-        };
+        RootGrid.Loaded += (_, _) => FitToContent(center: true);
         // An overlay set before the taskbar button exists is dropped, so it's applied again once shown.
         Activated += (_, _) => ApplyOverlay();
+        ToolTipService.SetToolTip(CloseButton, Strings.CloseWindow);
+        AutomationProperties.SetName(CloseButton, Strings.CloseWindow);
         BuildMoreMenu();
 
         // The master switch sits in the title bar; the radios below dim while it's off.
         ProtectionLabel.Text = Strings.TrayMenuProtection;
         AutomationProperties.SetName(ProtectionSwitch, Strings.TrayMenuProtection);
-        ToolTipService.SetToolTip(ProtectionSwitch, Strings.SettingsProtectionDescription);
         ProtectionHeader.Text = Strings.SectionRadios;
         _bluetooth = AddRadio(RadioType.Bluetooth, "\uE7F6");
         _wifi = AddRadio(RadioType.WiFi, "\uE701");
@@ -117,7 +111,9 @@ public sealed partial class SettingsWindow : Window
         Wire(_reopenSwitch, on => ReopenToggled?.Invoke(this, on));
         Wire(_hotkeySwitch, on => HotkeyToggled?.Invoke(this, on));
         Wire(_energySaverSwitch, on => EnergySaverToggled?.Invoke(this, on));
+        SwitchClick.Attach(ProtectionSwitch);
     }
+
 
     internal void Update(UiState state)
     {
@@ -141,6 +137,10 @@ public sealed partial class SettingsWindow : Window
         _overlayText = state.StatusIcon switch { "Active" => Strings.StatusProtected, "Off" => Strings.StatusOff, _ => state.Subtitle };
 
         ProtectionSwitch.IsOn = state.ProtectionOn;
+        // What a click does (and its shortcut), then what protection means.
+        var tip = state.ProtectionOn ? Strings.ProtectionTipOn : Strings.ProtectionTipOff;
+        if (state.HotkeyEnabled && state.HotkeyAvailable) tip += $" ({state.Shortcut})";
+        ToolTipService.SetToolTip(ProtectionSwitch, $"{tip}\n{Strings.ProtectionTipDetail}");
         _bluetooth.Update(state.Bluetooth, state.ProtectionOn);
         _wifi.Update(state.WiFi, state.ProtectionOn);
         _airplaneSwitch.IsOn = state.RespectAirplaneMode;
@@ -179,6 +179,42 @@ public sealed partial class SettingsWindow : Window
         RootGrid.RasterizationScale = RootGrid.XamlRoot.RasterizationScale;
     }
 
+    // Store screenshots: the tray's own menu items in a real MenuFlyoutPresenter (an open menu is a
+    // popup, which can't be rendered to a bitmap). The items are borrowed and handed back afterwards.
+    // Highlight shows a submenu item as open.
+    internal async Task CaptureMenuAsync(global::Windows.Storage.StorageFolder folder, string name,
+        IList<MenuFlyoutItemBase> items, ElementTheme theme, Control? highlight = null)
+    {
+        var borrowed = items.ToList();
+        while (items.Count > 0) items.RemoveAt(items.Count - 1);
+        // The presenter lays out icon and toggle columns when it's given its items as an ItemsSource.
+        var owner = new MenuFlyout();
+        foreach (var item in borrowed) owner.Items.Add(item);
+        var presenter = new MenuFlyoutPresenter
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
+            // Acrylic isn't part of a render; the menu's solid fallback colour stands in.
+            Background = new SolidColorBrush(theme == ElementTheme.Dark
+                ? global::Windows.UI.Color.FromArgb(255, 44, 44, 44) : global::Windows.UI.Color.FromArgb(255, 249, 249, 249)),
+            RequestedTheme = theme == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark,
+            ItemsSource = owner.Items,
+        };
+        Grid.SetRowSpan(presenter, 2);
+        RootGrid.Children.Add(presenter);
+        presenter.RequestedTheme = theme; // theme resources are only re-read on a change
+        presenter.RasterizationScale = 3;
+        await Task.Delay(800);
+        if (highlight is not null) VisualStateManager.GoToState(highlight, "SubMenuOpened", false);
+        await Task.Delay(300);
+
+        await SaveAsync(folder, name, presenter);
+        RootGrid.Children.Remove(presenter);
+        presenter.ItemsSource = null;
+        while (owner.Items.Count > 0) owner.Items.RemoveAt(owner.Items.Count - 1);
+        foreach (var item in borrowed) items.Add(item);
+    }
+
     private static async Task SaveAsync(global::Windows.Storage.StorageFolder folder, string name, FrameworkElement element)
     {
         var bitmap = new RenderTargetBitmap();
@@ -197,31 +233,6 @@ public sealed partial class SettingsWindow : Window
     }
 #endif
 
-    // Windows draws the caption buttons over extended content in its own default colours,
-    // which ignore the app's theme; light mode would get a pale glyph.
-    private void ApplyCaptionColors()
-    {
-        var dark = RootGrid.ActualTheme == ElementTheme.Dark;
-        var ink = dark ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black;
-        static global::Windows.UI.Color Tint(global::Windows.UI.Color c, byte alpha) => global::Windows.UI.Color.FromArgb(alpha, c.R, c.G, c.B);
-
-        var bar = AppWindow.TitleBar;
-        bar.ButtonBackgroundColor = bar.ButtonInactiveBackgroundColor = Microsoft.UI.Colors.Transparent;
-        bar.ButtonForegroundColor = bar.ButtonHoverForegroundColor = bar.ButtonPressedForegroundColor = ink;
-        bar.ButtonInactiveForegroundColor = Tint(ink, 0x5C);
-        bar.ButtonHoverBackgroundColor = Tint(ink, 0x0F);
-        bar.ButtonPressedBackgroundColor = Tint(ink, 0x0A);
-    }
-
-    // TitleBar reserves room for the caption buttons using their width in screen pixels as if it were
-    // view pixels, so above 100% display scale it leaves a gap beside Close (microsoft-ui-xaml#10344).
-    // A negative right margin takes the excess back.
-    private void FitTitleBar()
-    {
-        double reserved = AppWindow.TitleBar.RightInset;
-        AppTitleBar.Margin = new Thickness(0, 0, reserved / RootGrid.XamlRoot.RasterizationScale - reserved, 0);
-    }
-
     private void ApplyOverlay()
     {
         if (_statusIcon is null) return;
@@ -230,6 +241,8 @@ public sealed partial class SettingsWindow : Window
     }
 
     private void OnEscape(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) => Close();
+
+    private void OnClose(object sender, RoutedEventArgs e) => Close();
 
     // Links that don't earn a row of their own.
     private void BuildMoreMenu()
@@ -268,6 +281,7 @@ public sealed partial class SettingsWindow : Window
             exit,
         })
             MoreMenu.Items.Add(item);
+        MenuFade.Attach(MoreMenu);
     }
 
     private void SetRecording(bool recording)
@@ -342,6 +356,7 @@ public sealed partial class SettingsWindow : Window
             item.Click += (_, _) => PauseRequested?.Invoke(this, (radio, duration));
             menu.Items.Add(item);
         }
+        MenuFade.Attach(menu);
         pause.Click += (_, _) =>
         {
             if (row.Paused) ResumeRequested?.Invoke(this, radio);
@@ -399,14 +414,19 @@ public sealed partial class SettingsWindow : Window
         (Style)(RootGrid.Resources.TryGetValue(key, out var local) ? local : Application.Current.Resources[key]);
 
     // ToggleSwitch keeps a 12px gap and a column for On/Off text; this sits it flush right.
-    private static ToggleSwitch Switch() => new()
+    private static ToggleSwitch Switch()
     {
-        OnContent = "",
-        OffContent = "",
-        MinWidth = 0,
-        Width = 52,
-        Margin = new Thickness(0, 0, -12, 0),
-    };
+        var toggle = new ToggleSwitch
+        {
+            OnContent = "",
+            OffContent = "",
+            MinWidth = 0,
+            Width = 52,
+            Margin = new Thickness(0, 0, -12, 0),
+        };
+        SwitchClick.Attach(toggle);
+        return toggle;
+    }
 
     private static Visibility ShowIf(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
 
@@ -449,12 +469,11 @@ public sealed partial class SettingsWindow : Window
                 ProtectionStatus.Paused => (radio.Summary, "Paused"),
                 ProtectionStatus.NoAdapter => (Strings.SettingsNoAdapterDescription, "Alert"),
                 ProtectionStatus.AccessDenied => (Strings.SettingsAccessDeniedDescription, "Alert"),
-                _ => (Strings.SettingsRadioDescription(radio.Name), null),
+                _ => (Strings.SettingsRadioDescription(radio.Name), "Off"),
             };
             row.Set(radio.Name, description);
 
-            badge.Visibility = ShowIf(badgeName is not null);
-            if (badgeName is not null && badgeName != _badgeName)
+            if (badgeName != _badgeName)
                 badge.Source = new BitmapImage(new Uri($"ms-appx:///Assets/Status/{badgeName}Overlay.png"))
                 {
                     DecodePixelType = DecodePixelType.Logical,
@@ -465,7 +484,7 @@ public sealed partial class SettingsWindow : Window
             privacy.Visibility = ShowIf(radio.Status == ProtectionStatus.AccessDenied);
             pause.Visibility = ShowIf(radio.Status == ProtectionStatus.Active || Paused);
             ((FontIcon)pause.Content).Glyph = Paused ? "\uF5B0" : "\uF8AE";
-            var tip = Paused ? Strings.TrayMenuResume : Strings.SettingsPauseButton;
+            var tip = Paused ? Strings.SettingsResumeRadio(radio.Name) : Strings.SettingsPauseRadio(radio.Name);
             ToolTipService.SetToolTip(pause, tip);
             AutomationProperties.SetName(pause, tip);
         }

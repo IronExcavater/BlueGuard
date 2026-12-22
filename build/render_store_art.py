@@ -3,7 +3,7 @@
 """Renders the Microsoft Store art in store/ from the app's own window captures.
 
 Captures come from a Debug build: create LocalState/capture, open the settings window, and the app renders
-active/paused in light and dark into that folder. Then:  python build/render_store_art.py <capture folder>
+the window (active/paused) and the tray menu in light and dark into that folder. Then:  python build/render_store_art.py <capture folder>
 Needs Microsoft Edge and Pillow. No trademarked imagery: the art uses only BlueGuard's own logo and UI.
 """
 import os
@@ -38,7 +38,9 @@ p { font-size: 42px; line-height: 1.38; color: rgba(255,255,255,.80); font-weigh
 .win { position: absolute; border-radius: 14px; overflow: hidden;
   box-shadow: 0 50px 140px rgba(0,8,40,.55), 0 0 0 1.5px rgba(255,255,255,.10); }
 .win img { display: block; width: 100%%; }
-.close { position: absolute; font-family: "Segoe Fluent Icons"; }
+.menu { position: absolute; filter: drop-shadow(0 30px 60px rgba(0,8,40,.6)); }
+.status { display: flex; flex-direction: column; align-items: center; gap: 28px; font-size: 44px; font-weight: 600; }
+.status img { width: 300px; }
 """
 
 
@@ -46,26 +48,22 @@ def waves(cx, cy, radii):
     return "".join(f'<div class="waves" style="left:{cx}px;top:{cy}px;width:{2*r}px;height:{2*r}px"></div>' for r in radii)
 
 
-def window(capture, x, y, height, dark, crop=None):
-    """One window capture with its Close caption button, which the XAML render leaves out."""
+def window(capture, x, y, height, crop=None):
+    """One window capture, title bar and Close button included."""
     img = Image.open(capture).convert("RGBA")
     if crop:
         img = img.crop(crop)
-    # The title bar reaches past the window's right edge (see SettingsWindow.FitTitleBar), and the
-    # capture keeps that overflow as transparent columns.
     img = img.crop(img.getchannel("A").getbbox())
-    scale = height / img.height
-    width = round(img.width * scale)
-    close = ""
-    if not crop:  # Close sits centred in the last 46px of the 48px-high title bar.
-        size = 10 * CAPTURE_SCALE * scale
-        close = (f'<span class="close" style="left:{width - 23 * CAPTURE_SCALE * scale - size / 2}px;'
-                 f'top:{24 * CAPTURE_SCALE * scale - size / 2}px;font-size:{size}px;line-height:1;'
-                 f'color:{"#fff" if dark else "#1a1a1a"}">&#xE8BB;</span>')
+    width = round(img.width * height / img.height)
     path = pathlib.Path(tempfile.gettempdir()) / f"bg_crop_{pathlib.Path(capture).stem}_{bool(crop)}.png"
     img.save(path)
     return (f'<div class="win" style="left:{x}px;top:{y}px;width:{width}px">'
-            f'<img src="{path.as_uri()}">{close}</div>')
+            f'<img src="{path.as_uri()}"></div>')
+
+
+def menu(capture, x, y, width):
+    """A tray menu capture; it carries its own rounded border."""
+    return f'<img class="menu" src="{pathlib.Path(capture).as_uri()}" style="left:{x}px;top:{y}px;width:{width}px">'
 
 
 def cards(capture):
@@ -111,23 +109,30 @@ def main(captures):
     c = pathlib.Path(captures)
     OUT.mkdir(exist_ok=True)
 
-    screenshot(1, "Your radios<br>stay on.",
-               "BlueGuard switches Bluetooth and Wi-Fi back on the moment something turns them off — "
-               "a driver hiccup, an app or a stray click.",
-               window(c / "active-dark.png", 1440, 120, 1200, dark=True))
-    screenshot(2, "Pause when<br>you mean it.",
-               "Pause each radio on its own for 15 minutes, an hour or four. Protection picks back up by itself.",
-               window(c / "paused-light.png", 1440, 130, 1180, dark=False))
-    # The Behavior card, close up: its header and both rows.
+    # The tray menu with Pause open, cascading left the way it does from the taskbar corner.
+    scale = 780 / Image.open(c / "tray-dark.png").width
+    screenshot(1, "Everything<br>from the tray.",
+               "Pause, resume or switch each radio from the notification area. Middle-click the icon "
+               "or press Ctrl+Alt+B to turn protection on or off.",
+               menu(c / "tray-pause-dark.png", 1320, 380 - round(6 * scale), round(Image.open(c / "tray-pause-dark.png").width * scale)) +
+               menu(c / "tray-dark.png", 1320 + round(Image.open(c / "tray-pause-dark.png").width * scale) + 10, 380, 780))
+    status = "".join(f'<div class="status"><img src="{(REPO / "BlueGuard/Assets/Status" / f"{icon}.png").as_uri()}">{label}</div>'
+                     for icon, label in [("Active", "Protected"), ("Paused", "Paused"), ("Off", "Off"), ("Alert", "Needs attention")])
+    screenshot(2, "Status at<br>a glance.",
+               "The tray and taskbar icons show whether your radios are protected, paused, off or need you.",
+               f'<div style="position:absolute;left:1340px;top:250px;width:1000px;display:grid;'
+               f'grid-template-columns:1fr 1fr;row-gap:90px">{status}</div>')
+    # The Behavior card, close up: its header and all its rows.
     top, bottom = cards(c / "active-dark.png")[1]
     behavior = (0, top - round(46 * CAPTURE_SCALE), Image.open(c / "active-dark.png").width, bottom + round(16 * CAPTURE_SCALE))
     screenshot(3, "Knows when to<br>step aside.",
-               "Airplane mode is always respected, and restore notifications are yours to turn on or off.",
-               window(c / "active-dark.png", 1180, 440, 560, dark=True, crop=behavior))
+               "Airplane mode is always respected, Energy Saver can pause protection to save battery, "
+               "and notifications are up to you.",
+               window(c / "active-dark.png", 1260, 260, 920, crop=behavior))
     screenshot(4, "Made for<br>Windows 11.",
-               "Mica, light and dark themes, plus tray and taskbar icons that show status at a glance.",
-               window(c / "active-light.png", 1200, 260, 900, dark=False) +
-               window(c / "active-dark.png", 1760, 150, 1140, dark=True))
+               "Mica, light and dark themes, in seven languages. Pause each radio on its own, for as long as you need.",
+               window(c / "paused-light.png", 1200, 260, 900) +
+               window(c / "active-dark.png", 1760, 150, 1140))
 
     logo = LOGO.as_uri()
     tagline = "Keeps your radios switched on."

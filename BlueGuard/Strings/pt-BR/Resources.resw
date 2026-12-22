@@ -64,9 +64,6 @@
   <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
     <value>Desligar mesmo assim</value>
   </data>
-  <data name="SettingsProtectionDescription" xml:space="preserve">
-    <value>Liga os rádios novamente sempre que forem desligados.</value>
-  </data>
   <data name="SettingsRadioDescription" xml:space="preserve">
     <value>Liga o {0} novamente sempre que ele for desligado.</value>
   </data>
@@ -130,8 +127,26 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Requer atenção</value>
   </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>Desativar a proteção</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>Ativar a proteção</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>Enquanto a proteção estiver ativada, o BlueGuard liga novamente o Bluetooth e o Wi-Fi sempre que algo os desligar.</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>Pausar a proteção do {0}</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>Retomar a proteção do {0}</value>
+  </data>
   <data name="MoreOptions" xml:space="preserve">
     <value>Mais opções</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>Fechar</value>
   </data>
   <data name="OpenBluetoothSettings" xml:space="preserve">
     <value>Configurações de Bluetooth</value>
@@ -173,7 +188,7 @@
     <value>Pressione as teclas…</value>
   </data>
   <data name="SettingsHotkeyChange" xml:space="preserve">
-    <value>Alterar atalho</value>
+    <value>Alterar atalho: clique e pressione as novas teclas</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} já está sendo usado por outro aplicativo.</value>

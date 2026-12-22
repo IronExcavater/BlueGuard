@@ -43,11 +43,13 @@
         </Grid.RowDefinitions>
 
         <!-- Icon and subtitle carry the overall status, the switch turns it all on or off, and the
-             menu holds links that don't need a row. Tall caption buttons keep everything on one centre line. -->
+             menu holds links that don't need a row. -->
         <TitleBar x:Name="AppTitleBar">
             <TitleBar.Resources>
                 <!-- The empty middle of the title bar is drag area enough, so the More button can sit by Close. -->
                 <x:Double x:Key="TitleBarMinDragRegionWidth">0</x:Double>
+                <!-- Full height, so Close lights up to the window's edge like a real caption button. -->
+                <VerticalAlignment x:Key="TitleBarRightHeaderVerticalAlignment">Stretch</VerticalAlignment>
             </TitleBar.Resources>
             <!-- Used instead of TitleBar's Icon and Title, which are fixed at the smaller caption size. -->
             <TitleBar.LeftHeader>
@@ -59,15 +61,29 @@
                 </StackPanel>
             </TitleBar.LeftHeader>
             <TitleBar.RightHeader>
-                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
                     <TextBlock x:Name="ProtectionLabel" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
                     <ToggleSwitch x:Name="ProtectionSwitch" OnContent="" OffContent="" MinWidth="0" Width="52"
                                   Margin="0,0,-12,0" VerticalAlignment="Center" />
-                    <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Margin="4,0,4,0" VerticalAlignment="Center">
+                    <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Margin="4,0,0,0" VerticalAlignment="Center">
                         <FontIcon Glyph="&#xE712;" FontSize="16" />
                         <Button.Flyout>
                             <MenuFlyout x:Name="MoreMenu" Placement="BottomEdgeAlignedRight" />
                         </Button.Flyout>
+                    </Button>
+                    <!-- Windows' own caption buttons keep Close lit when the pointer jumps from it straight onto
+                         More, so the window has none and draws its only one, Close, here. -->
+                    <Button x:Name="CloseButton" Width="46" VerticalAlignment="Stretch" CornerRadius="0" Padding="0"
+                            BorderThickness="0" Click="OnClose">
+                        <Button.Resources>
+                            <!-- Transparent red, not white: the hover fade would pass through a pale tint on the way. -->
+                            <SolidColorBrush x:Key="ButtonBackground" Color="#00C42B1C" />
+                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#C42B1C" />
+                            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#C83C30" />
+                            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White" />
+                            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#E6FFFFFF" />
+                        </Button.Resources>
+                        <FontIcon Glyph="&#xE8BB;" FontSize="10" />
                     </Button>
                 </StackPanel>
             </TitleBar.RightHeader>

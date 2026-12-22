@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run (dev build)",
+      "detail": "Build, register the package and launch it",
+      "type": "shell",
+      "command": "pwsh -NoProfile -File build/Start-Dev.ps1",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Test",
+      "type": "shell",
+      "command": "dotnet test BlueGuard.Tests",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Package (Store bundle)",
+      "detail": "Unsigned x64 + arm64 bundle in artifacts/package",
+      "type": "shell",
+      "command": "pwsh -NoProfile -File build/Build-Packages.ps1 -Version ${input:version} -Bundle",
+      "problemMatcher": "$msCompile"
+    }
+  ],
+  "inputs": [
+    { "id": "version", "type": "promptString", "description": "Package version", "default": "1.2.0.0" }
+  ]
+}

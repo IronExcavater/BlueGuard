@@ -64,9 +64,6 @@
   <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
     <value>Turn off anyway</value>
   </data>
-  <data name="SettingsProtectionDescription" xml:space="preserve">
-    <value>Turn radios back on whenever they're switched off.</value>
-  </data>
   <data name="SettingsRadioDescription" xml:space="preserve">
     <value>Turns {0} back on whenever it's switched off.</value>
   </data>
@@ -130,8 +127,26 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Needs attention</value>
   </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>Turn off protection</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>Turn on protection</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>While protection is on, BlueGuard turns Bluetooth and Wi-Fi back on whenever something switches them off.</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>Pause {0} protection</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>Resume {0} protection</value>
+  </data>
   <data name="MoreOptions" xml:space="preserve">
     <value>More options</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>Close</value>
   </data>
   <data name="OpenBluetoothSettings" xml:space="preserve">
     <value>Bluetooth settings</value>
@@ -173,7 +188,7 @@
     <value>Press keys…</value>
   </data>
   <data name="SettingsHotkeyChange" xml:space="preserve">
-    <value>Change shortcut</value>
+    <value>Change shortcut: click, then press the new keys</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} is already used by another app.</value>

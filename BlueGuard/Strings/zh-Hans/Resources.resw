@@ -64,9 +64,6 @@
   <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
     <value>仍然关闭</value>
   </data>
-  <data name="SettingsProtectionDescription" xml:space="preserve">
-    <value>无线电被关闭时立即重新打开。</value>
-  </data>
   <data name="SettingsRadioDescription" xml:space="preserve">
     <value>{0} 被关闭时立即重新打开。</value>
   </data>
@@ -130,8 +127,26 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>需要注意</value>
   </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>关闭保护</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>开启保护</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>保护开启时，只要蓝牙或 Wi-Fi 被关闭，BlueGuard 就会将其重新打开。</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>暂停{0}保护</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>恢复{0}保护</value>
+  </data>
   <data name="MoreOptions" xml:space="preserve">
     <value>更多选项</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>关闭</value>
   </data>
   <data name="OpenBluetoothSettings" xml:space="preserve">
     <value>蓝牙设置</value>
@@ -173,7 +188,7 @@
     <value>请按键…</value>
   </data>
   <data name="SettingsHotkeyChange" xml:space="preserve">
-    <value>更改快捷方式</value>
+    <value>更改快捷方式：单击，然后按下新的按键</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} 已被其他应用使用。</value>

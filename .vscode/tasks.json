@@ -25,6 +25,6 @@
     }
   ],
   "inputs": [
-    { "id": "version", "type": "promptString", "description": "Package version", "default": "1.2.0.0" }
+    { "id": "version", "type": "promptString", "description": "Package version", "default": "1.2.1.0" }
   ]
 }

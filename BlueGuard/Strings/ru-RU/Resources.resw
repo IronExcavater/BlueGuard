@@ -13,6 +13,10 @@
     <value>System.Resources.ResXResourceWriter</value>
   </resheader>
 
+  <!-- LeftToRight or RightToLeft: the layout direction of this language. -->
+  <data name="FlowDirection" xml:space="preserve">
+    <value>LeftToRight</value>
+  </data>
   <data name="AppName" xml:space="preserve">
     <value>BlueGuard</value>
   </data>

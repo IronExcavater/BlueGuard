@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using System.Globalization;
+using Microsoft.UI.Xaml;
 using Windows.ApplicationModel.Resources;
 
 namespace BlueGuard.Resources;
@@ -13,6 +14,9 @@ namespace BlueGuard.Resources;
 internal static class Strings
 {
     private static readonly ResourceLoader Loader = ResourceLoader.GetForViewIndependentUse();
+
+    // Comes with the strings, so the layout always matches the language actually shown.
+    internal static FlowDirection FlowDirection => Enum.Parse<FlowDirection>(Loader.GetString(nameof(FlowDirection)));
 
     internal static string AppName => Loader.GetString(nameof(AppName));
 

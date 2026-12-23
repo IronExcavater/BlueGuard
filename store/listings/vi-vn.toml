@@ -1,0 +1,52 @@
+tagline = "Bluetooth và Wi-Fi luôn được bật."
+
+short_description = "Giữ cho Bluetooth và Wi-Fi của bạn luôn bật. BlueGuard nằm trong khu vực thông báo và bật lại ngay kết nối không dây khi có gì đó tắt nó, có thể tạm dừng riêng từng kết nối và tuân theo chế độ trên máy bay."
+
+description = """
+BlueGuard giữ cho Bluetooth và Wi-Fi của bạn luôn bật. Khi có gì đó tắt một kết nối không dây (lỗi trình điều khiển, ứng dụng khác, bản cập nhật Windows hoặc một cú bấm nhầm), BlueGuard sẽ bật lại ngay.
+
+Ứng dụng nằm trong khu vực thông báo và không làm phiền bạn:
+• Bảo vệ Bluetooth, Wi-Fi hoặc cả hai, mỗi kết nối có công tắc riêng.
+• Tạm dừng một kết nối trong 15 phút, một giờ, bốn giờ hoặc cho đến khi bạn tiếp tục. Khoảng tạm dừng có thời hạn sẽ tự kết thúc.
+• Tuân theo chế độ trên máy bay, và có thể tạm dừng bảo vệ khi Trình tiết kiệm năng lượng của Windows đang bật để tiết kiệm pin.
+• Bật hoặc tắt bảo vệ từ bất cứ đâu bằng phím tắt (Ctrl+Alt+B hoặc phím bạn chọn), hoặc bấm chuột giữa vào biểu tượng trên khay.
+• Biểu tượng trên khay và thanh tác vụ cho biết trạng thái ngay lập tức, còn menu khay có các nút điều khiển nhanh.
+• Thông báo cho bạn biết khi một kết nối được bật lại, kèm nút để tạm dừng hoặc tắt kết nối đó. Bạn có thể tắt các thông báo này; lỗi luôn được hiển thị.
+• Có thể khởi động cùng Windows, theo chủ đề sáng hoặc tối của bạn và chạy ở chế độ hiệu quả của Windows.
+
+Có {languages} ngôn ngữ. BlueGuard hoạt động ngoại tuyến và không thu thập dữ liệu."""
+
+features = [
+    "Bật lại Bluetooth và Wi-Fi mỗi khi bị tắt",
+    "Bảo vệ riêng từng kết nối",
+    "Tạm dừng một kết nối trong 15 phút, 1 giờ, 4 giờ hoặc cho đến khi bạn tiếp tục",
+    "Tuân theo chế độ trên máy bay",
+    "Có thể tạm dừng khi Trình tiết kiệm năng lượng của Windows đang bật",
+    "Phím tắt để bật hoặc tắt bảo vệ từ bất cứ đâu",
+    "Điều khiển nhanh trong menu khay; bấm chuột giữa vào biểu tượng để bật hoặc tắt bảo vệ",
+    "Biểu tượng trên khay và thanh tác vụ cho biết trạng thái bảo vệ",
+    "Thông báo tùy chọn mỗi khi một kết nối được bật lại",
+    "Hoạt động ngoại tuyến và không thu thập dữ liệu cá nhân",
+]
+
+search_terms = ["không dây", "sóng vô tuyến", "kết nối", "khay hệ thống", "tự kết nối lại", "mạng", "tiện ích"]
+
+[[screenshots]]
+title = "Mọi thứ\ntừ khay."
+text = "Tạm dừng, tiếp tục hoặc bật tắt từng kết nối từ khu vực thông báo. Bấm chuột giữa vào biểu tượng hoặc nhấn Ctrl+Alt+B để bật hoặc tắt bảo vệ."
+caption = "Tạm dừng, tiếp tục hoặc bật tắt từng kết nối ngay từ menu khay."
+
+[[screenshots]]
+title = "Trạng thái\ntrong nháy mắt."
+text = "Biểu tượng trên khay và thanh tác vụ cho biết các kết nối đang được bảo vệ, tạm dừng, tắt hay cần đến bạn."
+caption = "Biểu tượng trên khay và thanh tác vụ cho biết các kết nối đang được bảo vệ, tạm dừng, tắt hay cần chú ý."
+
+[[screenshots]]
+title = "Biết khi nào\nnên dừng."
+text = "Luôn tuân theo chế độ trên máy bay, Trình tiết kiệm năng lượng có thể tạm dừng bảo vệ để tiết kiệm pin, và thông báo là tùy bạn."
+caption = "Tuân theo chế độ trên máy bay, có thể tạm dừng khi tiết kiệm năng lượng và có phím tắt dùng được từ bất cứ đâu."
+
+[[screenshots]]
+title = "Dành cho\nWindows 11."
+text = "Mica, chủ đề sáng và tối, {languages} ngôn ngữ. Tạm dừng riêng từng kết nối, bao lâu tùy bạn."
+caption = "Được thiết kế cho Windows 11, với Mica cùng chủ đề sáng và tối."

@@ -1,0 +1,52 @@
+tagline = "Bluetooth en Wi-Fi die aan blijven."
+
+short_description = "Houdt Bluetooth en Wi-Fi ingeschakeld. BlueGuard staat in het systeemvak en zet een radio meteen weer aan als iets hem uitschakelt, met een pauze per radio en respect voor de vliegtuigstand."
+
+description = """
+BlueGuard houdt Bluetooth en Wi-Fi ingeschakeld. Als iets een radio uitschakelt (een driverprobleem, een andere app, een Windows-update of een verkeerde klik), zet BlueGuard hem meteen weer aan.
+
+Het staat in het systeemvak en loopt je niet in de weg:
+• Bescherm Bluetooth, Wi-Fi of allebei, elk met een eigen schakelaar.
+• Pauzeer een radio 15 minuten, een uur, vier uur of tot je hervat. Pauzes met een tijd eindigen vanzelf.
+• De vliegtuigstand wordt gerespecteerd, en de bescherming kan pauzeren zolang Windows Energiebesparing aan staat, om de batterij te sparen.
+• Zet de bescherming overal aan of uit met een sneltoets (Ctrl+Alt+B, of een eigen combinatie), of klik met de middelste muisknop op het pictogram in het systeemvak.
+• Pictogrammen in het systeemvak en op de taakbalk tonen de status in één oogopslag, en het systeemvakmenu heeft snelle bediening.
+• Een melding laat weten wanneer een radio weer is ingeschakeld, met knoppen om hem te pauzeren of uit te zetten. Je kunt deze meldingen uitzetten; fouten worden altijd getoond.
+• Start desgewenst met Windows, volgt je lichte of donkere thema en draait in de efficiëntiemodus van Windows.
+
+Beschikbaar in {languages} talen. BlueGuard werkt offline en verzamelt geen gegevens."""
+
+features = [
+    "Zet Bluetooth en Wi-Fi weer aan zodra ze worden uitgeschakeld",
+    "Bescherm elke radio afzonderlijk",
+    "Pauzeer een radio 15 minuten, 1 uur, 4 uur of tot je hervat",
+    "Respecteert de vliegtuigstand",
+    "Kan pauzeren zolang Windows Energiebesparing aan staat",
+    "Sneltoets om de bescherming overal aan of uit te zetten",
+    "Snelle bediening in het systeemvakmenu; middelklik op het pictogram om de bescherming te wisselen",
+    "Pictogrammen in het systeemvak en op de taakbalk die de beschermingsstatus tonen",
+    "Optionele melding telkens wanneer een radio wordt hersteld",
+    "Werkt offline en verzamelt geen persoonsgegevens",
+]
+
+search_terms = ["draadloos", "radio", "connectiviteit", "systeemvak", "automatisch verbinden", "netwerk", "hulpprogramma"]
+
+[[screenshots]]
+title = "Alles vanuit\nhet systeemvak."
+text = "Pauzeer, hervat of wissel elke radio vanuit het systeemvak. Klik met de middelste knop op het pictogram of druk op Ctrl+Alt+B om de bescherming aan of uit te zetten."
+caption = "Pauzeer, hervat of wissel elke radio rechtstreeks vanuit het systeemvakmenu."
+
+[[screenshots]]
+title = "Status in één\noogopslag."
+text = "De pictogrammen in het systeemvak en op de taakbalk tonen of je radio's beschermd, gepauzeerd of uit zijn, of je nodig hebben."
+caption = "Pictogrammen in het systeemvak en op de taakbalk tonen of je radio's beschermd, gepauzeerd, uit of aandacht nodig hebben."
+
+[[screenshots]]
+title = "Weet wanneer het\nopzij moet."
+text = "De vliegtuigstand wordt altijd gerespecteerd, Energiebesparing kan de bescherming pauzeren om de batterij te sparen, en meldingen bepaal je zelf."
+caption = "Respecteert de vliegtuigstand, kan pauzeren tijdens Energiebesparing en heeft een sneltoets die overal werkt."
+
+[[screenshots]]
+title = "Gemaakt voor\nWindows 11."
+text = "Mica, licht en donker thema, in {languages} talen. Pauzeer elke radio afzonderlijk, zo lang als je wilt."
+caption = "Gemaakt voor Windows 11, met Mica en een licht en donker thema."

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+
+  <!-- LeftToRight or RightToLeft: the layout direction of this language. -->
+  <data name="FlowDirection" xml:space="preserve">
+    <value>LeftToRight</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>BlueGuard</value>
+  </data>
+  <data name="TrayMenuProtection" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="TrayMenuStartup" xml:space="preserve">
+    <value>Windows के साथ शुरू करें</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>बाहर निकलें</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>सेटिंग्स</value>
+  </data>
+  <data name="TrayMenuReopenAfterToggle" xml:space="preserve">
+    <value>ट्रे मेनू खुला रखें</value>
+  </data>
+  <data name="TrayMenuPause" xml:space="preserve">
+    <value>1 घंटे के लिए रोकें</value>
+  </data>
+  <data name="TrayMenuResume" xml:space="preserve">
+    <value>सुरक्षा फिर शुरू करें</value>
+  </data>
+  <data name="StatusProtected" xml:space="preserve">
+    <value>सुरक्षित</value>
+  </data>
+  <data name="StatusPaused" xml:space="preserve">
+    <value>{0} तक रुका हुआ</value>
+  </data>
+  <data name="StatusNoAdapter" xml:space="preserve">
+    <value>कोई अडैप्टर नहीं मिला</value>
+  </data>
+  <data name="StatusAccessDenied" xml:space="preserve">
+    <value>वायरलेस एक्सेस अवरुद्ध है</value>
+  </data>
+  <data name="StatusOff" xml:space="preserve">
+    <value>सुरक्षा बंद है</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NotificationRestoredBody" xml:space="preserve">
+    <value>{0} बंद हो गया था और अपने आप फिर से चालू कर दिया गया।</value>
+  </data>
+  <data name="NotificationRestoredBodyFailed" xml:space="preserve">
+    <value>{0} बंद हो गया था और अपने आप फिर से चालू नहीं किया जा सका।</value>
+  </data>
+  <data name="NotificationRestoredActionTurnOff" xml:space="preserve">
+    <value>फिर भी बंद करें</value>
+  </data>
+  <data name="SettingsRadioDescription" xml:space="preserve">
+    <value>{0} बंद होने पर उसे हर बार फिर से चालू करता है।</value>
+  </data>
+  <data name="SettingsNoAdapterDescription" xml:space="preserve">
+    <value>कोई अडैप्टर नहीं मिला। अडैप्टर कनेक्ट होते ही सुरक्षा शुरू हो जाएगी।</value>
+  </data>
+  <data name="SettingsAirplaneHeader" xml:space="preserve">
+    <value>हवाई जहाज़ मोड का ध्यान रखें</value>
+  </data>
+  <data name="SettingsAirplaneDescription" xml:space="preserve">
+    <value>हवाई जहाज़ मोड चालू रहने पर वायरलेस बंद रहने दें।</value>
+  </data>
+  <data name="SettingsStartupDescription" xml:space="preserve">
+    <value>साइन इन करने पर BlueGuard को सूचना क्षेत्र में शुरू करें।</value>
+  </data>
+  <data name="SettingsAccessDeniedDescription" xml:space="preserve">
+    <value>Windows की गोपनीयता सेटिंग्स में BlueGuard को वायरलेस नियंत्रित करने की अनुमति दें।</value>
+  </data>
+  <data name="SettingsOpenPrivacySettings" xml:space="preserve">
+    <value>सेटिंग्स खोलें</value>
+  </data>
+  <data name="SettingsPauseButton" xml:space="preserve">
+    <value>सुरक्षा रोकें</value>
+  </data>
+  <data name="PauseFor15Minutes" xml:space="preserve">
+    <value>15 मिनट के लिए</value>
+  </data>
+  <data name="PauseFor1Hour" xml:space="preserve">
+    <value>1 घंटे के लिए</value>
+  </data>
+  <data name="PauseFor4Hours" xml:space="preserve">
+    <value>4 घंटे के लिए</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>संस्करण {0}</value>
+  </data>
+  <data name="AboutSourceCode" xml:space="preserve">
+    <value>सोर्स कोड</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>समस्या की रिपोर्ट करें</value>
+  </data>
+  <data name="RadioBluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="RadioWiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="SettingsReopenDescription" xml:space="preserve">
+    <value>कोई विकल्प क्लिक करने के बाद भी ट्रे मेनू खुला रहता है, ताकि आप एक साथ कई विकल्प बदल सकें।</value>
+  </data>
+  <data name="SettingsNotifyHeader" xml:space="preserve">
+    <value>फिर से चालू होने पर सूचित करें</value>
+  </data>
+  <data name="SettingsNotifyDescription" xml:space="preserve">
+    <value>हर बार वायरलेस फिर से चालू होने पर सूचना दिखाएँ। विफलताएँ हमेशा दिखाई जाती हैं।</value>
+  </data>
+  <data name="StatusPausedShort" xml:space="preserve">
+    <value>रुका हुआ</value>
+  </data>
+  <data name="StatusAttention" xml:space="preserve">
+    <value>ध्यान देना ज़रूरी</value>
+  </data>
+  <data name="ProtectionTipOn" xml:space="preserve">
+    <value>सुरक्षा बंद करें</value>
+  </data>
+  <data name="ProtectionTipOff" xml:space="preserve">
+    <value>सुरक्षा चालू करें</value>
+  </data>
+  <data name="ProtectionTipDetail" xml:space="preserve">
+    <value>सुरक्षा चालू रहने पर, Bluetooth या Wi-Fi के बंद होते ही BlueGuard उन्हें फिर से चालू कर देता है।</value>
+  </data>
+  <data name="SettingsPauseRadio" xml:space="preserve">
+    <value>{0} की सुरक्षा रोकें</value>
+  </data>
+  <data name="SettingsResumeRadio" xml:space="preserve">
+    <value>{0} की सुरक्षा फिर शुरू करें</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>और विकल्प</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="OpenBluetoothSettings" xml:space="preserve">
+    <value>Bluetooth सेटिंग्स</value>
+  </data>
+  <data name="OpenWiFiSettings" xml:space="preserve">
+    <value>Wi-Fi सेटिंग्स</value>
+  </data>
+  <data name="SectionRadios" xml:space="preserve">
+    <value>वायरलेस</value>
+  </data>
+  <data name="SectionBehavior" xml:space="preserve">
+    <value>व्यवहार</value>
+  </data>
+  <data name="SectionStartup" xml:space="preserve">
+    <value>स्टार्टअप और ट्रे</value>
+  </data>
+  <data name="TrayMenuOpenSettings" xml:space="preserve">
+    <value>सभी सेटिंग्स…</value>
+  </data>
+  <data name="StateOn" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="StateOff" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="PauseUntilResumed" xml:space="preserve">
+    <value>जब तक मैं फिर शुरू न करूँ</value>
+  </data>
+  <data name="StatusPausedIndefinitely" xml:space="preserve">
+    <value>आपके फिर शुरू करने तक रुका हुआ</value>
+  </data>
+  <data name="SettingsHotkeyHeader" xml:space="preserve">
+    <value>कीबोर्ड शॉर्टकट</value>
+  </data>
+  <data name="SettingsHotkeyDescription" xml:space="preserve">
+    <value>कहीं से भी सुरक्षा चालू या बंद करें।</value>
+  </data>
+  <data name="SettingsHotkeyRecording" xml:space="preserve">
+    <value>कुंजियाँ दबाएँ…</value>
+  </data>
+  <data name="SettingsHotkeyChange" xml:space="preserve">
+    <value>शॉर्टकट बदलें: क्लिक करें, फिर नई कुंजियाँ दबाएँ</value>
+  </data>
+  <data name="SettingsHotkeyInUse" xml:space="preserve">
+    <value>{0} का उपयोग पहले से कोई दूसरा ऐप कर रहा है।</value>
+  </data>
+  <data name="StatusOn" xml:space="preserve">
+    <value>सुरक्षा चालू है</value>
+  </data>
+  <data name="StatusPausedEnergySaver" xml:space="preserve">
+    <value>ऊर्जा सेवर चालू रहने तक रुका हुआ</value>
+  </data>
+  <data name="SettingsEnergySaverHeader" xml:space="preserve">
+    <value>ऊर्जा सेवर के दौरान रोकें</value>
+  </data>
+  <data name="SettingsEnergySaverDescription" xml:space="preserve">
+    <value>बैटरी बचाने के लिए, Windows ऊर्जा सेवर चालू रहने पर वायरलेस बंद रहने दें।</value>
+  </data>
+</root>

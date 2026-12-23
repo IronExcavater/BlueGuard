@@ -62,6 +62,7 @@ public sealed partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+        RootGrid.FlowDirection = Strings.FlowDirection;
 
         Title = TitleText.Text = Strings.AppName;
         ExtendsContentIntoTitleBar = true;
@@ -157,81 +158,6 @@ public sealed partial class SettingsWindow : Window
         _syncing = false;
         if (RootGrid.IsLoaded) FitToContent(center: false);
     }
-
-#if DEBUG
-    // Store screenshots: renders the window's real XAML at 3x, so captures stay sharp on any display.
-    internal async Task CaptureAsync(global::Windows.Storage.StorageFolder folder, string name, UiState state, ElementTheme theme)
-    {
-        // Theme resources are only re-read on a theme change, so the opposite theme is applied first.
-        RootGrid.RequestedTheme = theme == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
-        RootGrid.RequestedTheme = theme;
-        // Mica isn't part of the render; its base colours stand in so text stays readable.
-        RootGrid.Background = new SolidColorBrush(theme == ElementTheme.Dark
-            ? global::Windows.UI.Color.FromArgb(255, 32, 32, 32) : global::Windows.UI.Color.FromArgb(255, 243, 243, 243));
-        Update(state);
-        RootGrid.RasterizationScale = 3; // re-rasterises text and vectors at 3x rather than upscaling pixels
-        await Task.Delay(800);
-        // The capture window is rarely the foreground one; the title bar shouldn't render as inactive.
-        foreach (var visualState in new[] { "LeftHeaderVisible", "RightHeaderVisible" })
-            VisualStateManager.GoToState(AppTitleBar, visualState, false);
-
-        await SaveAsync(folder, name, RootGrid);
-        RootGrid.RasterizationScale = RootGrid.XamlRoot.RasterizationScale;
-    }
-
-    // Store screenshots: the tray's own menu items in a real MenuFlyoutPresenter (an open menu is a
-    // popup, which can't be rendered to a bitmap). The items are borrowed and handed back afterwards.
-    // Highlight shows a submenu item as open.
-    internal async Task CaptureMenuAsync(global::Windows.Storage.StorageFolder folder, string name,
-        IList<MenuFlyoutItemBase> items, ElementTheme theme, Control? highlight = null)
-    {
-        var borrowed = items.ToList();
-        while (items.Count > 0) items.RemoveAt(items.Count - 1);
-        // The presenter lays out icon and toggle columns when it's given its items as an ItemsSource.
-        var owner = new MenuFlyout();
-        foreach (var item in borrowed) owner.Items.Add(item);
-        var presenter = new MenuFlyoutPresenter
-        {
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Top,
-            // Acrylic isn't part of a render; the menu's solid fallback colour stands in.
-            Background = new SolidColorBrush(theme == ElementTheme.Dark
-                ? global::Windows.UI.Color.FromArgb(255, 44, 44, 44) : global::Windows.UI.Color.FromArgb(255, 249, 249, 249)),
-            RequestedTheme = theme == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark,
-            ItemsSource = owner.Items,
-        };
-        Grid.SetRowSpan(presenter, 2);
-        RootGrid.Children.Add(presenter);
-        presenter.RequestedTheme = theme; // theme resources are only re-read on a change
-        presenter.RasterizationScale = 3;
-        await Task.Delay(800);
-        if (highlight is not null) VisualStateManager.GoToState(highlight, "SubMenuOpened", false);
-        await Task.Delay(300);
-
-        await SaveAsync(folder, name, presenter);
-        RootGrid.Children.Remove(presenter);
-        presenter.ItemsSource = null;
-        while (owner.Items.Count > 0) owner.Items.RemoveAt(owner.Items.Count - 1);
-        foreach (var item in borrowed) items.Add(item);
-    }
-
-    private static async Task SaveAsync(global::Windows.Storage.StorageFolder folder, string name, FrameworkElement element)
-    {
-        var bitmap = new RenderTargetBitmap();
-        await bitmap.RenderAsync(element, (int)(element.ActualWidth * 3), 0);
-        var pixels = await bitmap.GetPixelsAsync();
-
-        var file = await folder.CreateFileAsync($"{name}.png", global::Windows.Storage.CreationCollisionOption.ReplaceExisting);
-        using var stream = await file.OpenAsync(global::Windows.Storage.FileAccessMode.ReadWrite);
-        var encoder = await global::Windows.Graphics.Imaging.BitmapEncoder.CreateAsync(
-            global::Windows.Graphics.Imaging.BitmapEncoder.PngEncoderId, stream);
-        encoder.SetPixelData(global::Windows.Graphics.Imaging.BitmapPixelFormat.Bgra8,
-            global::Windows.Graphics.Imaging.BitmapAlphaMode.Premultiplied,
-            (uint)bitmap.PixelWidth, (uint)bitmap.PixelHeight, 96, 96,
-            System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions.ToArray(pixels));
-        await encoder.FlushAsync();
-    }
-#endif
 
     private void ApplyOverlay()
     {

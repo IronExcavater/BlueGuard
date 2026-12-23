@@ -1,0 +1,52 @@
+tagline = "Bluetooth und WLAN bleiben an."
+
+short_description = "Hält Bluetooth und WLAN eingeschaltet. BlueGuard läuft im Infobereich und schaltet eine Funkverbindung sofort wieder ein, wenn etwas sie ausschaltet, mit einer Pause für jede Funkverbindung und Rücksicht auf den Flugzeugmodus."
+
+description = """
+BlueGuard hält Bluetooth und WLAN eingeschaltet. Wenn etwas eine Funkverbindung ausschaltet (ein Treiberproblem, eine andere App, ein Windows-Update oder ein versehentlicher Klick), schaltet BlueGuard sie sofort wieder ein.
+
+Die App läuft im Infobereich und bleibt im Hintergrund:
+• Bluetooth, WLAN oder beides schützen, jeweils mit eigenem Schalter.
+• Eine Funkverbindung für 15 Minuten, eine Stunde, vier Stunden oder bis du fortsetzt pausieren. Zeitlich begrenzte Pausen enden von selbst.
+• Der Flugzeugmodus wird berücksichtigt, und der Schutz kann pausieren, solange der Windows-Energiesparmodus aktiv ist, um Akku zu sparen.
+• Den Schutz von überall per Tastenkombination (Strg+Alt+B oder eine eigene) ein- oder ausschalten, oder mit der mittleren Maustaste auf das Symbol im Infobereich klicken.
+• Symbole im Infobereich und in der Taskleiste zeigen den Status auf einen Blick, und das Infobereich-Menü bietet schnelle Steuerelemente.
+• Eine Benachrichtigung meldet, wenn eine Funkverbindung wieder eingeschaltet wurde, mit Schaltflächen zum Pausieren oder Ausschalten. Diese Benachrichtigungen lassen sich abschalten; Fehler werden immer angezeigt.
+• Startet auf Wunsch mit Windows, folgt deinem hellen oder dunklen Design und läuft im Windows-Effizienzmodus.
+
+Verfügbar in {languages} Sprachen. BlueGuard funktioniert offline und sammelt keine Daten."""
+
+features = [
+    "Schaltet Bluetooth und WLAN wieder ein, sobald sie ausgeschaltet werden",
+    "Jede Funkverbindung einzeln schützen",
+    "Eine Funkverbindung für 15 Minuten, 1 Stunde, 4 Stunden oder bis du fortsetzt pausieren",
+    "Berücksichtigt den Flugzeugmodus",
+    "Kann pausieren, solange der Windows-Energiesparmodus aktiv ist",
+    "Tastenkombination, um den Schutz von überall ein- oder auszuschalten",
+    "Schnelle Steuerelemente im Infobereich-Menü; Mittelklick auf das Symbol schaltet den Schutz um",
+    "Symbole im Infobereich und in der Taskleiste zeigen den Schutzstatus",
+    "Optionale Benachrichtigung bei jeder Wiederherstellung",
+    "Funktioniert offline und sammelt keine personenbezogenen Daten",
+]
+
+search_terms = ["drahtlos", "Funk", "Konnektivität", "Infobereich", "automatisch verbinden", "Netzwerk", "Dienstprogramm"]
+
+[[screenshots]]
+title = "Alles direkt\nim Infobereich."
+text = "Jede Funkverbindung im Infobereich pausieren, fortsetzen oder umschalten. Mittelklick auf das Symbol oder Ctrl+Alt+B schaltet den Schutz ein oder aus."
+caption = "Jede Funkverbindung direkt im Infobereich-Menü pausieren, fortsetzen oder umschalten."
+
+[[screenshots]]
+title = "Status auf\neinen Blick."
+text = "Die Symbole im Infobereich und in der Taskleiste zeigen, ob deine Funkverbindungen geschützt, pausiert oder aus sind oder dich brauchen."
+caption = "Symbole im Infobereich und in der Taskleiste zeigen, ob deine Funkverbindungen geschützt, pausiert, aus oder eine Aktion erforderlich sind."
+
+[[screenshots]]
+title = "Weiß, wann es\nzurücktritt."
+text = "Der Flugzeugmodus wird immer berücksichtigt, der Energiesparmodus kann den Schutz pausieren, und Benachrichtigungen sind deine Wahl."
+caption = "Berücksichtigt den Flugzeugmodus, kann im Energiesparmodus pausieren und hat eine Tastenkombination, die überall funktioniert."
+
+[[screenshots]]
+title = "Gemacht für\nWindows 11."
+text = "Mica, helles und dunkles Design, in {languages} Sprachen. Jede Funkverbindung einzeln pausieren, so lange du willst."
+caption = "Für Windows 11 gemacht, mit Mica sowie hellem und dunklem Design."

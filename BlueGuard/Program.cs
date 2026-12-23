@@ -17,7 +17,12 @@ public static class Program
         WinRT.ComWrappersSupport.InitializeComWrappers();
 
         var main = AppInstance.FindOrRegisterForKey("BlueGuard");
+#if DEBUG
+        // Captures run on their own, beside a running instance.
+        if (!main.IsCurrent && !Views.StoreCapture.Requested)
+#else
         if (!main.IsCurrent)
+#endif
         {
             // ponytail: blocking wait is fine here — no window or message loop exists yet on this STA.
             var args = AppInstance.GetCurrent().GetActivatedEventArgs();

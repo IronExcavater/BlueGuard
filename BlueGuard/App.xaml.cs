@@ -38,6 +38,13 @@ public partial class App : Application
 
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
+#if DEBUG
+        if (StoreCapture.Requested)
+        {
+            StoreCapture.Run();
+            return;
+        }
+#endif
         _settings = new AppSettings(new LocalSettingsStore());
         _protection = new ProtectionService(_settings);
         _startup = new StartupService();
@@ -173,49 +180,7 @@ public partial class App : Application
         EfficiencyMode.Set(false);
         SyncUi();
         _window.Activate();
-#if DEBUG
-        _ = CaptureStoreScreenshotsAsync(_window).ContinueWith(t => System.IO.File.WriteAllText(
-            System.IO.Path.Combine(global::Windows.Storage.ApplicationData.Current.LocalFolder.Path, "capture-error.txt"), t.Exception!.ToString()),
-            TaskContinuationOptions.OnlyOnFaulted);
-#endif
     }
-
-#if DEBUG
-    // Creating LocalState\capture makes the next settings window render Store screenshots into it, once:
-    // the "done" file it leaves stops later windows from showing sample states. Delete it to capture again.
-    private async Task CaptureStoreScreenshotsAsync(SettingsWindow window)
-    {
-        if (await global::Windows.Storage.ApplicationData.Current.LocalFolder.TryGetItemAsync("capture")
-            is not global::Windows.Storage.StorageFolder folder || await folder.TryGetItemAsync("done") is not null) return;
-
-        await Task.Delay(1500);
-        var wifi = new RadioUi(RadioType.WiFi, true, ProtectionStatus.Active, null);
-        UiState Sample(RadioUi bluetooth) => new(true, bluetooth, wifi,
-            RespectAirplaneMode: true, NotifyOnRestore: true, Startup: true, ReopenAfterToggle: true,
-            HotkeyEnabled: true, Shortcut: GlobalHotkey.Describe(GlobalHotkey.DefaultModifiers, GlobalHotkey.DefaultKey),
-            HotkeyAvailable: true, PauseOnEnergySaver: false);
-
-        var active = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Active, null));
-        var paused = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Paused, DateTimeOffset.Now.AddHours(1)));
-        await window.CaptureAsync(folder, "active-dark", active, ElementTheme.Dark);
-        await window.CaptureAsync(folder, "active-light", active, ElementTheme.Light);
-        await window.CaptureAsync(folder, "paused-dark", paused, ElementTheme.Dark);
-        await window.CaptureAsync(folder, "paused-light", paused, ElementTheme.Light);
-
-        // The tray menu, with its Pause submenu open beside it.
-        using var tray = new TrayService();
-        tray.Update(active);
-        var pause = tray.Menu.Items.OfType<Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem>().First();
-        foreach (var theme in new[] { ElementTheme.Dark, ElementTheme.Light })
-        {
-            var suffix = theme == ElementTheme.Dark ? "dark" : "light";
-            await window.CaptureMenuAsync(folder, $"tray-{suffix}", tray.Menu.Items, theme, highlight: pause);
-            await window.CaptureMenuAsync(folder, $"tray-pause-{suffix}", pause.Items, theme);
-        }
-        await folder.CreateFileAsync("done");
-        window.Close();
-    }
-#endif
 
     // One place pushes state to the tray and the window, so neither can drift from the other.
     private void SyncUi()

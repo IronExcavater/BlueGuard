@@ -108,6 +108,8 @@ internal sealed class TrayService : IDisposable
             },
         };
 
+        SetFlowDirection(flyout.Items);
+
         _icon = new TaskbarIcon
         {
             ToolTipText = Strings.AppName,
@@ -121,6 +123,16 @@ internal sealed class TrayService : IDisposable
         Protection.Item.Loaded += (_, _) => FadeOnClose();
     }
 
+    // SecondWindow has its own left-to-right root, so each item carries the direction itself.
+    private static void SetFlowDirection(IEnumerable<MenuFlyoutItemBase> items)
+    {
+        foreach (var item in items)
+        {
+            item.FlowDirection = Strings.FlowDirection;
+            if (item is MenuFlyoutSubItem sub) SetFlowDirection(sub.Items);
+        }
+    }
+
     private static readonly PropertyInfo? MenuFlyoutProperty =
         typeof(TaskbarIcon).GetProperty("ContextMenuFlyout", BindingFlags.NonPublic | BindingFlags.Instance);
     private MenuFlyout? _fadingMenu;
@@ -131,7 +143,7 @@ internal sealed class TrayService : IDisposable
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(TaskbarIcon))]
     private void FadeOnClose()
     {
-        if (MenuFlyoutProperty?.GetValue(_icon) is not MenuFlyout menu || menu == _fadingMenu || Protection.Item.XamlRoot is not { } root) return;
+        if (!_icon.IsCreated || MenuFlyoutProperty?.GetValue(_icon) is not MenuFlyout menu || menu == _fadingMenu || Protection.Item.XamlRoot is not { } root) return;
         _fadingMenu = menu;
         MenuFade.Attach(menu);
         MenuWindows.HoldHides(Win32Interop.GetWindowFromWindowId(root.ContentIslandEnvironment.AppWindowId), () => MenuFade.IsFading);
@@ -140,7 +152,7 @@ internal sealed class TrayService : IDisposable
     public void Create() => _icon.ForceCreate();
 
 #if DEBUG
-    // Store screenshots render the menu's own items; this instance's icon is never created.
+    // StoreCapture renders the menu's own items; that instance's icon is never created.
     internal MenuFlyout Menu => (MenuFlyout)_icon.ContextFlyout;
 #endif
 

@@ -51,7 +51,7 @@
     <value>未找到适配器</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>无线电访问已被阻止</value>
+    <value>Windows 阻止了访问</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>保护已关闭</value>
@@ -78,13 +78,13 @@
     <value>遵从飞行模式</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>飞行模式开启时保持无线电关闭。</value>
+    <value>飞行模式开启时暂停保护。</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>登录时在通知区域启动 BlueGuard。</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>请在 Windows 隐私设置中允许 BlueGuard 控制无线电。</value>
+    <value>保护需要你在 Windows 隐私设置中授予权限。</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>打开设置</value>
@@ -123,7 +123,7 @@
     <value>恢复时通知</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>每次重新打开无线电时显示通知。失败时始终显示。</value>
+    <value>每次保护重新打开某项功能时显示通知。失败时始终显示。</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>已暂停</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>需要注意</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>关闭保护</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>开启保护</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>保护开启时，只要蓝牙或 Wi-Fi 被关闭，BlueGuard 就会将其重新打开。</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>打开或关闭保护</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>暂停{0}保护</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Wi-Fi 设置</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>无线电</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>行为</value>
@@ -207,6 +198,6 @@
     <value>节能模式期间暂停</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Windows 节能模式开启时保持无线电关闭，以节省电量。</value>
+    <value>Windows 节能模式开启时暂停保护，以节省电量。</value>
   </data>
 </root>

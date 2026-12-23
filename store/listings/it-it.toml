@@ -1,45 +1,45 @@
 tagline = "Bluetooth e Wi-Fi che restano attivi."
 
-short_description = "Mantiene attivi Bluetooth e Wi-Fi. BlueGuard vive nell'area di notifica e riattiva subito una radio quando qualcosa la disattiva, con una pausa per ogni radio e il rispetto della modalità aereo."
+short_description = "Mantiene attivi Bluetooth e Wi-Fi. BlueGuard vive nell'area di notifica e li riattiva subito quando qualcosa li disattiva, con una pausa per ciascuno e il rispetto della modalità aereo."
 
 description = """
-BlueGuard mantiene attivi Bluetooth e Wi-Fi. Quando qualcosa disattiva una radio (un problema del driver, un'altra app, un aggiornamento di Windows o un clic per sbaglio), BlueGuard la riattiva subito.
+BlueGuard mantiene attivi Bluetooth e Wi-Fi. Quando qualcosa disattiva uno dei due (un problema del driver, un'altra app, un aggiornamento di Windows o un clic per sbaglio), BlueGuard lo riattiva subito.
 
 Vive nell'area di notifica e non ti disturba:
 • Proteggi Bluetooth, Wi-Fi o entrambi, ciascuno con il proprio interruttore.
-• Sospendi una radio per 15 minuti, un'ora, quattro ore o finché non riprendi. Le pause a tempo terminano da sole.
+• Sospendi la protezione per 15 minuti, un'ora, quattro ore o finché non riprendi. Le pause a tempo terminano da sole.
 • La modalità aereo viene rispettata e la protezione può sospendersi mentre il risparmio energia di Windows è attivo, per risparmiare batteria.
 • Attiva o disattiva la protezione da qualsiasi punto con una scelta rapida da tastiera (Ctrl+Alt+B o una a tua scelta), oppure fai clic con il pulsante centrale sull'icona nell'area di notifica.
 • Le icone nell'area di notifica e sulla barra delle applicazioni mostrano lo stato a colpo d'occhio, e il menu dell'area di notifica offre comandi rapidi.
-• Una notifica ti avvisa quando una radio è stata riattivata, con pulsanti per sospenderla o disattivarla. Puoi disattivare queste notifiche; gli errori vengono sempre mostrati.
+• Una notifica ti avvisa quando Bluetooth o Wi-Fi è stato riattivato, con pulsanti per sospenderlo o disattivarlo. Puoi disattivare queste notifiche; gli errori vengono sempre mostrati.
 • Se vuoi si avvia con Windows, segue il tema chiaro o scuro e funziona nella modalità efficienza di Windows.
 
 Disponibile in {languages} lingue. BlueGuard funziona offline e non raccoglie dati."""
 
 features = [
     "Riattiva Bluetooth e Wi-Fi ogni volta che vengono disattivati",
-    "Proteggi ogni radio separatamente",
-    "Sospendi una radio per 15 minuti, 1 ora, 4 ore o finché non riprendi",
+    "Proteggi Bluetooth, Wi-Fi o entrambi",
+    "Sospendi la protezione per 15 minuti, 1 ora, 4 ore o finché non riprendi",
     "Rispetta la modalità aereo",
     "Può sospendersi mentre il risparmio energia di Windows è attivo",
     "Scelta rapida da tastiera per attivare o disattivare la protezione da qualsiasi punto",
     "Comandi rapidi nel menu dell'area di notifica; clic centrale sull'icona per cambiare la protezione",
     "Icone nell'area di notifica e sulla barra delle applicazioni che mostrano lo stato della protezione",
-    "Notifica facoltativa ogni volta che una radio viene ripristinata",
+    "Notifica facoltativa ogni volta che Bluetooth o Wi-Fi viene ripristinato",
     "Funziona offline e non raccoglie dati personali",
 ]
 
-search_terms = ["wireless", "radio", "connettività", "area di notifica", "riconnessione automatica", "rete", "utilità"]
+search_terms = ["wireless", "bluetooth si disattiva", "connettività", "area di notifica", "riconnessione automatica", "rete", "utilità"]
 
 [[screenshots]]
 title = "Tutto dall'area\ndi notifica."
-text = "Sospendi, riprendi o cambia ogni radio dall'area di notifica. Fai clic con il pulsante centrale sull'icona o premi Ctrl+Alt+B per attivare o disattivare la protezione."
-caption = "Sospendi, riprendi o cambia ogni radio direttamente dal menu dell'area di notifica."
+text = "Sospendi, riprendi o cambia la protezione dall'area di notifica. Fai clic con il pulsante centrale sull'icona o premi Ctrl+Alt+B per attivare o disattivare la protezione."
+caption = "Sospendi, riprendi o cambia la protezione direttamente dal menu dell'area di notifica."
 
 [[screenshots]]
 title = "Lo stato a\ncolpo d'occhio."
-text = "Le icone nell'area di notifica e sulla barra delle applicazioni mostrano se le radio sono protette, in pausa, disattivate o hanno bisogno di te."
-caption = "Le icone nell'area di notifica e sulla barra delle applicazioni mostrano se le radio sono protette, in pausa, disattivate o richiedono attenzione."
+text = "Le icone nell'area di notifica e sulla barra delle applicazioni mostrano se la protezione è attiva, in pausa, disattivata o ha bisogno di te."
+caption = "Le icone nell'area di notifica e sulla barra delle applicazioni mostrano se la protezione è attiva, in pausa, disattivata o richiede attenzione."
 
 [[screenshots]]
 title = "Sa quando farsi\nda parte."
@@ -48,5 +48,5 @@ caption = "Rispetta la modalità aereo, può sospendersi con il risparmio energi
 
 [[screenshots]]
 title = "Fatto per\nWindows 11."
-text = "Mica, temi chiaro e scuro, in {languages} lingue. Sospendi ogni radio separatamente, per tutto il tempo che ti serve."
+text = "Mica, temi chiaro e scuro, in {languages} lingue. Sospendi ogni protezione separatamente, per tutto il tempo che ti serve."
 caption = "Progettato per Windows 11, con Mica e temi chiaro e scuro."

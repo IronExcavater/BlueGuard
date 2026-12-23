@@ -15,6 +15,8 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
     // ponytail: fixed settle delay so airplane mode's flag is written before we check it. Raise it if that races.
     private static readonly TimeSpan SettleDelay = TimeSpan.FromMilliseconds(750);
 
+    private const int RestoreAttempts = 3;
+
     private readonly SemaphoreSlim _lock = new(1, 1);
     private DeviceWatcher? _watcher;
     private Radio? _radio;
@@ -70,7 +72,7 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
 
         // Covers a radio that went off while we weren't watching: before start, asleep or paused.
         if (radio?.State == RadioState.Off)
-            await RestoreAsync(radio);
+            await RestoreAsync();
     }
 
     // The guard must already be stopped, or it would turn the radio straight back on.
@@ -106,20 +108,33 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
     private async void OnStateChanged(Radio sender, object args)
     {
         if (sender.State == RadioState.Off)
-            await RestoreAsync(sender);
+            await RestoreAsync();
     }
 
     // A refresh and a StateChanged can both see the same Off; only one restores and notifies.
-    private async Task RestoreAsync(Radio radio)
+    private async Task RestoreAsync()
     {
         if (Interlocked.Exchange(ref _restoring, 1) == 1) return;
         try
         {
-            await Task.Delay(SettleDelay);
-            if (!IsRunning || radio.State != RadioState.Off || !shouldRestore()) return;
-
-            var result = await radio.SetStateAsync(RadioState.On);
-            Restored?.Invoke(this, result == RadioAccessStatus.Allowed);
+            // A driver that's still resetting can refuse or throw, so it gets a few tries, each after a longer wait.
+            for (var attempt = 1; attempt <= RestoreAttempts; attempt++)
+            {
+                await Task.Delay(SettleDelay * attempt);
+                try
+                {
+                    // Read afresh each time: a refresh may have replaced the radio meanwhile.
+                    if (!IsRunning || _radio is not { State: RadioState.Off } radio || !shouldRestore()) return;
+                    if (await radio.SetStateAsync(RadioState.On) != RadioAccessStatus.Allowed) continue;
+                }
+                catch (Exception)
+                {
+                    continue;
+                }
+                Restored?.Invoke(this, true);
+                return;
+            }
+            Restored?.Invoke(this, false);
         }
         finally { _restoring = 0; }
     }

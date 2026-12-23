@@ -1,45 +1,45 @@
 tagline = "Le Bluetooth et le Wi-Fi restent activés."
 
-short_description = "Garde votre Bluetooth et votre Wi-Fi activés. BlueGuard se loge dans la zone de notification et réactive aussitôt une radio quand quelque chose la désactive, avec une pause pour chaque radio et le respect du mode Avion."
+short_description = "Garde votre Bluetooth et votre Wi-Fi activés. BlueGuard se loge dans la zone de notification et les réactive aussitôt quand quelque chose les désactive, avec une pause pour chacun et le respect du mode Avion."
 
 description = """
-BlueGuard garde votre Bluetooth et votre Wi-Fi activés. Quand quelque chose désactive une radio (un souci de pilote, une autre application, une mise à jour de Windows ou un clic malencontreux), BlueGuard la réactive aussitôt.
+BlueGuard garde votre Bluetooth et votre Wi-Fi activés. Quand quelque chose désactive l'un des deux (un souci de pilote, une autre application, une mise à jour de Windows ou un clic malencontreux), BlueGuard le réactive aussitôt.
 
 Il se loge dans la zone de notification et se fait oublier :
 • Protégez le Bluetooth, le Wi-Fi ou les deux, chacun avec son propre interrupteur.
-• Suspendez une radio pendant 15 minutes, une heure, quatre heures ou jusqu'à ce que vous repreniez. Les pauses minutées se terminent d'elles-mêmes.
+• Suspendez la protection pendant 15 minutes, une heure, quatre heures ou jusqu'à ce que vous repreniez. Les pauses minutées se terminent d'elles-mêmes.
 • Le mode Avion est respecté, et la protection peut se suspendre tant que l'économiseur d'énergie de Windows est activé, pour préserver la batterie.
 • Activez ou désactivez la protection depuis n'importe où avec un raccourci clavier (Ctrl+Alt+B, ou celui de votre choix), ou d'un clic du milieu sur l'icône de la zone de notification.
 • Les icônes de la zone de notification et de la barre des tâches montrent l'état d'un coup d'œil, et le menu de la zone de notification offre des commandes rapides.
-• Une notification vous signale qu'une radio a été réactivée, avec des boutons pour la suspendre ou la désactiver. Vous pouvez couper ces notifications ; les échecs sont toujours signalés.
+• Une notification vous signale que le Bluetooth ou le Wi-Fi a été réactivé, avec des boutons pour le suspendre ou le désactiver. Vous pouvez couper ces notifications ; les échecs sont toujours signalés.
 • Démarre avec Windows si vous le souhaitez, suit votre thème clair ou sombre et s'exécute en mode efficacité de Windows.
 
 Disponible en {languages} langues. BlueGuard fonctionne hors connexion et ne collecte aucune donnée."""
 
 features = [
     "Réactive le Bluetooth et le Wi-Fi dès qu'ils sont désactivés",
-    "Protégez chaque radio séparément",
-    "Suspendez une radio pendant 15 minutes, 1 heure, 4 heures ou jusqu'à ce que vous repreniez",
+    "Protégez le Bluetooth, le Wi-Fi ou les deux",
+    "Suspendez la protection pendant 15 minutes, 1 heure, 4 heures ou jusqu'à ce que vous repreniez",
     "Respecte le mode Avion",
     "Peut se suspendre tant que l'économiseur d'énergie de Windows est activé",
     "Raccourci clavier pour activer ou désactiver la protection depuis n'importe où",
     "Commandes rapides dans le menu de la zone de notification ; clic du milieu sur l'icône pour basculer la protection",
     "Icônes de la zone de notification et de la barre des tâches indiquant l'état de la protection",
-    "Notification facultative à chaque réactivation d'une radio",
+    "Notification facultative à chaque réactivation du Bluetooth ou du Wi-Fi",
     "Fonctionne hors connexion et ne collecte aucune donnée personnelle",
 ]
 
-search_terms = ["sans fil", "radio", "connectivité", "zone de notification", "reconnexion auto", "réseau", "utilitaire"]
+search_terms = ["sans fil", "bluetooth se désactive", "connectivité", "zone de notification", "reconnexion auto", "réseau", "utilitaire"]
 
 [[screenshots]]
 title = "Tout depuis la\nzone de notification."
-text = "Suspendez, reprenez ou basculez chaque radio depuis la zone de notification. Clic du milieu sur l'icône ou Ctrl+Alt+B pour activer ou désactiver la protection."
-caption = "Suspendez, reprenez ou basculez chaque radio directement depuis le menu de la zone de notification."
+text = "Suspendez, reprenez ou basculez la protection depuis la zone de notification. Clic du milieu sur l'icône ou Ctrl+Alt+B pour activer ou désactiver la protection."
+caption = "Suspendez, reprenez ou basculez la protection directement depuis le menu de la zone de notification."
 
 [[screenshots]]
 title = "L'état en un\ncoup d'œil."
-text = "Les icônes de la zone de notification et de la barre des tâches indiquent si vos radios sont protégées, suspendues, désactivées ou ont besoin de vous."
-caption = "Les icônes de la zone de notification et de la barre des tâches indiquent si vos radios sont protégées, suspendues, désactivées ou demandent une action."
+text = "Les icônes de la zone de notification et de la barre des tâches indiquent si la protection est activée, suspendue, désactivée ou a besoin de vous."
+caption = "Les icônes de la zone de notification et de la barre des tâches indiquent si la protection est activée, suspendue, désactivée ou demande une action."
 
 [[screenshots]]
 title = "Sait s'effacer\nau bon moment."
@@ -48,5 +48,5 @@ caption = "Respecte le mode Avion, peut se suspendre avec l'économiseur d'éner
 
 [[screenshots]]
 title = "Conçu pour\nWindows 11."
-text = "Mica, thèmes clair et sombre, en {languages} langues. Suspendez chaque radio séparément, aussi longtemps que nécessaire."
+text = "Mica, thèmes clair et sombre, en {languages} langues. Suspendez chaque protection séparément, aussi longtemps que nécessaire."
 caption = "Conçu pour Windows 11, avec Mica et des thèmes clair et sombre."

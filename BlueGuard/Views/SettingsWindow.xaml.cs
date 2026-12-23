@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Text.RegularExpressions;
 using BlueGuard.Core.Protection;
 using BlueGuard.Resources;
 using Microsoft.UI.Windowing;
@@ -86,7 +87,7 @@ public sealed partial class SettingsWindow : Window
         // The master switch sits in the title bar; the radios below dim while it's off.
         ProtectionLabel.Text = Strings.TrayMenuProtection;
         AutomationProperties.SetName(ProtectionSwitch, Strings.TrayMenuProtection);
-        ProtectionHeader.Text = Strings.SectionRadios;
+        ProtectionHeader.Text = Strings.TrayMenuProtection;
         _bluetooth = AddRadio(RadioType.Bluetooth, "\uE7F6");
         _wifi = AddRadio(RadioType.WiFi, "\uE701");
 
@@ -138,10 +139,9 @@ public sealed partial class SettingsWindow : Window
         _overlayText = state.StatusIcon switch { "Active" => Strings.StatusProtected, "Off" => Strings.StatusOff, _ => state.Subtitle };
 
         ProtectionSwitch.IsOn = state.ProtectionOn;
-        // What a click does (and its shortcut), then what protection means.
-        var tip = state.ProtectionOn ? Strings.ProtectionTipOn : Strings.ProtectionTipOff;
+        var tip = Strings.ProtectionTip;
         if (state.HotkeyEnabled && state.HotkeyAvailable) tip += $" ({state.Shortcut})";
-        ToolTipService.SetToolTip(ProtectionSwitch, $"{tip}\n{Strings.ProtectionTipDetail}");
+        ToolTipService.SetToolTip(ProtectionSwitch, tip);
         _bluetooth.Update(state.Bluetooth, state.ProtectionOn);
         _wifi.Update(state.WiFi, state.ProtectionOn);
         _airplaneSwitch.IsOn = state.RespectAirplaneMode;
@@ -354,6 +354,11 @@ public sealed partial class SettingsWindow : Window
         return toggle;
     }
 
+    // XAML breaks Korean between any two syllables, where Korean readers expect whole words. A word joiner
+    // (invisible) in front of each syllable that continues a word leaves only the spaces to break at. It also
+    // keeps "Wi-Fi" in one piece.
+    private static string KeepWords(string text) => Regex.Replace(text, @"(?<=\S)(?=[가-힣])|(?<=Wi-)(?=Fi)", "\u2060");
+
     private static Visibility ShowIf(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
 
     // ToggleSwitch.Toggled also fires for programmatic IsOn changes; Update must not echo back.
@@ -367,8 +372,11 @@ public sealed partial class SettingsWindow : Window
     {
         public void Set(string title, string? description)
         {
-            Title.Text = title;
-            Description.Text = description ?? "";
+            Title.Text = KeepWords(title);
+            Description.Text = KeepWords(description ?? "");
+            // Narrator gets the plain text.
+            AutomationProperties.SetName(Title, title);
+            AutomationProperties.SetName(Description, description ?? "");
             Description.Visibility = ShowIf(description is not null);
             foreach (var toggle in Actions.OfType<ToggleSwitch>())
                 AutomationProperties.SetName(toggle, title);

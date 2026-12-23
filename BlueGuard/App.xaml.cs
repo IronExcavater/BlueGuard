@@ -216,13 +216,13 @@ public partial class App : Application
 
         if (!e.Success)
         {
-            _notifications.Show(Strings.NotificationRestoredBodyFailed(name), OnToast);
+            _notifications.Show(e.Radio.ToString(), Strings.NotificationRestoredBodyFailed(name), OnToast);
             return;
         }
 
         // Failures always notify; successes only if the user wants to hear about them.
         if (!_settings.NotifyOnRestore) return;
-        _notifications.Show(Strings.NotificationRestoredBody(name), OnToast,
+        _notifications.Show(e.Radio.ToString(), Strings.NotificationRestoredBody(name), OnToast,
             (Strings.TrayMenuPause, NotificationService.PauseArgument),
             (Strings.NotificationRestoredActionTurnOff, NotificationService.TurnOffArgument));
     }

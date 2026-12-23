@@ -51,7 +51,7 @@
     <value>Bağdaştırıcı bulunamadı</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Radyo erişimi engellendi</value>
+    <value>Windows erişimi engelliyor</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Koruma kapalı</value>
@@ -78,13 +78,13 @@
     <value>Uçak modunu dikkate al</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Uçak modu açıkken radyoları kapalı bırak.</value>
+    <value>Uçak modu açıkken korumayı duraklat.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>Oturum açtığınızda BlueGuard'ı bildirim alanında başlat.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Windows gizlilik ayarlarında BlueGuard'ın radyoları denetlemesine izin verin.</value>
+    <value>Koruma için Windows gizlilik ayarlarında izniniz gerekiyor.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Ayarları aç</value>
@@ -123,7 +123,7 @@
     <value>Geri açıldığında bildir</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Bir radyo her yeniden açıldığında bildirim göster. Hatalar her zaman gösterilir.</value>
+    <value>Koruma bir şeyi her yeniden açtığında bildirim göster. Hatalar her zaman gösterilir.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Duraklatıldı</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>İlgilenilmesi gerekiyor</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Korumayı kapat</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Korumayı aç</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Koruma açıkken BlueGuard, Bluetooth ve Wi-Fi bağlantıları her kapatıldığında onları yeniden açar.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Korumayı aç veya kapat</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>{0} korumasını duraklat</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Wi-Fi ayarları</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Radyolar</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Davranış</value>
@@ -207,6 +198,6 @@
     <value>Enerji tasarrufu sırasında duraklat</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Pil tasarrufu için Windows Enerji tasarrufu açıkken radyoları kapalı bırak.</value>
+    <value>Pil tasarrufu için Windows Enerji tasarrufu açıkken korumayı duraklat.</value>
   </data>
 </root>

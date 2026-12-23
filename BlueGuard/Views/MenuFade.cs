@@ -1,18 +1,30 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Numerics;
+using Microsoft.UI.Composition;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Hosting;
+using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 
 namespace BlueGuard.Views;
 
-// WinUI menus animate open but vanish on close. This fades them out first, submenus included.
+// WinUI menus animate open but vanish on close. This fades them out, submenus included.
 internal static class MenuFade
 {
-    private static readonly Duration FadeDuration = TimeSpan.FromMilliseconds(100);
+    private static readonly TimeSpan FadeDuration = TimeSpan.FromMilliseconds(100);
+
+    // A menu's acrylic belongs to its popup and can't fade: it would go at once and leave bare text. This
+    // solid stand-in fades with the menu.
+    private const string BackingXaml = """
+        <Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" IsHitTestVisible="False" Opacity="0"
+                Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}" />
+        """;
 
     // True while a menu is fading out.
     public static bool IsFading { get; private set; }
@@ -38,29 +50,90 @@ internal static class MenuFade
         };
     }
 
+    // A submenu also closes on its own, when the pointer moves to another item, and nothing can hold that
+    // close; XAML keeps its popup up for a hide animation instead. The acrylic goes a frame before that
+    // starts, so a submenu shows its stand-in all along.
+    public static void Attach(MenuFlyoutSubItem submenu)
+    {
+        submenu.Items[0].Loaded += (sender, _) =>
+        {
+            var parent = (DependencyObject)sender;
+            while (parent is not (null or MenuFlyoutPresenter)) parent = VisualTreeHelper.GetParent(parent);
+            if (parent is not MenuFlyoutPresenter menu) return;
+
+            var visual = ElementCompositionPreview.GetElementVisual(menu);
+            visual.StopAnimation(nameof(Visual.Opacity));
+            visual.Opacity = 1; // the last hide animation left it transparent
+
+            var fade = visual.Compositor.CreateScalarKeyFrameAnimation();
+            fade.Target = nameof(Visual.Opacity);
+            fade.Duration = FadeDuration;
+            fade.InsertKeyFrame(1, 0, visual.Compositor.CreateCubicBezierEasingFunction(new Vector2(0.5f, 0), new Vector2(1, 1)));
+            ElementCompositionPreview.SetImplicitHideAnimation(menu, fade);
+            Backing(menu)?.Opacity = 1;
+        };
+    }
+
     private static void FadeOut(XamlRoot root, Action close)
     {
-        var menus = VisualTreeHelper.GetOpenPopupsForXamlRoot(root)
-            .Select(popup => popup.Child).OfType<MenuFlyoutPresenter>().ToList();
-        if (menus.Count == 0)
+        var popups = VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Where(p => p.Child is MenuFlyoutPresenter).ToList();
+        if (popups.Count == 0)
         {
             close();
             return;
         }
 
         var storyboard = new Storyboard();
-        foreach (var menu in menus)
+        Action dropAcrylic = () => { }, restore = () => { };
+        foreach (var popup in popups)
         {
+            var menu = (MenuFlyoutPresenter)popup.Child;
+            // Faded here with the rest, so its own fade (see Attach) would only show it again.
+            ElementCompositionPreview.SetImplicitHideAnimation(menu, null);
+
+            var (backing, acrylic) = (Backing(menu), popup.SystemBackdrop);
+            var opacity = backing?.Opacity ?? 0;
+            backing?.Opacity = 1;
+            dropAcrylic += () => popup.SystemBackdrop = null;
+            restore += () =>
+            {
+                backing?.Opacity = opacity;
+                popup.SystemBackdrop = acrylic;
+            };
+
             var fade = new DoubleAnimation { To = 0, Duration = FadeDuration, EasingFunction = new ExponentialEase { EasingMode = EasingMode.EaseIn } };
             Storyboard.SetTarget(fade, menu);
             Storyboard.SetTargetProperty(fade, nameof(UIElement.Opacity));
             storyboard.Children.Add(fade);
         }
+
+        // The stand-in has to be on screen before the acrylic goes, or the menu flashes see-through.
+        var timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
+        timer.Interval = FadeDuration / 3;
+        timer.IsRepeating = false;
+        timer.Tick += (_, _) => dropAcrylic();
         storyboard.Completed += (_, _) =>
         {
+            timer.Stop();
             close();
             storyboard.Stop(); // back to opaque for the next open; the popups are already shut
+            restore();
         };
         storyboard.Begin();
+        timer.Start();
+    }
+
+    // The menu's stand-in background, added behind its content the first time.
+    private static Border? Backing(MenuFlyoutPresenter menu)
+    {
+        if (VisualTreeHelper.GetChildrenCount(menu) == 0 || VisualTreeHelper.GetChild(menu, 0) is not Border frame) return null;
+        if (frame.Child is Grid { Tag: Border added }) return added;
+
+        var backing = (Border)XamlReader.Load(BackingXaml);
+        backing.CornerRadius = frame.CornerRadius;
+        var content = frame.Child;
+        frame.Child = null;
+        frame.Child = new Grid { Tag = backing, Children = { backing, content } };
+        return backing;
     }
 }

@@ -51,7 +51,7 @@
     <value>No adapter found</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Radio access is blocked</value>
+    <value>Windows is blocking access</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Protection is off</value>
@@ -78,13 +78,13 @@
     <value>Respect airplane mode</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Leave radios off while airplane mode is on.</value>
+    <value>Pause protection while airplane mode is on.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>Start BlueGuard in the notification area when you sign in.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Allow BlueGuard to control radios in Windows privacy settings.</value>
+    <value>Protection needs your permission in Windows privacy settings.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Open settings</value>
@@ -123,7 +123,7 @@
     <value>Notify when restored</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Show a notification each time a radio is turned back on. Failures are always shown.</value>
+    <value>Show a notification each time protection turns something back on. Failures are always shown.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Paused</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Needs attention</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Turn off protection</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Turn on protection</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>While protection is on, BlueGuard turns Bluetooth and Wi-Fi back on whenever something switches them off.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Turn protection on or off</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>Pause {0} protection</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Wi-Fi settings</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Radios</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Behavior</value>
@@ -207,6 +198,6 @@
     <value>Pause during Energy Saver</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Leave radios off while Windows Energy Saver is on, to save battery.</value>
+    <value>Pause protection while Windows Energy Saver is on, to save battery.</value>
   </data>
 </root>

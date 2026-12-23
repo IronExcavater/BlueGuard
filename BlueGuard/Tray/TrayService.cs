@@ -23,6 +23,14 @@ internal sealed class TrayService : IDisposable
     // SecondWindow ignores MenuFlyoutPresenterStyle, so width has to be set per item.
     private const double MenuItemMinWidth = 220;
 
+    // Headphones with the badge the Wi-Fi-off glyph (EB5E) has, on the same 20px grid; the font has no such icon.
+    private const string HeadphonesOff =
+        "M18.68,8.9 A8.75,8.75 0 0 0 1.25,10 V15.69 A3.06,3.06 0 0 0 4.31,18.75 H6.88 A.62,.62 0 0 0 7.5,18.13 V11.87 A.62,.62 0 0 0 6.88,11.25 H2.5 V10 A7.5,7.5 0 0 1 17.42,8.9 Z " +
+        "M6.25,12.5 H2.5 V15.62 A1.88,1.88 0 0 0 4.38,17.5 H6.25 Z " +
+        "M8.75,14.375 A5.625,5.625 0 0 1 20,14.375 A5.625,5.625 0 0 1 8.75,14.375 Z " +
+        "M14.375,15.32 L12.35,17.35 A.67,.67 0 0 1 11.4,16.4 L13.43,14.375 L11.4,12.35 A.67,.67 0 0 1 12.35,11.4 L14.375,13.43 " +
+        "L16.4,11.4 A.67,.67 0 0 1 17.35,12.35 L15.32,14.375 L17.35,16.4 A.67,.67 0 0 1 16.4,17.35 Z";
+
     private readonly TaskbarIcon _icon;
 
     // Pause offers the same lengths as the window; once anything is paused it becomes Resume.
@@ -59,11 +67,13 @@ internal sealed class TrayService : IDisposable
 
     public TrayService()
     {
-        Protection = new MenuToggle(Strings.TrayMenuProtection, MenuItemMinWidth, "\uEA18");
-        Bluetooth = new MenuToggle(Strings.RadioBluetooth, MenuItemMinWidth, "\uE7F6");
-        WiFi = new MenuToggle(Strings.RadioWiFi, MenuItemMinWidth, "\uE701", "\uEB5E");
-        Startup = new MenuToggle(Strings.TrayMenuStartup, MenuItemMinWidth, "\uE7E8");
-        KeepOpen = new MenuToggle(Strings.TrayMenuReopenAfterToggle, MenuItemMinWidth, "\uE718", "\uE77A");
+        Protection = new MenuToggle(Strings.TrayMenuProtection, MenuItemMinWidth, Glyph("\uEA18"));
+        Bluetooth = new MenuToggle(Strings.RadioBluetooth, MenuItemMinWidth, Glyph("\uE7F6"),
+            // Drawn paths mirror in a right-to-left menu; glyphs, and so the Wi-Fi icon, don't.
+            (IconElement)XamlReader.Load($"""<PathIcon xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" FlowDirection="LeftToRight" Data="{HeadphonesOff}" />"""));
+        WiFi = new MenuToggle(Strings.RadioWiFi, MenuItemMinWidth, Glyph("\uE701"), Glyph("\uEB5E"));
+        Startup = new MenuToggle(Strings.TrayMenuStartup, MenuItemMinWidth, Glyph("\uE7E8"));
+        KeepOpen = new MenuToggle(Strings.TrayMenuReopenAfterToggle, MenuItemMinWidth, Glyph("\uE718"), Glyph("\uE77A"));
 
         foreach (var (duration, text) in SettingsWindow.PauseOptions)
         {
@@ -109,6 +119,8 @@ internal sealed class TrayService : IDisposable
         };
 
         SetFlowDirection(flyout.Items);
+        MenuFade.Attach(_pause);
+        MenuFade.Attach(settings);
 
         _icon = new TaskbarIcon
         {
@@ -186,7 +198,7 @@ internal sealed class TrayService : IDisposable
         Protection.IsChecked = state.ProtectionOn;
         Bluetooth.IsChecked = state.Bluetooth.Enabled;
         WiFi.IsChecked = state.WiFi.Enabled;
-        Bluetooth.Item.IsEnabled = WiFi.Item.IsEnabled = state.ProtectionOn;
+        Bluetooth.IsEnabled = WiFi.IsEnabled = state.ProtectionOn;
         Startup.IsChecked = state.Startup;
         KeepOpen.IsChecked = state.ReopenAfterToggle;
 
@@ -225,10 +237,12 @@ internal sealed class TrayService : IDisposable
         return command;
     }
 
+    private static FontIcon Glyph(string glyph) => new() { Glyph = glyph };
+
     private static MenuFlyoutItem Item(string glyph, string text) => new()
     {
         Text = text,
-        Icon = new FontIcon { Glyph = glyph },
+        Icon = Glyph(glyph),
         MinWidth = MenuItemMinWidth,
     };
 

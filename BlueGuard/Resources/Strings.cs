@@ -47,9 +47,7 @@ internal static class Strings
     internal static string NotificationRestoredBodyFailed(string radio) => Format(nameof(NotificationRestoredBodyFailed), radio);
     internal static string NotificationRestoredActionTurnOff => Loader.GetString(nameof(NotificationRestoredActionTurnOff));
 
-    internal static string ProtectionTipOn => Loader.GetString(nameof(ProtectionTipOn));
-    internal static string ProtectionTipOff => Loader.GetString(nameof(ProtectionTipOff));
-    internal static string ProtectionTipDetail => Loader.GetString(nameof(ProtectionTipDetail));
+    internal static string ProtectionTip => Loader.GetString(nameof(ProtectionTip));
     internal static string SettingsPauseRadio(string radio) => Format(nameof(SettingsPauseRadio), radio);
     internal static string SettingsResumeRadio(string radio) => Format(nameof(SettingsResumeRadio), radio);
     internal static string SettingsRadioDescription(string radio) => Format(nameof(SettingsRadioDescription), radio);
@@ -88,7 +86,6 @@ internal static class Strings
     internal static string RadioBluetooth => Loader.GetString(nameof(RadioBluetooth));
     internal static string RadioWiFi => Loader.GetString(nameof(RadioWiFi));
 
-    internal static string SectionRadios => Loader.GetString(nameof(SectionRadios));
     internal static string SectionBehavior => Loader.GetString(nameof(SectionBehavior));
     internal static string SectionStartup => Loader.GetString(nameof(SectionStartup));
 

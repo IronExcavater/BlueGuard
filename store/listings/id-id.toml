@@ -1,13 +1,13 @@
 tagline = "Bluetooth dan Wi-Fi yang tetap menyala."
 
-short_description = "Menjaga Bluetooth dan Wi-Fi Anda tetap menyala. BlueGuard berada di area notifikasi dan langsung menyalakan kembali koneksi nirkabel saat ada yang mematikannya, dengan jeda untuk setiap koneksi dan tetap mematuhi mode pesawat."
+short_description = "Menjaga Bluetooth dan Wi-Fi Anda tetap menyala. BlueGuard berada di area notifikasi dan langsung menyalakannya kembali saat ada yang mematikannya, dengan jeda terpisah untuk masing-masing dan tetap mematuhi mode pesawat."
 
 description = """
-BlueGuard menjaga Bluetooth dan Wi-Fi Anda tetap menyala. Saat ada yang mematikan koneksi nirkabel (gangguan driver, aplikasi lain, pembaruan Windows, atau klik yang tidak disengaja), BlueGuard langsung menyalakannya kembali.
+BlueGuard menjaga Bluetooth dan Wi-Fi Anda tetap menyala. Saat ada yang mematikan salah satunya (gangguan driver, aplikasi lain, pembaruan Windows, atau klik yang tidak disengaja), BlueGuard langsung menyalakannya kembali.
 
 BlueGuard berada di area notifikasi dan tidak mengganggu:
 • Lindungi Bluetooth, Wi-Fi, atau keduanya, masing-masing dengan sakelarnya sendiri.
-• Jeda koneksi selama 15 menit, satu jam, empat jam, atau hingga Anda melanjutkannya. Jeda berwaktu berakhir dengan sendirinya.
+• Jeda perlindungan selama 15 menit, satu jam, empat jam, atau hingga Anda melanjutkannya. Jeda berwaktu berakhir dengan sendirinya.
 • Mode pesawat dipatuhi, dan perlindungan dapat dijeda selama Penghemat energi Windows aktif, untuk menghemat baterai.
 • Aktifkan atau nonaktifkan perlindungan dari mana saja dengan pintasan keyboard (Ctrl+Alt+B, atau pilihan Anda sendiri), atau klik tengah ikon baki.
 • Ikon baki dan bilah tugas menampilkan status secara sekilas, dan menu baki memiliki kontrol cepat.
@@ -19,7 +19,7 @@ Tersedia dalam {languages} bahasa. BlueGuard bekerja secara offline dan tidak me
 features = [
     "Menyalakan kembali Bluetooth dan Wi-Fi setiap kali dimatikan",
     "Lindungi setiap koneksi secara terpisah",
-    "Jeda koneksi selama 15 menit, 1 jam, 4 jam, atau hingga Anda melanjutkannya",
+    "Jeda perlindungan selama 15 menit, 1 jam, 4 jam, atau hingga Anda melanjutkannya",
     "Mematuhi mode pesawat",
     "Dapat dijeda selama Penghemat energi Windows aktif",
     "Pintasan keyboard untuk mengaktifkan atau menonaktifkan perlindungan dari mana saja",
@@ -29,17 +29,17 @@ features = [
     "Bekerja secara offline dan tidak mengumpulkan data pribadi",
 ]
 
-search_terms = ["nirkabel", "radio", "konektivitas", "baki sistem", "sambung otomatis", "jaringan", "utilitas"]
+search_terms = ["nirkabel", "bluetooth mati sendiri", "konektivitas", "baki sistem", "sambung otomatis", "jaringan", "utilitas"]
 
 [[screenshots]]
 title = "Semuanya\ndari baki."
-text = "Jeda, lanjutkan, atau ganti setiap koneksi dari area notifikasi. Klik tengah ikon atau tekan Ctrl+Alt+B untuk mengaktifkan atau menonaktifkan perlindungan."
-caption = "Jeda, lanjutkan, atau ganti setiap koneksi langsung dari menu baki."
+text = "Jeda, lanjutkan, atau ganti perlindungan dari area notifikasi. Klik tengah ikon atau tekan Ctrl+Alt+B untuk mengaktifkan atau menonaktifkan perlindungan."
+caption = "Jeda, lanjutkan, atau ganti perlindungan langsung dari menu baki."
 
 [[screenshots]]
 title = "Status dalam\nsekejap."
-text = "Ikon baki dan bilah tugas menunjukkan apakah koneksi Anda terlindungi, dijeda, nonaktif, atau membutuhkan Anda."
-caption = "Ikon baki dan bilah tugas menunjukkan apakah koneksi Anda terlindungi, dijeda, nonaktif, atau perlu perhatian."
+text = "Ikon baki dan bilah tugas menunjukkan apakah perlindungan aktif, dijeda, nonaktif, atau membutuhkan Anda."
+caption = "Ikon baki dan bilah tugas menunjukkan apakah perlindungan aktif, dijeda, nonaktif, atau perlu perhatian."
 
 [[screenshots]]
 title = "Tahu kapan\nharus menepi."
@@ -48,5 +48,5 @@ caption = "Mematuhi mode pesawat, dapat dijeda selama Penghemat energi, dan memi
 
 [[screenshots]]
 title = "Dibuat untuk\nWindows 11."
-text = "Mica, tema terang dan gelap, dalam {languages} bahasa. Jeda setiap koneksi secara terpisah, selama yang Anda perlukan."
+text = "Mica, tema terang dan gelap, dalam {languages} bahasa. Jeda setiap perlindungan secara terpisah, selama yang Anda perlukan."
 caption = "Dibuat untuk Windows 11, dengan Mica serta tema terang dan gelap."

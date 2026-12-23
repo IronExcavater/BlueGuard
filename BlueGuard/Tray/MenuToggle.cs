@@ -105,18 +105,16 @@ internal sealed class MenuToggle
 
     private static ControlTemplate? _template;
 
-    private readonly FontIcon _icon;
-    private readonly string _onGlyph, _offGlyph;
+    private readonly IconElement _onIcon, _offIcon;
     private readonly TextBlock _status, _hint;
     private readonly FrameworkElement _switch, _on, _off;
     private bool _isChecked;
     private UIElement? _root;
 
-    public MenuToggle(string text, double minWidth, string onGlyph, string? offGlyph = null)
+    public MenuToggle(string text, double minWidth, IconElement onIcon, IconElement? offIcon = null)
     {
-        _onGlyph = onGlyph;
-        _offGlyph = offGlyph ?? onGlyph;
-        _icon = new FontIcon { Glyph = _offGlyph };
+        _onIcon = onIcon;
+        _offIcon = offIcon ?? onIcon;
 
         _status = Caption();
         _hint = Caption();
@@ -133,7 +131,6 @@ internal sealed class MenuToggle
         {
             Text = text, // not drawn by the template, but still what Narrator reads
             MinWidth = minWidth,
-            Icon = _icon,
             Template = _template ??= (ControlTemplate)XamlReader.Load(Template),
             Tag = new Grid
             {
@@ -166,8 +163,6 @@ internal sealed class MenuToggle
         Item.MinHeight = 32;
         Item.Padding = ItemPadding;
 
-        // The template dims the text and icon; the switch dims with them.
-        Item.IsEnabledChanged += (_, _) => _switch.Opacity = Item.IsEnabled ? 1 : 0.4;
         IsChecked = false;
     }
 
@@ -200,13 +195,23 @@ internal sealed class MenuToggle
 
     public event EventHandler<bool>? Toggled;
 
+    // The template only dims the text. Set here because IsEnabledChanged isn't raised while the menu is closed.
+    public bool IsEnabled
+    {
+        set
+        {
+            Item.IsEnabled = value;
+            _switch.Opacity = _onIcon.Opacity = _offIcon.Opacity = value ? 1 : 0.4;
+        }
+    }
+
     public bool IsChecked
     {
         get => _isChecked;
         set
         {
             _isChecked = value;
-            _icon.Glyph = value ? _onGlyph : _offGlyph;
+            Item.Icon = value ? _onIcon : _offIcon;
             _on.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
             _off.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
             AutomationProperties.SetItemStatus(Item, value ? Strings.StateOn : Strings.StateOff);

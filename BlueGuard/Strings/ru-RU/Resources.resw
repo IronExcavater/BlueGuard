@@ -51,7 +51,7 @@
     <value>Адаптер не найден</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Доступ к радиомодулям заблокирован</value>
+    <value>Windows блокирует доступ</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Защита выключена</value>
@@ -78,13 +78,13 @@
     <value>Учитывать режим «в самолёте»</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Не включать радиомодули, пока включён режим «в самолёте».</value>
+    <value>Приостанавливать защиту, пока включён режим «в самолёте».</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>Запускать BlueGuard в области уведомлений при входе в систему.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Разрешите BlueGuard управлять радиомодулями в параметрах конфиденциальности Windows.</value>
+    <value>Защите нужно ваше разрешение в параметрах конфиденциальности Windows.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Открыть параметры</value>
@@ -123,7 +123,7 @@
     <value>Уведомлять о восстановлении</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Показывать уведомление каждый раз, когда радиомодуль снова включается. Об ошибках уведомление показывается всегда.</value>
+    <value>Показывать уведомление каждый раз, когда защита что-то снова включает. Об ошибках уведомление показывается всегда.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Приостановлено</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Требуется внимание</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Выключить защиту</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Включить защиту</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Пока защита включена, BlueGuard снова включает Bluetooth и Wi-Fi каждый раз, когда что-то их отключает.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Включить или выключить защиту</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>Приостановить защиту {0}</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Параметры Wi-Fi</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Радиомодули</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Поведение</value>
@@ -207,6 +198,6 @@
     <value>Приостанавливать при экономии энергии</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Не включать радиомодули, пока в Windows включена экономия энергии, чтобы экономить заряд батареи.</value>
+    <value>Приостанавливать защиту, пока в Windows включена экономия энергии, чтобы экономить заряд батареи.</value>
   </data>
 </root>

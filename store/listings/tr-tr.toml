@@ -1,45 +1,45 @@
 tagline = "Bluetooth ve Wi-Fi açık kalır."
 
-short_description = "Bluetooth ve Wi-Fi bağlantılarınızı açık tutar. BlueGuard bildirim alanında durur ve bir şey bir radyoyu kapattığında onu hemen yeniden açar; her radyo için ayrı duraklatma sunar ve uçak modunu dikkate alır."
+short_description = "Bluetooth ve Wi-Fi bağlantılarınızı açık tutar. BlueGuard bildirim alanında durur ve bir şey onları kapattığında hemen yeniden açar; her biri için ayrı duraklatma sunar ve uçak modunu dikkate alır."
 
 description = """
-BlueGuard, Bluetooth ve Wi-Fi bağlantılarınızı açık tutar. Bir şey bir radyoyu kapattığında (sürücü sorunu, başka bir uygulama, Windows güncelleştirmesi ya da yanlışlıkla yapılan bir tıklama), BlueGuard onu hemen yeniden açar.
+BlueGuard, Bluetooth ve Wi-Fi bağlantılarınızı açık tutar. Bir şey bunlardan birini kapattığında (sürücü sorunu, başka bir uygulama, Windows güncelleştirmesi ya da yanlışlıkla yapılan bir tıklama), BlueGuard onu hemen yeniden açar.
 
 Bildirim alanında durur ve size engel olmaz:
 • Bluetooth'u, Wi-Fi'yi veya ikisini de, her biri kendi anahtarıyla koruyun.
-• Bir radyoyu 15 dakika, bir saat, dört saat veya siz sürdürene kadar duraklatın. Süreli duraklatmalar kendiliğinden biter.
+• Korumayı 15 dakika, bir saat, dört saat veya siz sürdürene kadar duraklatın. Süreli duraklatmalar kendiliğinden biter.
 • Uçak modu dikkate alınır; pil tasarrufu için Windows Enerji tasarrufu açıkken koruma duraklatılabilir.
 • Korumayı bir klavye kısayoluyla (Ctrl+Alt+B veya seçtiğiniz bir kısayol) her yerden açıp kapatın ya da tepsi simgesine orta tuşla tıklayın.
 • Tepsi ve görev çubuğu simgeleri durumu bir bakışta gösterir; tepsi menüsünde hızlı denetimler bulunur.
-• Bir radyo yeniden açıldığında bir bildirim size haber verir ve onu duraklatmak veya kapatmak için düğmeler sunar. Bu bildirimleri kapatabilirsiniz; hatalar her zaman gösterilir.
+• Bluetooth veya Wi-Fi yeniden açıldığında bir bildirim size haber verir ve onu duraklatmak veya kapatmak için düğmeler sunar. Bu bildirimleri kapatabilirsiniz; hatalar her zaman gösterilir.
 • İsterseniz Windows ile başlar, açık veya koyu temanıza uyar ve Windows verimlilik modunda çalışır.
 
 {languages} dilde kullanılabilir. BlueGuard çevrimdışı çalışır ve hiçbir veri toplamaz."""
 
 features = [
     "Bluetooth ve Wi-Fi her kapatıldığında onları yeniden açar",
-    "Her radyoyu ayrı ayrı koruyun",
-    "Bir radyoyu 15 dakika, 1 saat, 4 saat veya siz sürdürene kadar duraklatın",
+    "Bluetooth'u, Wi-Fi'yi veya ikisini de koruyun",
+    "Korumayı 15 dakika, 1 saat, 4 saat veya siz sürdürene kadar duraklatın",
     "Uçak modunu dikkate alır",
     "Windows Enerji tasarrufu açıkken duraklatılabilir",
     "Korumayı her yerden açıp kapatmak için klavye kısayolu",
     "Tepsi menüsünde hızlı denetimler; simgeye orta tıklayarak korumayı değiştirin",
     "Koruma durumunu gösteren tepsi ve görev çubuğu simgeleri",
-    "Bir radyo her geri açıldığında isteğe bağlı bildirim",
+    "Bluetooth veya Wi-Fi her geri açıldığında isteğe bağlı bildirim",
     "Çevrimdışı çalışır ve kişisel veri toplamaz",
 ]
 
-search_terms = ["kablosuz", "radyo", "bağlantı", "sistem tepsisi", "otomatik yeniden bağlanma", "ağ", "yardımcı program"]
+search_terms = ["kablosuz", "bluetooth kapanıyor", "bağlantı", "sistem tepsisi", "otomatik yeniden bağlanma", "ağ", "yardımcı program"]
 
 [[screenshots]]
 title = "Her şey\ntepsiden."
-text = "Her radyoyu bildirim alanından duraklatın, sürdürün veya değiştirin. Korumayı açıp kapatmak için simgeye orta tıklayın ya da Ctrl+Alt+B tuşlarına basın."
-caption = "Her radyoyu doğrudan tepsi menüsünden duraklatın, sürdürün veya değiştirin."
+text = "Korumayı bildirim alanından duraklatın, sürdürün veya değiştirin. Korumayı açıp kapatmak için simgeye orta tıklayın ya da Ctrl+Alt+B tuşlarına basın."
+caption = "Korumayı doğrudan tepsi menüsünden duraklatın, sürdürün veya değiştirin."
 
 [[screenshots]]
 title = "Durum bir\nbakışta."
-text = "Tepsi ve görev çubuğu simgeleri, radyolarınızın korunduğunu, duraklatıldığını, kapalı olduğunu veya size ihtiyaç duyduğunu gösterir."
-caption = "Tepsi ve görev çubuğu simgeleri, radyolarınızın korunduğunu, duraklatıldığını, kapalı olduğunu veya ilgilenilmesi gerektiğini gösterir."
+text = "Tepsi ve görev çubuğu simgeleri, korumanın açık, duraklatılmış veya kapalı olduğunu ya da size ihtiyaç duyduğunu gösterir."
+caption = "Tepsi ve görev çubuğu simgeleri, korumanın açık, duraklatılmış veya kapalı olduğunu ya da ilgilenilmesi gerektiğini gösterir."
 
 [[screenshots]]
 title = "Ne zaman kenara\nçekileceğini bilir."
@@ -48,5 +48,5 @@ caption = "Uçak modunu dikkate alır, Enerji tasarrufu sırasında duraklatıla
 
 [[screenshots]]
 title = "Windows 11\niçin tasarlandı."
-text = "Mica, açık ve koyu temalar, {languages} dilde. Her radyoyu ayrı ayrı, istediğiniz kadar duraklatın."
+text = "Mica, açık ve koyu temalar, {languages} dilde. Her korumayı ayrı ayrı, istediğiniz kadar duraklatın."
 caption = "Windows 11 için tasarlandı; Mica ile açık ve koyu temalar."

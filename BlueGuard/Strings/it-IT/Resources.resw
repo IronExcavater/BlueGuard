@@ -51,7 +51,7 @@
     <value>Nessuna scheda trovata</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>L'accesso alle radio è bloccato</value>
+    <value>Windows blocca l'accesso</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>La protezione è disattivata</value>
@@ -78,13 +78,13 @@
     <value>Rispetta la modalità aereo</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Lascia le radio disattivate mentre la modalità aereo è attiva.</value>
+    <value>Sospendi la protezione mentre la modalità aereo è attiva.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>Avvia BlueGuard nell'area di notifica quando accedi.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Consenti a BlueGuard di controllare le radio nelle impostazioni di privacy di Windows.</value>
+    <value>La protezione ha bisogno della tua autorizzazione nelle impostazioni di privacy di Windows.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Apri impostazioni</value>
@@ -123,7 +123,7 @@
     <value>Notifica il ripristino</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Mostra una notifica ogni volta che una radio viene riattivata. Gli errori vengono sempre mostrati.</value>
+    <value>Mostra una notifica ogni volta che la protezione riattiva qualcosa. Gli errori vengono sempre mostrati.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>In pausa</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Richiede attenzione</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Disattiva la protezione</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Attiva la protezione</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Quando la protezione è attiva, BlueGuard riattiva Bluetooth e Wi-Fi ogni volta che qualcosa li disattiva.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Attiva o disattiva la protezione</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>Sospendi la protezione di {0}</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Impostazioni Wi-Fi</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Radio</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Comportamento</value>
@@ -207,6 +198,6 @@
     <value>Sospendi durante il risparmio energia</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Lascia le radio disattivate mentre il risparmio energia di Windows è attivo, per risparmiare batteria.</value>
+    <value>Sospendi la protezione mentre il risparmio energia di Windows è attivo, per risparmiare batteria.</value>
   </data>
 </root>

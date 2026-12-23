@@ -1,45 +1,45 @@
 tagline = "Bluetooth e Wi-Fi que ficam ligados."
 
-short_description = "Mantém o Bluetooth e o Wi-Fi ligados. O BlueGuard fica na área de notificação e religa um rádio na hora quando algo o desliga, com uma pausa para cada rádio e respeito ao modo avião."
+short_description = "Mantém o Bluetooth e o Wi-Fi ligados. O BlueGuard fica na área de notificação e religa os dois na hora quando algo os desliga, com uma pausa para cada um e respeito ao modo avião."
 
 description = """
-O BlueGuard mantém o Bluetooth e o Wi-Fi ligados. Quando algo desliga um rádio (uma falha de driver, outro aplicativo, uma atualização do Windows ou um clique sem querer), o BlueGuard liga de novo na hora.
+O BlueGuard mantém o Bluetooth e o Wi-Fi ligados. Quando algo desliga um deles (uma falha de driver, outro aplicativo, uma atualização do Windows ou um clique sem querer), o BlueGuard liga de novo na hora.
 
 Ele fica na área de notificação e não atrapalha:
 • Proteja o Bluetooth, o Wi-Fi ou os dois, cada um com seu próprio botão.
-• Pause um rádio por 15 minutos, uma hora, quatro horas ou até você retomar. Pausas com tempo terminam sozinhas.
+• Pause a proteção por 15 minutos, uma hora, quatro horas ou até você retomar. Pausas com tempo terminam sozinhas.
 • O modo avião é respeitado, e a proteção pode pausar enquanto a Economia de energia do Windows estiver ativada, para poupar bateria.
 • Ligue ou desligue a proteção de qualquer lugar com um atalho de teclado (Ctrl+Alt+B, ou um que você escolher), ou clique com o botão do meio no ícone da bandeja.
 • Os ícones da bandeja e da barra de tarefas mostram o status num relance, e o menu da bandeja tem controles rápidos.
-• Uma notificação avisa quando um rádio foi religado, com botões para pausá-lo ou desligá-lo. Você pode desativar essas notificações; falhas são sempre mostradas.
+• Uma notificação avisa quando o Bluetooth ou o Wi-Fi foi religado, com botões para pausá-lo ou desligá-lo. Você pode desativar essas notificações; falhas são sempre mostradas.
 • Pode iniciar com o Windows, segue o seu tema claro ou escuro e roda no modo de eficiência do Windows.
 
 Disponível em {languages} idiomas. O BlueGuard funciona offline e não coleta dados."""
 
 features = [
     "Religa o Bluetooth e o Wi-Fi sempre que forem desligados",
-    "Proteja cada rádio separadamente",
-    "Pause um rádio por 15 minutos, 1 hora, 4 horas ou até você retomar",
+    "Proteja o Bluetooth, o Wi-Fi ou os dois",
+    "Pause a proteção por 15 minutos, 1 hora, 4 horas ou até você retomar",
     "Respeita o modo avião",
     "Pode pausar enquanto a Economia de energia do Windows estiver ativada",
     "Atalho de teclado para ligar ou desligar a proteção de qualquer lugar",
     "Controles rápidos no menu da bandeja; clique do meio no ícone para alternar a proteção",
     "Ícones da bandeja e da barra de tarefas que mostram o status da proteção",
-    "Notificação opcional sempre que um rádio é religado",
+    "Notificação opcional sempre que o Bluetooth ou o Wi-Fi é religado",
     "Funciona offline e não coleta dados pessoais",
 ]
 
-search_terms = ["sem fio", "rádio", "conectividade", "bandeja do sistema", "reconexão automática", "rede", "utilitário"]
+search_terms = ["sem fio", "bluetooth desliga sozinho", "conectividade", "bandeja do sistema", "reconexão automática", "rede", "utilitário"]
 
 [[screenshots]]
 title = "Tudo pela\nbandeja."
-text = "Pause, retome ou alterne cada rádio pela área de notificação. Clique com o botão do meio no ícone ou pressione Ctrl+Alt+B para ligar ou desligar a proteção."
-caption = "Pause, retome ou alterne cada rádio direto do menu da bandeja."
+text = "Pause, retome ou alterne a proteção pela área de notificação. Clique com o botão do meio no ícone ou pressione Ctrl+Alt+B para ligar ou desligar a proteção."
+caption = "Pause, retome ou alterne a proteção direto do menu da bandeja."
 
 [[screenshots]]
 title = "Status num\nrelance."
-text = "Os ícones da bandeja e da barra de tarefas mostram se seus rádios estão protegidos, pausados, desligados ou precisam de você."
-caption = "Os ícones da bandeja e da barra de tarefas mostram se seus rádios estão protegidos, pausados, desligados ou precisam de atenção."
+text = "Os ícones da bandeja e da barra de tarefas mostram se a proteção está ativada, pausada, desativada ou precisa de você."
+caption = "Os ícones da bandeja e da barra de tarefas mostram se a proteção está ativada, pausada, desativada ou precisa de atenção."
 
 [[screenshots]]
 title = "Sabe a hora de\nsair da frente."
@@ -48,5 +48,5 @@ caption = "Respeita o modo avião, pode pausar durante a Economia de energia e t
 
 [[screenshots]]
 title = "Feito para o\nWindows 11."
-text = "Mica, temas claro e escuro, em {languages} idiomas. Pause cada rádio separadamente, pelo tempo que precisar."
+text = "Mica, temas claro e escuro, em {languages} idiomas. Pause cada proteção separadamente, pelo tempo que precisar."
 caption = "Feito para o Windows 11, com Mica e temas claro e escuro."

@@ -51,7 +51,7 @@
     <value>Geen adapter gevonden</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Toegang tot radio's is geblokkeerd</value>
+    <value>Windows blokkeert de toegang</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Bescherming is uit</value>
@@ -78,13 +78,13 @@
     <value>Vliegtuigstand respecteren</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Radio's uit laten zolang de vliegtuigstand aan staat.</value>
+    <value>Pauzeer de bescherming zolang de vliegtuigstand aan staat.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>BlueGuard starten in het systeemvak wanneer je je aanmeldt.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Sta BlueGuard toe radio's te beheren in de privacyinstellingen van Windows.</value>
+    <value>De bescherming heeft je toestemming nodig in de privacyinstellingen van Windows.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Instellingen openen</value>
@@ -123,7 +123,7 @@
     <value>Melden bij herstel</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Toon een melding telkens wanneer een radio weer wordt ingeschakeld. Fouten worden altijd getoond.</value>
+    <value>Toon een melding telkens wanneer de bescherming iets weer inschakelt. Fouten worden altijd getoond.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Gepauzeerd</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Aandacht vereist</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Bescherming uitschakelen</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Bescherming inschakelen</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Zolang de bescherming aan staat, zet BlueGuard Bluetooth en Wi-Fi weer aan wanneer iets ze uitschakelt.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Bescherming in- of uitschakelen</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>Bescherming van {0} pauzeren</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Wi-Fi-instellingen</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Radio's</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Gedrag</value>
@@ -207,6 +198,6 @@
     <value>Pauzeren tijdens Energiebesparing</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Radio's uit laten zolang Windows Energiebesparing aan staat, om de batterij te sparen.</value>
+    <value>Pauzeer de bescherming zolang Windows Energiebesparing aan staat, om de batterij te sparen.</value>
   </data>
 </root>

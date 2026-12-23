@@ -18,9 +18,11 @@ internal sealed class NotificationService
     private readonly ToastNotifier _notifier = ToastNotificationManager.CreateToastNotifier();
 
     // onActivated runs on a background thread with the clicked button's argument (or OpenArgument).
-    public void Show(string body, Action<string> onActivated, params (string Label, string Argument)[] actions)
+    // A notification replaces the last one with its tag, so a connection that keeps dropping doesn't pile them up.
+    public void Show(string tag, string body, Action<string> onActivated, params (string Label, string Argument)[] actions)
     {
         var notification = Create(body, actions);
+        notification.Tag = tag;
         notification.Activated += (_, args) =>
         {
             if (args is ToastActivatedEventArgs { Arguments: var argument })

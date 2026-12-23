@@ -51,7 +51,7 @@
     <value>Kein Adapter gefunden</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Funkzugriff ist blockiert</value>
+    <value>Windows blockiert den Zugriff</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Schutz ist aus</value>
@@ -78,13 +78,13 @@
     <value>Flugzeugmodus berücksichtigen</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Funkverbindungen im Flugzeugmodus ausgeschaltet lassen.</value>
+    <value>Schutz pausieren, solange der Flugzeugmodus aktiv ist.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>BlueGuard bei der Anmeldung im Infobereich starten.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Erlaube BlueGuard in den Windows-Datenschutzeinstellungen, Funkverbindungen zu steuern.</value>
+    <value>Der Schutz braucht deine Erlaubnis in den Windows-Datenschutzeinstellungen.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Einstellungen öffnen</value>
@@ -123,7 +123,7 @@
     <value>Bei Wiederherstellung benachrichtigen</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Zeigt eine Benachrichtigung, wenn eine Funkverbindung wieder eingeschaltet wird. Fehler werden immer angezeigt.</value>
+    <value>Zeigt eine Benachrichtigung, wenn der Schutz etwas wieder einschaltet. Fehler werden immer angezeigt.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Pausiert</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Aktion erforderlich</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Schutz ausschalten</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Schutz einschalten</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Solange der Schutz aktiv ist, schaltet BlueGuard Bluetooth und WLAN wieder ein, sobald etwas sie ausschaltet.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Schutz ein- oder ausschalten</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>{0}-Schutz pausieren</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>WLAN-Einstellungen</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Funkverbindungen</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Verhalten</value>
@@ -207,6 +198,6 @@
     <value>Im Energiesparmodus pausieren</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Funkverbindungen ausgeschaltet lassen, solange der Windows-Energiesparmodus aktiv ist, um Akku zu sparen.</value>
+    <value>Schutz pausieren, solange der Windows-Energiesparmodus aktiv ist, um Akku zu sparen.</value>
   </data>
 </root>

@@ -1,45 +1,45 @@
 tagline = "Bluetooth and Wi-Fi that stay on."
 
-short_description = "Keeps your Bluetooth and Wi-Fi switched on. BlueGuard sits in the notification area and turns a radio straight back on when something switches it off, with a pause for each radio and respect for airplane mode."
+short_description = "Keeps your Bluetooth and Wi-Fi switched on. BlueGuard sits in the notification area and turns them straight back on when something switches them off, with a separate pause for each and respect for airplane mode."
 
 description = """
-BlueGuard keeps your Bluetooth and Wi-Fi switched on. When something turns a radio off (a driver hiccup, another app, a Windows update or a stray click), BlueGuard turns it straight back on.
+BlueGuard keeps your Bluetooth and Wi-Fi switched on. When something turns either one off (a driver hiccup, another app, a Windows update or a stray click), BlueGuard turns it straight back on.
 
 It lives in the notification area and stays out of your way:
 • Protect Bluetooth, Wi-Fi or both, each with its own switch.
-• Pause a radio for 15 minutes, an hour, four hours or until you resume it. Timed pauses end by themselves.
+• Pause protection for 15 minutes, an hour, four hours or until you resume. Timed pauses end by themselves.
 • Airplane mode is respected, and protection can pause while Windows Energy Saver is on, to save battery.
 • Turn protection on or off from anywhere with a keyboard shortcut (Ctrl+Alt+B, or one you choose), or middle-click the tray icon.
 • Tray and taskbar icons show the status at a glance, and the tray menu has quick controls.
-• A notification tells you when a radio was turned back on, with buttons to pause it or turn it off. You can switch these notifications off; failures are always shown.
+• A notification tells you when Bluetooth or Wi-Fi was turned back on, with buttons to pause it or turn it off. You can switch these notifications off; failures are always shown.
 • Optionally starts with Windows, follows your light or dark theme and runs in Windows efficiency mode.
 
 Available in {languages} languages. BlueGuard works offline and collects no data."""
 
 features = [
     "Turns Bluetooth and Wi-Fi back on whenever they're switched off",
-    "Protect each radio on its own",
-    "Pause a radio for 15 minutes, 1 hour, 4 hours or until you resume",
+    "Protect Bluetooth, Wi-Fi or both",
+    "Pause protection for 15 minutes, 1 hour, 4 hours or until you resume",
     "Respects airplane mode",
     "Can pause while Windows Energy Saver is on",
     "Keyboard shortcut to turn protection on or off from anywhere",
     "Quick controls in the tray menu; middle-click the icon to switch protection",
     "Tray and taskbar icons that show protection status",
-    "Optional notification each time a radio is restored",
+    "Optional notification each time Bluetooth or Wi-Fi is restored",
     "Works offline and collects no personal data",
 ]
 
-search_terms = ["wireless", "radio", "connectivity", "system tray", "auto reconnect", "network", "utility"]
+search_terms = ["wireless", "bluetooth keeps turning off", "connectivity", "system tray", "auto reconnect", "network", "utility"]
 
 [[screenshots]]
 title = "Everything\nfrom the tray."
-text = "Pause, resume or switch each radio from the notification area. Middle-click the icon or press Ctrl+Alt+B to turn protection on or off."
-caption = "Pause, resume or switch each radio straight from the tray menu."
+text = "Pause, resume or switch protection from the notification area. Middle-click the icon or press Ctrl+Alt+B to turn protection on or off."
+caption = "Pause, resume or switch protection straight from the tray menu."
 
 [[screenshots]]
 title = "Status at\na glance."
-text = "The tray and taskbar icons show whether your radios are protected, paused, off or need you."
-caption = "Tray and taskbar icons show whether your radios are protected, paused, off or need attention."
+text = "The tray and taskbar icons show whether protection is on, paused, off or needs you."
+caption = "Tray and taskbar icons show whether protection is on, paused, off or needs attention."
 
 [[screenshots]]
 title = "Knows when to\nstep aside."
@@ -48,5 +48,5 @@ caption = "Respects airplane mode, can pause during Energy Saver, and has a shor
 
 [[screenshots]]
 title = "Made for\nWindows 11."
-text = "Mica, light and dark themes, in {languages} languages. Pause each radio on its own, for as long as you need."
+text = "Mica, light and dark themes, in {languages} languages. Pause protection for Bluetooth or Wi-Fi separately, for as long as you need."
 caption = "Built for Windows 11, with Mica and light and dark themes."

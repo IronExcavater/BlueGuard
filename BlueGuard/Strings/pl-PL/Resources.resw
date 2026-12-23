@@ -51,7 +51,7 @@
     <value>Nie znaleziono karty</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Dostęp do modułów radiowych jest zablokowany</value>
+    <value>System Windows blokuje dostęp</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Ochrona jest wyłączona</value>
@@ -78,13 +78,13 @@
     <value>Respektuj tryb samolotowy</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Pozostaw moduły radiowe wyłączone, gdy tryb samolotowy jest włączony.</value>
+    <value>Wstrzymaj ochronę, gdy tryb samolotowy jest włączony.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>Uruchamiaj BlueGuard w obszarze powiadomień po zalogowaniu.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Zezwól aplikacji BlueGuard na sterowanie modułami radiowymi w ustawieniach prywatności systemu Windows.</value>
+    <value>Ochrona wymaga Twojej zgody w ustawieniach prywatności systemu Windows.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Otwórz ustawienia</value>
@@ -123,7 +123,7 @@
     <value>Powiadamiaj o przywróceniu</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Pokazuj powiadomienie za każdym razem, gdy moduł radiowy zostanie ponownie włączony. Błędy są zawsze pokazywane.</value>
+    <value>Pokazuj powiadomienie za każdym razem, gdy ochrona coś ponownie włączy. Błędy są zawsze pokazywane.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Wstrzymano</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Wymaga uwagi</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Wyłącz ochronę</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Włącz ochronę</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Gdy ochrona jest włączona, BlueGuard ponownie włącza Bluetooth i Wi-Fi za każdym razem, gdy coś je wyłączy.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Włącz lub wyłącz ochronę</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>Wstrzymaj ochronę: {0}</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Ustawienia Wi-Fi</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Moduły radiowe</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Zachowanie</value>
@@ -207,6 +198,6 @@
     <value>Wstrzymuj podczas oszczędzania energii</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Pozostaw moduły radiowe wyłączone, gdy w systemie Windows włączone jest oszczędzanie energii, aby oszczędzać baterię.</value>
+    <value>Wstrzymaj ochronę, gdy w systemie Windows włączone jest oszczędzanie energii, aby oszczędzać baterię.</value>
   </data>
 </root>

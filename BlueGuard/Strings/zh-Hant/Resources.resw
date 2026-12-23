@@ -51,7 +51,7 @@
     <value>找不到介面卡</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>無線電存取已遭封鎖</value>
+    <value>Windows 封鎖了存取</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>保護已關閉</value>
@@ -78,13 +78,13 @@
     <value>遵從飛航模式</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>飛航模式開啟時保持無線電關閉。</value>
+    <value>飛航模式開啟時暫停保護。</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>登入時在通知區域啟動 BlueGuard。</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>請在 Windows 隱私權設定中允許 BlueGuard 控制無線電。</value>
+    <value>保護需要你在 Windows 隱私權設定中授予權限。</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>開啟設定</value>
@@ -123,7 +123,7 @@
     <value>恢復時通知</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>每次重新開啟無線電時顯示通知。失敗時一律顯示。</value>
+    <value>每次保護重新開啟某項功能時顯示通知。失敗時一律顯示。</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>已暫停</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>需要注意</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>關閉保護</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>開啟保護</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>保護開啟時，只要有東西關閉藍牙或 Wi-Fi，BlueGuard 就會重新開啟。</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>開啟或關閉保護</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>暫停{0}保護</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Wi-Fi 設定</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>無線電</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>行為</value>
@@ -207,6 +198,6 @@
     <value>節能模式期間暫停</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Windows 節能模式開啟時保持無線電關閉，以節省電量。</value>
+    <value>Windows 節能模式開啟時暫停保護，以節省電量。</value>
   </data>
 </root>

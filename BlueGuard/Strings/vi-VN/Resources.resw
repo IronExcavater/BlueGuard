@@ -51,7 +51,7 @@
     <value>Không tìm thấy bộ điều hợp</value>
   </data>
   <data name="StatusAccessDenied" xml:space="preserve">
-    <value>Quyền truy cập không dây bị chặn</value>
+    <value>Windows đang chặn quyền truy cập</value>
   </data>
   <data name="StatusOff" xml:space="preserve">
     <value>Bảo vệ đang tắt</value>
@@ -78,13 +78,13 @@
     <value>Tuân theo chế độ trên máy bay</value>
   </data>
   <data name="SettingsAirplaneDescription" xml:space="preserve">
-    <value>Để kết nối không dây tắt khi chế độ trên máy bay đang bật.</value>
+    <value>Tạm dừng bảo vệ khi chế độ trên máy bay đang bật.</value>
   </data>
   <data name="SettingsStartupDescription" xml:space="preserve">
     <value>Khởi động BlueGuard trong khu vực thông báo khi bạn đăng nhập.</value>
   </data>
   <data name="SettingsAccessDeniedDescription" xml:space="preserve">
-    <value>Cho phép BlueGuard điều khiển kết nối không dây trong cài đặt quyền riêng tư của Windows.</value>
+    <value>Tính năng bảo vệ cần bạn cấp quyền trong cài đặt quyền riêng tư của Windows.</value>
   </data>
   <data name="SettingsOpenPrivacySettings" xml:space="preserve">
     <value>Mở cài đặt</value>
@@ -123,7 +123,7 @@
     <value>Thông báo khi được bật lại</value>
   </data>
   <data name="SettingsNotifyDescription" xml:space="preserve">
-    <value>Hiện thông báo mỗi khi một kết nối không dây được bật lại. Lỗi luôn được hiển thị.</value>
+    <value>Hiện thông báo mỗi khi tính năng bảo vệ bật lại thứ gì đó. Lỗi luôn được hiển thị.</value>
   </data>
   <data name="StatusPausedShort" xml:space="preserve">
     <value>Đã tạm dừng</value>
@@ -131,14 +131,8 @@
   <data name="StatusAttention" xml:space="preserve">
     <value>Cần chú ý</value>
   </data>
-  <data name="ProtectionTipOn" xml:space="preserve">
-    <value>Tắt bảo vệ</value>
-  </data>
-  <data name="ProtectionTipOff" xml:space="preserve">
-    <value>Bật bảo vệ</value>
-  </data>
-  <data name="ProtectionTipDetail" xml:space="preserve">
-    <value>Khi tính năng bảo vệ đang bật, BlueGuard sẽ bật lại Bluetooth và Wi-Fi mỗi khi chúng bị tắt.</value>
+  <data name="ProtectionTip" xml:space="preserve">
+    <value>Bật hoặc tắt bảo vệ</value>
   </data>
   <data name="SettingsPauseRadio" xml:space="preserve">
     <value>Tạm dừng bảo vệ {0}</value>
@@ -157,9 +151,6 @@
   </data>
   <data name="OpenWiFiSettings" xml:space="preserve">
     <value>Cài đặt Wi-Fi</value>
-  </data>
-  <data name="SectionRadios" xml:space="preserve">
-    <value>Kết nối không dây</value>
   </data>
   <data name="SectionBehavior" xml:space="preserve">
     <value>Hoạt động</value>
@@ -207,6 +198,6 @@
     <value>Tạm dừng khi tiết kiệm năng lượng</value>
   </data>
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
-    <value>Để kết nối không dây tắt khi Trình tiết kiệm năng lượng của Windows đang bật, để tiết kiệm pin.</value>
+    <value>Tạm dừng bảo vệ khi Trình tiết kiệm năng lượng của Windows đang bật, để tiết kiệm pin.</value>
   </data>
 </root>

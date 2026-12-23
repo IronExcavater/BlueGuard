@@ -61,7 +61,10 @@ internal static class MenuFade
             while (parent is not (null or MenuFlyoutPresenter)) parent = VisualTreeHelper.GetParent(parent);
             if (parent is not MenuFlyoutPresenter menu) return;
 
-            var visual = ElementCompositionPreview.GetElementVisual(menu);
+            // Never the presenter itself: an element whose visual was handed out drops out of hit tests, and
+            // XAML, no longer finding the pointer over the submenu, closes it under the mouse.
+            if (Frame(menu) is not { } frame) return;
+            var visual = ElementCompositionPreview.GetElementVisual(frame);
             visual.StopAnimation(nameof(Visual.Opacity));
             visual.Opacity = 1; // the last hide animation left it transparent
 
@@ -69,7 +72,7 @@ internal static class MenuFade
             fade.Target = nameof(Visual.Opacity);
             fade.Duration = FadeDuration;
             fade.InsertKeyFrame(1, 0, visual.Compositor.CreateCubicBezierEasingFunction(new Vector2(0.5f, 0), new Vector2(1, 1)));
-            ElementCompositionPreview.SetImplicitHideAnimation(menu, fade);
+            ElementCompositionPreview.SetImplicitHideAnimation(frame, fade);
             Backing(menu)?.Opacity = 1;
         };
     }
@@ -89,7 +92,7 @@ internal static class MenuFade
         {
             var menu = (MenuFlyoutPresenter)popup.Child;
             // Faded here with the rest, so its own fade (see Attach) would only show it again.
-            ElementCompositionPreview.SetImplicitHideAnimation(menu, null);
+            if (Frame(menu) is { } frame) ElementCompositionPreview.SetImplicitHideAnimation(frame, null);
 
             var (backing, acrylic) = (Backing(menu), popup.SystemBackdrop);
             var opacity = backing?.Opacity ?? 0;
@@ -123,10 +126,13 @@ internal static class MenuFade
         timer.Start();
     }
 
+    private static Border? Frame(MenuFlyoutPresenter menu) =>
+        VisualTreeHelper.GetChildrenCount(menu) == 0 ? null : VisualTreeHelper.GetChild(menu, 0) as Border;
+
     // The menu's stand-in background, added behind its content the first time.
     private static Border? Backing(MenuFlyoutPresenter menu)
     {
-        if (VisualTreeHelper.GetChildrenCount(menu) == 0 || VisualTreeHelper.GetChild(menu, 0) is not Border frame) return null;
+        if (Frame(menu) is not { } frame) return null;
         if (frame.Child is Grid { Tag: Border added }) return added;
 
         var backing = (Border)XamlReader.Load(BackingXaml);

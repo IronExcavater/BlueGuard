@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Schutz pausieren, solange der Windows-Energiesparmodus aktiv ist, um Akku zu sparen.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Bluetooth-Geräte</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>Verbinden</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>Wird verbunden…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>Wird getrennt…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>Verbindung fehlgeschlagen</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>Verbindung mit {0} fehlgeschlagen. Prüfe, ob das Gerät eingeschaltet und in der Nähe ist.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>{0} verbinden</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>{0} trennen</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Vom PC ausgeschaltet</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>Durch einen Schalter oder die Firmware dieses PCs ausgeschaltet. BlueGuard kann es nicht wieder einschalten.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>Trennen</value>
+  </data>
 </root>

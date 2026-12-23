@@ -3,6 +3,7 @@
 
 using System.Text.RegularExpressions;
 using BlueGuard.Core.Protection;
+using BlueGuard.Devices;
 using BlueGuard.Resources;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -11,16 +12,18 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml.Shapes;
 using Windows.ApplicationModel;
 using Windows.Foundation;
 using Windows.Graphics;
 using Windows.System;
+using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace BlueGuard.Views;
 
 public sealed partial class SettingsWindow : Window
 {
-    private const double WindowWidth = 420;
+    private const double WindowWidth = 500;
 
     // Shared with the tray's Pause submenu.
     internal static readonly (TimeSpan Duration, Func<string> Text)[] PauseOptions =
@@ -42,6 +45,9 @@ public sealed partial class SettingsWindow : Window
     private readonly ToggleSwitch _energySaverSwitch = Switch();
     private readonly Row _hotkeyRow;
 
+    private readonly Dictionary<string, DeviceTile> _tiles = [];
+    private string _tileKeys = "";
+
     private string? _statusIcon;
     private string _overlayText = "";
     private bool _syncing;
@@ -50,6 +56,7 @@ public sealed partial class SettingsWindow : Window
     internal event EventHandler<(RadioType Radio, bool On)>? RadioToggled;
     internal event EventHandler<(RadioType Radio, TimeSpan Duration)>? PauseRequested;
     internal event EventHandler<RadioType>? ResumeRequested;
+    internal event EventHandler<string>? DeviceToggled;
     internal event EventHandler<bool>? AirplaneToggled;
     internal event EventHandler<bool>? NotifyToggled;
     internal event EventHandler<bool>? StartupToggled;
@@ -90,6 +97,8 @@ public sealed partial class SettingsWindow : Window
         ProtectionHeader.Text = Strings.TrayMenuProtection;
         _bluetooth = AddRadio(RadioType.Bluetooth, "\uE7F6");
         _wifi = AddRadio(RadioType.WiFi, "\uE701");
+
+        DevicesHeader.Text = Strings.SectionDevices;
 
         BehaviorHeader.Text = Strings.SectionBehavior;
         Add(BehaviorRows, "\uE709", _airplaneSwitch).Set(Strings.SettingsAirplaneHeader, Strings.SettingsAirplaneDescription);
@@ -144,6 +153,7 @@ public sealed partial class SettingsWindow : Window
         ToolTipService.SetToolTip(ProtectionSwitch, tip);
         _bluetooth.Update(state.Bluetooth, state.ProtectionOn);
         _wifi.Update(state.WiFi, state.ProtectionOn);
+        UpdateDevices(state.Devices);
         _airplaneSwitch.IsOn = state.RespectAirplaneMode;
         _notifySwitch.IsOn = state.NotifyOnRestore;
         _startupSwitch.IsOn = state.Startup;
@@ -246,7 +256,7 @@ public sealed partial class SettingsWindow : Window
         ShortcutRecording?.Invoke(this, false);
     }
 
-    // The window is exactly as tall as its content, which changes as descriptions change.
+    // The window is as tall as its content, which changes as descriptions and devices do, or as the screen allows.
     private void FitToContent(bool center)
     {
         RootGrid.Measure(new Size(WindowWidth, double.PositiveInfinity));
@@ -254,12 +264,19 @@ public sealed partial class SettingsWindow : Window
         // ResizeClient would add a caption height the extended title bar doesn't have; the outer size
         // plus the frame's real thickness gives the exact client area.
         var frame = new SizeInt32(AppWindow.Size.Width - AppWindow.ClientSize.Width, AppWindow.Size.Height - AppWindow.ClientSize.Height);
-        AppWindow.Resize(new SizeInt32((int)(WindowWidth * scale) + frame.Width,
-            (int)Math.Ceiling(RootGrid.DesiredSize.Height * scale) + frame.Height));
+        var work = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
+        var height = (int)Math.Ceiling(RootGrid.DesiredSize.Height * scale) + frame.Height;
+        // Shown only when needed, or the bar would flash each time the content grows ahead of the window.
+        Scroller.VerticalScrollBarVisibility = height > work.Height ? ScrollBarVisibility.Auto : ScrollBarVisibility.Hidden;
+        AppWindow.Resize(new SizeInt32((int)(WindowWidth * scale) + frame.Width, Math.Min(height, work.Height)));
+        // The measuring above was without a limit; the grid has to be laid out again within the window's.
+        RootGrid.InvalidateMeasure();
 
-        if (!center) return;
-        var work = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary).WorkArea;
-        AppWindow.Move(new PointInt32(work.X + (work.Width - AppWindow.Size.Width) / 2, work.Y + (work.Height - AppWindow.Size.Height) / 2));
+        var (position, size) = (AppWindow.Position, AppWindow.Size);
+        if (center)
+            AppWindow.Move(new PointInt32(work.X + (work.Width - size.Width) / 2, work.Y + (work.Height - size.Height) / 2));
+        else if (position.Y >= work.Y && position.Y + size.Height > work.Y + work.Height)
+            AppWindow.Move(new PointInt32(position.X, work.Y + work.Height - size.Height)); // grew past the bottom
     }
 
     // A radio: its switch, a pause/resume button beside it, and a badge on the icon for its status.
@@ -289,6 +306,39 @@ public sealed partial class SettingsWindow : Window
             else menu.ShowAt(pause);
         };
         return row;
+    }
+
+    private void UpdateDevices(IReadOnlyList<DeviceUi> devices)
+    {
+        // The tiles are kept while the list stays the same, so focus and hover stay put.
+        var keys = string.Join('\n', devices.Select(d => $"{d.Device.Id} {d.Device.Name} {d.Device.Kind} {d.Device.CanConnect}"));
+        if (_tileKeys != keys)
+        {
+            _tileKeys = keys;
+            _tiles.Clear();
+            DevicesGrid.Children.Clear();
+            DevicesGrid.RowDefinitions.Clear();
+            for (var i = 0; i < devices.Count; i++)
+            {
+                if (i % 2 == 0) DevicesGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                var tile = AddDevice(devices[i]);
+                Grid.SetRow(tile, i / 2);
+                Grid.SetColumn(tile, i % 2);
+                if (devices.Count == 1) Grid.SetColumnSpan(tile, 2);
+                DevicesGrid.Children.Add(tile);
+            }
+        }
+        foreach (var device in devices) _tiles[device.Device.Id].Update(device);
+        DevicesSection.Visibility = ShowIf(devices.Count > 0);
+    }
+
+    // Audio devices are buttons that connect or disconnect them; the rest are only shown.
+    private FrameworkElement AddDevice(DeviceUi device)
+    {
+        var tile = new DeviceTile(device, Style);
+        if (tile.Root is Button button) button.Click += (_, _) => DeviceToggled?.Invoke(this, device.Device.Id);
+        _tiles[device.Device.Id] = tile;
+        return tile.Root;
     }
 
     // A list row: icon, title, optional description, controls on the right.
@@ -383,6 +433,123 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
+    // Icon in a battery ring, name, and state. Pointed at or focused, an audio device says what a click does.
+    private sealed class DeviceTile
+    {
+        private const double RingSize = 40, RingStroke = 3;
+
+        private readonly Func<string, Style> _style;
+        private readonly Ellipse _track;
+        private readonly Path _charge = new() { StrokeThickness = RingStroke, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };
+        private readonly ProgressRing _busy = new() { Width = RingSize, Height = RingSize };
+        private readonly FontIcon _icon;
+        private readonly TextBlock _state = new() { TextTrimming = TextTrimming.CharacterEllipsis };
+        private DeviceUi _ui;
+        private bool _hot;
+
+        public FrameworkElement Root { get; }
+
+        public DeviceTile(DeviceUi ui, Func<string, Style> style)
+        {
+            (_ui, _style) = (ui, style);
+            _track = new Ellipse { Style = style("BatteryTrack") };
+            _icon = new FontIcon { Glyph = ui.Glyph, Style = style("RowIcon"), FontSize = 18 };
+            var ring = new Grid
+            {
+                Width = RingSize,
+                Height = RingSize,
+                VerticalAlignment = VerticalAlignment.Center,
+                FlowDirection = FlowDirection.LeftToRight, // clockwise in every language
+                Children = { _track, _charge, _busy, _icon },
+            };
+            var name = new TextBlock { Text = ui.Device.Name, Style = style("BodyTextBlockStyle"), TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis };
+            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2, Children = { name, _state } };
+            Grid.SetColumn(text, 1);
+            var content = new Grid
+            {
+                Padding = new Thickness(12),
+                ColumnSpacing = 12,
+                ColumnDefinitions = { new ColumnDefinition { Width = GridLength.Auto }, new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) } },
+                Children = { ring, text },
+            };
+            if (!ui.Device.CanConnect)
+            {
+                Root = new Border { Style = style("Section"), Child = content };
+                return;
+            }
+            var button = new Button { Style = style("DeviceTile"), Content = content };
+            button.PointerEntered += (_, _) => SetHot(true);
+            button.PointerExited += (_, _) => SetHot(false);
+            button.GotFocus += (_, _) => SetHot(button.FocusState == FocusState.Keyboard);
+            button.LostFocus += (_, _) => SetHot(false);
+            Root = button;
+        }
+
+        private void SetHot(bool hot)
+        {
+            _hot = hot;
+            Update(_ui);
+        }
+
+        public void Update(DeviceUi ui)
+        {
+            _ui = ui;
+            var (name, connected) = (ui.Device.Name, ui.Device.Connected);
+            var working = ui.Activity is DeviceActivity.Connecting or DeviceActivity.Disconnecting;
+            var battery = working ? null : ui.Device.Battery;
+
+            _busy.IsActive = working;
+            _track.Visibility = ShowIf(!working);
+            _charge.Visibility = ShowIf(battery > 0);
+            if (battery is > 0 and var percent)
+            {
+                _charge.Style = _style("Battery" + ui.BatteryLevel);
+                _charge.Data = Arc(percent / 100.0);
+            }
+            _icon.Opacity = connected || working ? 1 : 0.5;
+
+            // An action looks like one; a state doesn't.
+            var idle = ui.Progress.Length == 0;
+            var action = idle && (!connected || (_hot && ui.Device.CanConnect));
+            var state = !idle ? ui.Progress : ui.Battery.Length > 0 ? $"{Strings.DeviceConnected} · {ui.Battery}" : Strings.DeviceConnected;
+            _state.Style = _style(action ? "AccentCaption" : "RowDescription");
+            _state.TextWrapping = TextWrapping.NoWrap;
+            _state.Text = !action ? state : connected ? Strings.DeviceDisconnect : Strings.DeviceConnect;
+
+            // The name is in the tip as well, as a long one is cut short.
+            var click = connected ? Strings.DeviceDisconnectTip(name) : Strings.DeviceConnectTip(name);
+            ToolTipService.SetToolTip(Root, ui.Activity == DeviceActivity.Failed ? Strings.DeviceConnectFailedBody(name) : ui.Device.CanConnect ? click : name);
+            AutomationProperties.SetName(Root, ui.Device.CanConnect ? click : name);
+            AutomationProperties.SetItemStatus(Root, connected || !idle ? state : "");
+        }
+
+        // Clockwise from the top. A full circle would start where it ends and draw nothing, so it stops just short.
+        private static PathGeometry Arc(double share)
+        {
+            var (centre, radius, angle) = (RingSize / 2, (RingSize - RingStroke) / 2, Math.Min(share, 0.9999) * 2 * Math.PI);
+            return new PathGeometry
+            {
+                Figures =
+                {
+                    new PathFigure
+                    {
+                        StartPoint = new Point(centre, centre - radius),
+                        Segments =
+                        {
+                            new ArcSegment
+                            {
+                                Point = new Point(centre + radius * Math.Sin(angle), centre - radius * Math.Cos(angle)),
+                                Size = new Size(radius, radius),
+                                IsLargeArc = share > 0.5,
+                                SweepDirection = SweepDirection.Clockwise,
+                            },
+                        },
+                    },
+                },
+            };
+        }
+    }
+
     private sealed class RadioRow(Row row, ToggleSwitch toggle, Button pause, HyperlinkButton privacy, Image badge)
     {
         private string? _badgeName;
@@ -403,6 +570,7 @@ public sealed partial class SettingsWindow : Window
                 ProtectionStatus.Paused => (radio.Summary, "Paused"),
                 ProtectionStatus.NoAdapter => (Strings.SettingsNoAdapterDescription, "Alert"),
                 ProtectionStatus.AccessDenied => (Strings.SettingsAccessDeniedDescription, "Alert"),
+                ProtectionStatus.Disabled => (Strings.SettingsDisabledDescription, "Alert"),
                 _ => (Strings.SettingsRadioDescription(radio.Name), "Off"),
             };
             row.Set(radio.Name, description);

@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Windows 节能模式开启时暂停保护，以节省电量。</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>蓝牙设备</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>正在连接…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>正在断开连接…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>无法连接</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>无法连接到 {0}。请确保设备已开机并在附近。</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>连接 {0}</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>断开 {0}</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>已被此电脑关闭</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>已被此电脑的开关或固件关闭，BlueGuard 无法重新打开。</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
 </root>

@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Pil tasarrufu için Windows Enerji tasarrufu açıkken korumayı duraklat.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Bluetooth cihazları</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>Bağlı</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>Bağlan</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>Bağlanıyor…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>Bağlantı kesiliyor…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>Bağlanılamadı</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>{0} cihazına bağlanılamadı. Açık ve yakında olduğundan emin olun.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>Bağlan: {0}</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>Bağlantıyı kes: {0}</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Bu bilgisayar tarafından kapatıldı</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>Bu bilgisayardaki bir anahtar veya donanım yazılımı tarafından kapatıldı; BlueGuard yeniden açamaz.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>Bağlantıyı kes</value>
+  </data>
 </root>

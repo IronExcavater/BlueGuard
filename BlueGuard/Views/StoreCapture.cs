@@ -3,7 +3,9 @@
 
 #if DEBUG
 using System.Globalization;
+using BlueGuard.Core.Devices;
 using BlueGuard.Core.Protection;
+using BlueGuard.Devices;
 using BlueGuard.Resources;
 using BlueGuard.Tray;
 using Microsoft.UI.Xaml;
@@ -56,7 +58,14 @@ internal static class StoreCapture
         UiState Sample(RadioUi bluetooth) => new(true, bluetooth, wifi,
             RespectAirplaneMode: true, NotifyOnRestore: true, Startup: true, ReopenAfterToggle: true,
             HotkeyEnabled: true, Shortcut: GlobalHotkey.Describe(GlobalHotkey.DefaultModifiers, GlobalHotkey.DefaultKey),
-            HotkeyAvailable: true, PauseOnEnergySaver: false);
+            HotkeyAvailable: true, PauseOnEnergySaver: false,
+            Devices:
+            [
+                new(new("1", "Studio Headphones", DeviceKind.Headphones, true, 80, true), DeviceActivity.None),
+                new(new("2", "Kitchen Speaker", DeviceKind.Speaker, false, null, true), DeviceActivity.None),
+                new(new("3", "Travel Mouse", DeviceKind.Mouse, true, 45, false), DeviceActivity.None),
+                new(new("4", "Compact Keyboard", DeviceKind.Keyboard, true, 100, false), DeviceActivity.None),
+            ]);
 
         var active = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Active, null));
         var paused = Sample(new RadioUi(RadioType.Bluetooth, true, ProtectionStatus.Paused, DateTimeOffset.Now.Date.AddHours(15)));

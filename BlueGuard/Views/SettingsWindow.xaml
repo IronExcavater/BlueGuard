@@ -28,6 +28,29 @@
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
+            <Style x:Key="DeviceTile" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
+            </Style>
+            <Style x:Key="AccentCaption" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            </Style>
+            <!-- The battery ring around a device's icon: the whole circle, then the charge by level. -->
+            <Style x:Key="BatteryTrack" TargetType="Ellipse">
+                <Setter Property="Stroke" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+                <Setter Property="StrokeThickness" Value="3" />
+            </Style>
+            <Style x:Key="BatteryGood" TargetType="Path">
+                <Setter Property="Stroke" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+            </Style>
+            <Style x:Key="BatteryLow" TargetType="Path">
+                <Setter Property="Stroke" Value="{ThemeResource SystemFillColorCautionBrush}" />
+            </Style>
+            <Style x:Key="BatteryCritical" TargetType="Path">
+                <Setter Property="Stroke" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+            </Style>
             <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource SubtleButtonStyle}">
                 <Setter Property="Padding" Value="8" />
             </Style>
@@ -39,7 +62,7 @@
         </Grid.KeyboardAccelerators>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <!-- Icon and subtitle carry the overall status, the switch turns it all on or off, and the
@@ -89,21 +112,34 @@
             </TitleBar.RightHeader>
         </TitleBar>
 
-        <StackPanel Grid.Row="1" Padding="20,4,20,20">
-            <TextBlock x:Name="ProtectionHeader" Style="{StaticResource SectionHeader}" />
-            <Border Style="{StaticResource Section}" Margin="0,0,0,24">
-                <StackPanel x:Name="ProtectionRows" />
-            </Border>
+        <!-- Scrolls only on a screen too short for all of it. -->
+        <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+            <StackPanel Padding="20,4,20,20">
+                <TextBlock x:Name="ProtectionHeader" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Section}" Margin="0,0,0,24">
+                    <StackPanel x:Name="ProtectionRows" />
+                </Border>
 
-            <TextBlock x:Name="BehaviorHeader" Style="{StaticResource SectionHeader}" />
-            <Border Style="{StaticResource Section}" Margin="0,0,0,24">
-                <StackPanel x:Name="BehaviorRows" />
-            </Border>
+                <StackPanel x:Name="DevicesSection" Margin="0,0,0,24" Visibility="Collapsed">
+                    <TextBlock x:Name="DevicesHeader" Style="{StaticResource SectionHeader}" />
+                    <Grid x:Name="DevicesGrid" ColumnSpacing="8" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </StackPanel>
 
-            <TextBlock x:Name="StartupHeader" Style="{StaticResource SectionHeader}" />
-            <Border Style="{StaticResource Section}">
-                <StackPanel x:Name="StartupRows" />
-            </Border>
-        </StackPanel>
+                <TextBlock x:Name="BehaviorHeader" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Section}" Margin="0,0,0,24">
+                    <StackPanel x:Name="BehaviorRows" />
+                </Border>
+
+                <TextBlock x:Name="StartupHeader" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Section}">
+                    <StackPanel x:Name="StartupRows" />
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Window>

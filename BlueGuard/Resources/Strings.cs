@@ -38,6 +38,7 @@ internal static class Strings
         : Format(nameof(StatusPaused), until.ToLocalTime().ToString("t", CultureInfo.CurrentCulture));
     internal static string StatusNoAdapter => Loader.GetString(nameof(StatusNoAdapter));
     internal static string StatusAccessDenied => Loader.GetString(nameof(StatusAccessDenied));
+    internal static string StatusDisabled => Loader.GetString(nameof(StatusDisabled));
     internal static string StatusPausedShort => Loader.GetString(nameof(StatusPausedShort));
     internal static string StatusAttention => Loader.GetString(nameof(StatusAttention));
     internal static string StatusOff => Loader.GetString(nameof(StatusOff));
@@ -52,6 +53,7 @@ internal static class Strings
     internal static string SettingsResumeRadio(string radio) => Format(nameof(SettingsResumeRadio), radio);
     internal static string SettingsRadioDescription(string radio) => Format(nameof(SettingsRadioDescription), radio);
     internal static string SettingsNoAdapterDescription => Loader.GetString(nameof(SettingsNoAdapterDescription));
+    internal static string SettingsDisabledDescription => Loader.GetString(nameof(SettingsDisabledDescription));
     internal static string SettingsAirplaneHeader => Loader.GetString(nameof(SettingsAirplaneHeader));
     internal static string SettingsAirplaneDescription => Loader.GetString(nameof(SettingsAirplaneDescription));
     internal static string SettingsNotifyHeader => Loader.GetString(nameof(SettingsNotifyHeader));
@@ -85,6 +87,17 @@ internal static class Strings
 
     internal static string RadioBluetooth => Loader.GetString(nameof(RadioBluetooth));
     internal static string RadioWiFi => Loader.GetString(nameof(RadioWiFi));
+
+    internal static string SectionDevices => Loader.GetString(nameof(SectionDevices));
+    internal static string DeviceConnected => Loader.GetString(nameof(DeviceConnected));
+    internal static string DeviceConnect => Loader.GetString(nameof(DeviceConnect));
+    internal static string DeviceDisconnect => Loader.GetString(nameof(DeviceDisconnect));
+    internal static string DeviceConnecting => Loader.GetString(nameof(DeviceConnecting));
+    internal static string DeviceDisconnecting => Loader.GetString(nameof(DeviceDisconnecting));
+    internal static string DeviceConnectFailed => Loader.GetString(nameof(DeviceConnectFailed));
+    internal static string DeviceConnectFailedBody(string device) => Format(nameof(DeviceConnectFailedBody), device);
+    internal static string DeviceConnectTip(string device) => Format(nameof(DeviceConnectTip), device);
+    internal static string DeviceDisconnectTip(string device) => Format(nameof(DeviceDisconnectTip), device);
 
     internal static string SectionBehavior => Loader.GetString(nameof(SectionBehavior));
     internal static string SectionStartup => Loader.GetString(nameof(SectionStartup));

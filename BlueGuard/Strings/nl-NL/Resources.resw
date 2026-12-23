@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Pauzeer de bescherming zolang Windows Energiebesparing aan staat, om de batterij te sparen.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Bluetooth-apparaten</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>Verbonden</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>Verbinden</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>Verbinden…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>Verbinding verbreken…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>Verbinden mislukt</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>Kan geen verbinding maken met {0}. Controleer of het apparaat aanstaat en in de buurt is.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>{0} verbinden</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>Verbinding met {0} verbreken</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Uitgeschakeld door deze pc</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>Uitgeschakeld door een schakelaar of de firmware van deze pc, dus BlueGuard kan het niet weer inschakelen.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>Verbinding verbreken</value>
+  </data>
 </root>

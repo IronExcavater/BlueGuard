@@ -51,6 +51,16 @@ internal sealed class TrayService : IDisposable
         MinWidth = MenuItemMinWidth,
     };
     private readonly MenuFlyoutSeparator _pauseSeparator = Separator();
+
+    private readonly MenuFlyoutSubItem _devices = new()
+    {
+        Text = Strings.SectionDevices,
+        Icon = new FontIcon { Glyph = "\uE772" },
+        MinWidth = MenuItemMinWidth,
+    };
+    private readonly Dictionary<string, MenuToggle> _deviceToggles = [];
+    private string _deviceKeys = "";
+
     private string? _statusIcon;
 
     public MenuToggle Protection { get; }
@@ -62,6 +72,8 @@ internal sealed class TrayService : IDisposable
     public event EventHandler<TimeSpan>? PauseRequested;
     public event EventHandler? ResumeRequested;
     public event EventHandler? ToggleProtectionRequested;
+    public event EventHandler<string>? DeviceToggled;
+    public event EventHandler? Opened;
     public event EventHandler? SettingsRequested;
     public event EventHandler? ExitRequested;
 
@@ -111,10 +123,10 @@ internal sealed class TrayService : IDisposable
         {
             Items =
             {
-                // Pause or resume first, then what's protected (each with its status), how the app behaves, the way out.
+                // Pause or resume first, then what's protected (each with its status), the devices, how the app behaves, the way out.
                 _pause, _resume, _pauseSeparator,
                 Protection.Item, Bluetooth.Item, WiFi.Item, Separator(),
-                settings, exit,
+                _devices, settings, exit,
             },
         };
 
@@ -126,13 +138,18 @@ internal sealed class TrayService : IDisposable
         {
             ToolTipText = Strings.AppName,
             NoLeftClickDelay = true,
-            MenuActivation = PopupActivationMode.LeftOrRightClick,
+            MenuActivation = PopupActivationMode.RightClick,
+            LeftClickCommand = Command(() => SettingsRequested?.Invoke(this, EventArgs.Empty)),
             ContextMenuMode = ContextMenuMode.SecondWindow,
             ContextFlyout = flyout,
             // Middle-click flips protection without opening the menu.
-            MiddleClickCommand = MiddleClick(),
+            MiddleClickCommand = Command(() => ToggleProtectionRequested?.Invoke(this, EventArgs.Empty)),
         };
-        Protection.Item.Loaded += (_, _) => FadeOnClose();
+        Protection.Item.Loaded += (_, _) =>
+        {
+            FadeOnClose();
+            Opened?.Invoke(this, EventArgs.Empty);
+        };
     }
 
     // SecondWindow has its own left-to-right root, so each item carries the direction itself.
@@ -215,6 +232,8 @@ internal sealed class TrayService : IDisposable
         _resume.Visibility = state.AnyPaused ? Visibility.Visible : Visibility.Collapsed;
         _pauseSeparator.Visibility = guarded.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
+        UpdateDevices(state.Devices);
+
         // CloseContextMenuOnItemClick (2.5.0-beta.1) replaces our old close-then-reopen hack —
         // false just cancels the close, so "stay open" needs no window handles or timing tricks.
         _icon.CloseContextMenuOnItemClick = !state.ReopenAfterToggle;
@@ -230,10 +249,45 @@ internal sealed class TrayService : IDisposable
     private static string Detail(RadioUi radio) =>
         radio.Status is ProtectionStatus.Active or ProtectionStatus.Off ? "" : radio.Summary;
 
-    private XamlUICommand MiddleClick()
+    // Audio devices get a switch that connects them; the rest are only shown.
+    private void UpdateDevices(IReadOnlyList<DeviceUi> devices)
+    {
+        // The items are kept while the list stays the same, so an open menu doesn't change under the pointer.
+        var keys = string.Join('\n', devices.Select(d => $"{d.Device.Id} {d.Device.Name} {d.Device.Kind} {d.Device.CanConnect}"));
+        if (_deviceKeys != keys)
+        {
+            _deviceKeys = keys;
+            _deviceToggles.Clear();
+            while (_devices.Items.Count > 0) _devices.Items.RemoveAt(_devices.Items.Count - 1);
+            foreach (var device in devices)
+            {
+                var id = device.Device.Id;
+                var toggle = _deviceToggles[id] = new MenuToggle(device.Device.Name, MenuItemMinWidth, Glyph(device.Glyph), readOnly: !device.Device.CanConnect);
+                toggle.Toggled += (_, _) =>
+                {
+                    DeviceToggled?.Invoke(this, id);
+                    if (!KeepOpen.IsChecked) _icon.CloseContextMenu();
+                };
+                _devices.Items.Add(toggle.Item);
+            }
+            SetFlowDirection(_devices.Items);
+            if (devices.Count > 0) MenuFade.Attach(_devices);
+        }
+
+        foreach (var device in devices)
+        {
+            var toggle = _deviceToggles[device.Device.Id];
+            toggle.IsChecked = device.IsOn;
+            toggle.Status = device.Progress;
+            toggle.Hint = device.Battery;
+        }
+        _devices.Visibility = devices.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private static XamlUICommand Command(Action action)
     {
         var command = new XamlUICommand();
-        command.ExecuteRequested += (_, _) => ToggleProtectionRequested?.Invoke(this, EventArgs.Empty);
+        command.ExecuteRequested += (_, _) => action();
         return command;
     }
 

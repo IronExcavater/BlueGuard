@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Suspendre la protection tant que l'économiseur d'énergie de Windows est activé, pour préserver la batterie.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Appareils Bluetooth</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>Connecter</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>Connexion…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>Déconnexion…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>Échec de la connexion</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>Impossible de se connecter à {0}. Vérifiez que l'appareil est allumé et à proximité.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>Connecter {0}</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>Déconnecter {0}</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Désactivé par ce PC</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>Désactivé par un interrupteur ou le micrologiciel de ce PC : BlueGuard ne peut pas le réactiver.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>Déconnecter</value>
+  </data>
 </root>

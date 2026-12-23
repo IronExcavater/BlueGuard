@@ -1,10 +1,12 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Runtime.InteropServices;
 using BlueGuard.Common;
 using BlueGuard.Core.Protection;
 using BlueGuard.Core.Settings;
 using BlueGuard.Core.Startup;
+using BlueGuard.Devices;
 using BlueGuard.Notifications;
 using BlueGuard.Protection;
 using BlueGuard.Resources;
@@ -31,6 +33,7 @@ public partial class App : Application
     private ProtectionService _protection = null!;
     private IStartupService _startup = null!;
     private TrayService _tray = null!;
+    private DeviceService _devices = null!;
     private bool _startupEnabled;
     private bool _hotkeyAvailable;
 
@@ -49,12 +52,20 @@ public partial class App : Application
         _protection = new ProtectionService(_settings);
         _startup = new StartupService();
         _tray = new TrayService();
+        _devices = new DeviceService(_dispatcher);
 
         _host = new HostWindow();
         _host.Activate();
 
         _protection.Changed += (_, _) => _dispatcher.TryEnqueue(SyncUi);
         _protection.Restored += OnRestored;
+
+        _devices.Changed += (_, _) => SyncUi();
+        _devices.ConnectFailed += (_, name) =>
+        {
+            // The window says so itself; from the tray, its menu has usually closed by now.
+            if (_window is null) _notifications.ShowBrief(Strings.DeviceConnectFailedBody(name));
+        };
 
         _tray.Protection.Toggled += (_, on) => SetProtection(on);
         _tray.Bluetooth.Toggled += (_, on) => SetRadio(RadioType.Bluetooth, on);
@@ -65,6 +76,8 @@ public partial class App : Application
         _tray.ResumeRequested += (_, _) => ResumeAll();
         _tray.ToggleProtectionRequested += (_, _) => SetProtection(!_settings.ProtectionEnabled);
         _tray.SettingsRequested += (_, _) => ShowSettings();
+        _tray.DeviceToggled += (_, id) => ToggleDevice(id);
+        _tray.Opened += (_, _) => _devices.Refresh();
         _tray.ExitRequested += (_, _) => ExitApp();
 
         EfficiencyMode.Set(true);
@@ -74,6 +87,7 @@ public partial class App : Application
         ApplyHotkey();
         _startupEnabled = await _startup.IsEnabledAsync();
         SyncUi();
+        _devices.Start();
         _tray.Create();
 
         // Later launches are redirected here by Program.Main. Sign-in launches stay in the tray.
@@ -106,6 +120,13 @@ public partial class App : Application
         if (radio == RadioType.Bluetooth) _settings.ProtectBluetooth = on;
         else _settings.ProtectWiFi = on;
         await _protection.SetRadioEnabledAsync(radio, on);
+        SyncUi();
+    }
+
+    // Synced after as well: a click that changed nothing has still flipped the tray's switch.
+    private void ToggleDevice(string id)
+    {
+        _devices.Toggle(id);
         SyncUi();
     }
 
@@ -150,6 +171,7 @@ public partial class App : Application
             _window.RadioToggled += (_, e) => SetRadio(e.Radio, e.On);
             _window.PauseRequested += (_, e) => _protection.Pause(e.Radio, e.Duration);
             _window.ResumeRequested += (_, radio) => _protection.Resume(radio);
+            _window.DeviceToggled += (_, id) => ToggleDevice(id);
             _window.AirplaneToggled += (_, on) => { _settings.RespectAirplaneMode = on; SyncUi(); };
             _window.NotifyToggled += (_, on) => { _settings.NotifyOnRestore = on; SyncUi(); };
             _window.ExitRequested += (_, _) => ExitApp();
@@ -179,8 +201,15 @@ public partial class App : Application
 
         EfficiencyMode.Set(false);
         SyncUi();
+        _devices.Refresh();
         _window.Activate();
+        // Activate alone leaves a window that's already open behind others.
+        SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(_window));
     }
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetForegroundWindow(nint hwnd);
 
     // One place pushes state to the tray and the window, so neither can drift from the other.
     private void SyncUi()
@@ -196,7 +225,8 @@ public partial class App : Application
             HotkeyEnabled: _settings.HotkeyEnabled,
             Shortcut: GlobalHotkey.Describe(HotkeyModifiers, HotkeyKey),
             HotkeyAvailable: _hotkeyAvailable,
-            PauseOnEnergySaver: _settings.PauseOnEnergySaver);
+            PauseOnEnergySaver: _settings.PauseOnEnergySaver,
+            Devices: [.. _devices.Devices.Select(d => new DeviceUi(d, _devices.ActivityOf(d.Id)))]);
 
         _tray.Update(state);
         _window?.Update(state);

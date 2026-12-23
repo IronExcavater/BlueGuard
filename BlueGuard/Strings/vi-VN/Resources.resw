@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Tạm dừng bảo vệ khi Trình tiết kiệm năng lượng của Windows đang bật, để tiết kiệm pin.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Thiết bị Bluetooth</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>Đã kết nối</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>Đang kết nối…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>Đang ngắt kết nối…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>Không thể kết nối</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>Không thể kết nối với {0}. Hãy chắc chắn thiết bị đang bật và ở gần.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>Kết nối {0}</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>Ngắt kết nối {0}</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Bị PC này tắt</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>Đã bị tắt bởi công tắc hoặc firmware của PC này nên BlueGuard không thể bật lại.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>Ngắt kết nối</value>
+  </data>
 </root>

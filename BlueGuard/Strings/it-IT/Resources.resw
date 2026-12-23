@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Sospendi la protezione mentre il risparmio energia di Windows è attivo, per risparmiare batteria.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Dispositivi Bluetooth</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>Connesso</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>Connetti</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>Connessione…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>Disconnessione…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>Connessione non riuscita</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>Impossibile connettersi a {0}. Verifica che sia acceso e nelle vicinanze.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>Connetti {0}</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>Disconnetti {0}</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Disattivato da questo PC</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>Disattivato da un interruttore o dal firmware di questo PC: BlueGuard non può riattivarlo.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>Disconnetti</value>
+  </data>
 </root>

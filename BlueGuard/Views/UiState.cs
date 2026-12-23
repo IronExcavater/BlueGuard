@@ -1,7 +1,10 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Globalization;
+using BlueGuard.Core.Devices;
 using BlueGuard.Core.Protection;
+using BlueGuard.Devices;
 using BlueGuard.Resources;
 
 namespace BlueGuard.Views;
@@ -19,14 +22,54 @@ internal sealed record RadioUi(RadioType Radio, bool Enabled, ProtectionStatus S
         ProtectionStatus.Paused => PausedUntil is { } until ? Strings.StatusPaused(until) : Strings.StatusPausedEnergySaver,
         ProtectionStatus.NoAdapter => Strings.StatusNoAdapter,
         ProtectionStatus.AccessDenied => Strings.StatusAccessDenied,
+        ProtectionStatus.Disabled => Strings.StatusDisabled,
         _ => Strings.StatusProtected,
     };
+}
+
+// A Bluetooth device as the tray and the settings window show it.
+internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity)
+{
+    public string Glyph => Device.Kind switch
+    {
+        DeviceKind.Headphones => "\uE7F6",
+        DeviceKind.Headset => "\uE95B",
+        DeviceKind.Speaker => "\uE7F5",
+        DeviceKind.Phone => "\uE8EA",
+        DeviceKind.Mouse => "\uE962",
+        DeviceKind.Keyboard => "\uE765",
+        DeviceKind.Gaming => "\uE7FC",
+        _ => "\uE772",
+    };
+
+    // On its way counts as there, so a switch doesn't jump back while it's working.
+    public bool IsOn => Activity switch
+    {
+        DeviceActivity.Connecting => true,
+        DeviceActivity.Disconnecting => false,
+        _ => Device.Connected,
+    };
+
+    // What's going on beyond connected or not; empty when nothing is.
+    public string Progress => Activity switch
+    {
+        DeviceActivity.Connecting => Strings.DeviceConnecting,
+        DeviceActivity.Disconnecting => Strings.DeviceDisconnecting,
+        DeviceActivity.Failed => Strings.DeviceConnectFailed,
+        _ => "",
+    };
+
+    public string Battery => Device.Battery is { } percent ? (percent / 100.0).ToString("P0", CultureInfo.CurrentCulture) : "";
+
+    // Low and critical at the levels where Windows warns by default.
+    public string BatteryLevel => Device.Battery switch { <= 10 => "Critical", <= 20 => "Low", _ => "Good" };
 }
 
 // Everything the tray and the settings window show, built in one place by App.SyncUi.
 internal sealed record UiState(
     bool ProtectionOn, RadioUi Bluetooth, RadioUi WiFi, bool RespectAirplaneMode, bool NotifyOnRestore, bool Startup,
-    bool ReopenAfterToggle, bool HotkeyEnabled, string Shortcut, bool HotkeyAvailable, bool PauseOnEnergySaver)
+    bool ReopenAfterToggle, bool HotkeyEnabled, string Shortcut, bool HotkeyAvailable, bool PauseOnEnergySaver,
+    IReadOnlyList<DeviceUi> Devices)
 {
     public IEnumerable<RadioUi> Radios => [Bluetooth, WiFi];
 
@@ -40,7 +83,7 @@ internal sealed record UiState(
         {
             var guarded = Radios.Where(r => r.IsGuarded).ToList();
             if (guarded.Count == 0) return "Off";
-            if (guarded.Any(r => r.Status is ProtectionStatus.NoAdapter or ProtectionStatus.AccessDenied)) return "Alert";
+            if (guarded.Any(r => r.Status is ProtectionStatus.NoAdapter or ProtectionStatus.AccessDenied or ProtectionStatus.Disabled)) return "Alert";
             return guarded.All(r => r.Status == ProtectionStatus.Paused) ? "Paused" : "Active";
         }
     }

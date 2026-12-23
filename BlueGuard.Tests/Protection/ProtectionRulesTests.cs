@@ -12,6 +12,8 @@ public class ProtectionRulesTests
     [InlineData(false, true, RadioAvailability.AccessDenied, ProtectionStatus.Off)]
     [InlineData(true, true, RadioAvailability.AccessDenied, ProtectionStatus.AccessDenied)]
     [InlineData(true, true, RadioAvailability.NoAdapter, ProtectionStatus.NoAdapter)]
+    [InlineData(true, true, RadioAvailability.Disabled, ProtectionStatus.Disabled)]
+    [InlineData(true, false, RadioAvailability.Disabled, ProtectionStatus.Disabled)]
     [InlineData(true, true, RadioAvailability.Available, ProtectionStatus.Paused)]
     [InlineData(true, false, RadioAvailability.Available, ProtectionStatus.Active)]
     public void Resolve(bool enabled, bool paused, RadioAvailability availability, ProtectionStatus expected) =>

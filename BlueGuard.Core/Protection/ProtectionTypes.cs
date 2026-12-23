@@ -6,9 +6,10 @@ namespace BlueGuard.Core.Protection;
 public enum RadioType { Bluetooth, WiFi }
 
 // What the user should see, in priority order: a broken setup outranks a pause.
-public enum ProtectionStatus { Off, AccessDenied, NoAdapter, Paused, Active }
+public enum ProtectionStatus { Off, AccessDenied, NoAdapter, Disabled, Paused, Active }
 
-public enum RadioAvailability { Available, NoAdapter, AccessDenied }
+// Disabled: a hardware switch or the firmware holds the radio off, so software can't turn it on.
+public enum RadioAvailability { Available, NoAdapter, AccessDenied, Disabled }
 
 public sealed class RadioRestoredEventArgs(RadioType radio, bool success) : EventArgs
 {

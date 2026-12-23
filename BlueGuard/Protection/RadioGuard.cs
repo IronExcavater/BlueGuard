@@ -7,9 +7,10 @@ using Windows.Devices.Radios;
 
 namespace BlueGuard.Protection;
 
-// Keeps one kind of radio switched on. The Radio object is re-acquired whenever a radio device
-// arrives or leaves and after resume: at sign-in the adapter can show up after we start, and a
-// Radio from before sleep or a driver reset can silently stop raising StateChanged.
+// Keeps every radio of one kind switched on; a PC can have built-in Wi-Fi and a USB adapter. The Radio
+// objects are re-acquired whenever a radio device arrives or leaves and after resume: at sign-in an
+// adapter can show up after we start, and a Radio from before sleep or a driver reset can silently stop
+// raising StateChanged.
 internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
 {
     // ponytail: fixed settle delay so airplane mode's flag is written before we check it. Raise it if that races.
@@ -19,7 +20,7 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
 
     private readonly SemaphoreSlim _lock = new(1, 1);
     private DeviceWatcher? _watcher;
-    private Radio? _radio;
+    private IReadOnlyList<Radio> _radios = [];
     private int _restoring;
 
     public bool IsRunning { get; private set; }
@@ -55,47 +56,55 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
 
     public async Task RefreshAsync()
     {
-        Radio? radio;
         await _lock.WaitAsync();
         try
         {
             if (!IsRunning) return;
+            var (denied, radios) = await FindAsync(kind);
             Detach();
-            (Availability, radio) = await FindAsync(kind);
-            _radio = radio;
-            if (radio is not null)
-                radio.StateChanged += OnStateChanged;
+            _radios = radios;
+            foreach (var radio in radios) radio.StateChanged += OnStateChanged;
+            Availability = denied ? RadioAvailability.AccessDenied : AvailabilityOf(radios);
         }
         finally { _lock.Release(); }
 
         Changed?.Invoke(this, EventArgs.Empty);
 
-        // Covers a radio that went off while we weren't watching: before start, asleep or paused.
-        if (radio?.State == RadioState.Off)
+        // Covers radios that went off while we weren't watching: before start, asleep or paused.
+        if (_radios.Any(IsOff))
             await RestoreAsync();
     }
 
     // The guard must already be stopped, or it would turn the radio straight back on.
     public async Task TurnOffAsync()
     {
-        var (_, radio) = await FindAsync(kind);
-        if (radio is not null)
+        var (_, radios) = await FindAsync(kind);
+        foreach (var radio in radios.Where(r => r.State == RadioState.On))
             await radio.SetStateAsync(RadioState.Off);
     }
 
-    private static async Task<(RadioAvailability, Radio?)> FindAsync(RadioKind kind)
+    private static async Task<(bool Denied, IReadOnlyList<Radio>)> FindAsync(RadioKind kind)
     {
-        if (await Radio.RequestAccessAsync() != RadioAccessStatus.Allowed)
-            return (RadioAvailability.AccessDenied, null);
+        if (await Radio.RequestAccessAsync() != RadioAccessStatus.Allowed) return (true, []);
+        return (false, [.. (await Radio.GetRadiosAsync()).Where(r => r.Kind == kind)]);
+    }
 
-        var radio = (await Radio.GetRadiosAsync()).FirstOrDefault(r => r.Kind == kind);
-        return (radio is null ? RadioAvailability.NoAdapter : RadioAvailability.Available, radio);
+    private static RadioAvailability AvailabilityOf(IReadOnlyList<Radio> radios) =>
+        radios.Count == 0 ? RadioAvailability.NoAdapter
+        : radios.All(r => r.State == RadioState.Disabled) ? RadioAvailability.Disabled
+        : RadioAvailability.Available;
+
+    // A radio whose adapter has just gone can throw.
+    private static bool IsOff(Radio radio)
+    {
+        try { return radio.State == RadioState.Off; }
+        catch (Exception) { return false; }
     }
 
     private void Detach()
     {
-        _radio?.StateChanged -= OnStateChanged;
-        _radio = null;
+        foreach (var radio in _radios) radio.StateChanged -= OnStateChanged;
+        _radios = [];
     }
 
     // The initial enumeration reports every existing radio as Added; StartAsync already covers those.
@@ -107,7 +116,14 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
 
     private async void OnStateChanged(Radio sender, object args)
     {
-        if (sender.State == RadioState.Off)
+        // A hardware switch may have disabled or freed it.
+        if (_radios is { Count: > 0 } radios)
+        {
+            try { Availability = AvailabilityOf(radios); }
+            catch (Exception) { } // an adapter is going; the watcher's refresh sorts it out
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+        if (IsOff(sender))
             await RestoreAsync();
     }
 
@@ -117,24 +133,31 @@ internal sealed class RadioGuard(RadioKind kind, Func<bool> shouldRestore)
         if (Interlocked.Exchange(ref _restoring, 1) == 1) return;
         try
         {
+            bool restored = false, failed = false;
             // A driver that's still resetting can refuse or throw, so it gets a few tries, each after a longer wait.
             for (var attempt = 1; attempt <= RestoreAttempts; attempt++)
             {
                 await Task.Delay(SettleDelay * attempt);
-                try
+                failed = false;
+                if (!IsRunning || !shouldRestore()) break;
+
+                // Read afresh each time: a refresh may have replaced the radios meanwhile.
+                foreach (var radio in _radios.Where(IsOff))
                 {
-                    // Read afresh each time: a refresh may have replaced the radio meanwhile.
-                    if (!IsRunning || _radio is not { State: RadioState.Off } radio || !shouldRestore()) return;
-                    if (await radio.SetStateAsync(RadioState.On) != RadioAccessStatus.Allowed) continue;
+                    try
+                    {
+                        if (await radio.SetStateAsync(RadioState.On) == RadioAccessStatus.Allowed) restored = true;
+                        else failed = true;
+                    }
+                    catch (Exception)
+                    {
+                        failed = true;
+                    }
                 }
-                catch (Exception)
-                {
-                    continue;
-                }
-                Restored?.Invoke(this, true);
-                return;
+                // Another radio may have gone off meanwhile.
+                if (!failed && !_radios.Any(IsOff)) break;
             }
-            Restored?.Invoke(this, false);
+            if (failed || restored) Restored?.Invoke(this, !failed);
         }
         finally { _restoring = 0; }
     }

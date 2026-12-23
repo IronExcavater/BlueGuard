@@ -200,4 +200,40 @@
   <data name="SettingsEnergySaverDescription" xml:space="preserve">
     <value>Windows 에너지 절약 모드가 켜져 있는 동안 보호를 일시 중지해 배터리를 절약합니다.</value>
   </data>
+  <data name="SectionDevices" xml:space="preserve">
+    <value>Bluetooth 장치</value>
+  </data>
+  <data name="DeviceConnected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="DeviceConnect" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="DeviceConnecting" xml:space="preserve">
+    <value>연결 중…</value>
+  </data>
+  <data name="DeviceDisconnecting" xml:space="preserve">
+    <value>연결 끊는 중…</value>
+  </data>
+  <data name="DeviceConnectFailed" xml:space="preserve">
+    <value>연결할 수 없음</value>
+  </data>
+  <data name="DeviceConnectFailedBody" xml:space="preserve">
+    <value>{0}에 연결할 수 없습니다. 장치가 켜져 있고 가까이 있는지 확인하세요.</value>
+  </data>
+  <data name="DeviceConnectTip" xml:space="preserve">
+    <value>{0} 연결</value>
+  </data>
+  <data name="DeviceDisconnectTip" xml:space="preserve">
+    <value>{0} 연결 끊기</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>이 PC에서 꺼짐</value>
+  </data>
+  <data name="SettingsDisabledDescription" xml:space="preserve">
+    <value>이 PC의 스위치나 펌웨어에서 꺼져 있어 BlueGuard가 다시 켤 수 없습니다.</value>
+  </data>
+  <data name="DeviceDisconnect" xml:space="preserve">
+    <value>연결 끊기</value>
+  </data>
 </root>

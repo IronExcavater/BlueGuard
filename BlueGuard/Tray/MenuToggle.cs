@@ -108,11 +108,14 @@ internal sealed class MenuToggle
     private readonly IconElement _onIcon, _offIcon;
     private readonly TextBlock _status, _hint;
     private readonly FrameworkElement _switch, _on, _off;
+    private readonly bool _readOnly;
     private bool _isChecked;
     private UIElement? _root;
 
-    public MenuToggle(string text, double minWidth, IconElement onIcon, IconElement? offIcon = null)
+    // Read-only shows no switch and can't be clicked, but isn't dimmed as a disabled item would be.
+    public MenuToggle(string text, double minWidth, IconElement onIcon, IconElement? offIcon = null, bool readOnly = false)
     {
+        _readOnly = readOnly;
         _onIcon = onIcon;
         _offIcon = offIcon ?? onIcon;
 
@@ -163,6 +166,8 @@ internal sealed class MenuToggle
         Item.MinHeight = 32;
         Item.Padding = ItemPadding;
 
+        Item.IsHitTestVisible = !readOnly;
+        _switch.Opacity = readOnly ? 0 : 1; // its space stays, so hints line up with the other items'
         IsChecked = false;
     }
 
@@ -170,6 +175,7 @@ internal sealed class MenuToggle
 
     private void Flip()
     {
+        if (_readOnly) return;
         IsChecked = !IsChecked;
         Toggled?.Invoke(this, IsChecked);
     }
@@ -214,7 +220,7 @@ internal sealed class MenuToggle
             Item.Icon = value ? _onIcon : _offIcon;
             _on.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
             _off.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
-            AutomationProperties.SetItemStatus(Item, value ? Strings.StateOn : Strings.StateOff);
+            if (!_readOnly) AutomationProperties.SetItemStatus(Item, value ? Strings.StateOn : Strings.StateOff);
         }
     }
 

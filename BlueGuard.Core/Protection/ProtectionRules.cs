@@ -9,6 +9,7 @@ public static class ProtectionRules
         !enabled ? ProtectionStatus.Off
         : availability == RadioAvailability.AccessDenied ? ProtectionStatus.AccessDenied
         : availability == RadioAvailability.NoAdapter ? ProtectionStatus.NoAdapter
+        : availability == RadioAvailability.Disabled ? ProtectionStatus.Disabled
         : paused ? ProtectionStatus.Paused
         : ProtectionStatus.Active;
 

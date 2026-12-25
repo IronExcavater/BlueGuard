@@ -39,6 +39,34 @@ internal static unsafe partial class MenuWindows
         public uint Flags;
     }
 
+    // The front-most menu of this app; the enumeration goes front to back.
+    public static nint FrontMenu()
+    {
+        nint front = 0;
+        EnumThreadWindows(GetCurrentThreadId(), &IsMenu, (nint)(&front));
+        return front;
+    }
+
+    public static void BringToFront(nint menu)
+    {
+        const uint noSizeMoveActivate = 0x0013;
+        if (IsWindowVisible(menu)) SetWindowPos(menu, 0, 0, 0, 0, 0, noSizeMoveActivate);
+    }
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvStdcall)])]
+    private static int IsMenu(nint hwnd, nint front)
+    {
+        if (!IsWindowVisible(hwnd) || ClassOf(hwnd) != "Microsoft.UI.Content.PopupWindowSiteBridge") return 1;
+        *(nint*)front = hwnd;
+        return 0;
+    }
+
+    private static string ClassOf(nint hwnd)
+    {
+        var name = stackalloc char[64];
+        return new string(name, 0, GetClassName(hwnd, name, 64));
+    }
+
     public static List<nint> FindHidden(nint except)
     {
         Found.Clear();
@@ -55,9 +83,7 @@ internal static unsafe partial class MenuWindows
     [UnmanagedCallersOnly(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvStdcall)])]
     private static int Collect(nint hwnd, nint data)
     {
-        var name = stackalloc char[64];
-        var length = GetClassName(hwnd, name, 64);
-        if (!IsWindowVisible(hwnd) && new string(name, 0, length) == "WinUIDesktopWin32WindowClass") Found.Add(hwnd);
+        if (!IsWindowVisible(hwnd) && ClassOf(hwnd) == "WinUIDesktopWin32WindowClass") Found.Add(hwnd);
         return 1;
     }
 
@@ -74,6 +100,10 @@ internal static unsafe partial class MenuWindows
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool IsWindowVisible(nint hwnd);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetWindowPos(nint hwnd, nint after, int x, int y, int width, int height, uint flags);
 
     [LibraryImport("user32.dll", EntryPoint = "PostMessageW")]
     [return: MarshalAs(UnmanagedType.Bool)]

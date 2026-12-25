@@ -498,7 +498,7 @@ public sealed partial class SettingsWindow : Window
     // Windows' settings for any other; pointed at or focused, the tile says which. Audio devices also have a menu.
     private sealed class DeviceTile
     {
-        private const double RingSize = 40, RingStroke = 3;
+        private const double RingSize = 40, RingStroke = 3, MenuItemMinWidth = 220;
 
         private readonly Func<string, Style> _style;
         private readonly Button _button;
@@ -507,9 +507,10 @@ public sealed partial class SettingsWindow : Window
         private readonly ProgressRing _busy = new() { Width = RingSize, Height = RingSize };
         private readonly FontIcon _icon;
         private readonly TextBlock _state = new();
-        private readonly ToggleMenuFlyoutItem _useForSound = new() { Text = Strings.DeviceUseForSound };
-        private readonly ToggleMenuFlyoutItem _keepAwake = new() { Text = Strings.DeviceKeepAwake };
-        private readonly ToggleMenuFlyoutItem _disconnectOnLock = new() { Text = Strings.DeviceDisconnectOnLock };
+        private readonly FontIcon _playing = new() { Glyph = "\uE767", FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) }; // sound comes from it
+        private readonly MenuToggle _useForSound = new(Strings.DeviceUseForSound, MenuItemMinWidth, new FontIcon { Glyph = "\uE7F5" });
+        private readonly MenuToggle _keepAwake = new(Strings.DeviceKeepAwake, MenuItemMinWidth, new FontIcon { Glyph = "\uEC32" });
+        private readonly MenuToggle _disconnectOnLock = new(Strings.DeviceDisconnectOnLock, MenuItemMinWidth, new FontIcon { Glyph = "\uE72E" });
         private DeviceUi _ui;
         private bool _hot;
 
@@ -529,7 +530,13 @@ public sealed partial class SettingsWindow : Window
                 Children = { _track, _charge, _busy, _icon },
             };
             var name = new TextBlock { Text = ui.Device.Name, Style = style("BodyTextBlockStyle"), TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
-            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2, Children = { name, _state } };
+            var state = new Grid
+            {
+                ColumnDefinitions = { new ColumnDefinition { Width = GridLength.Auto }, new ColumnDefinition() },
+                Children = { _playing, _state },
+            };
+            Grid.SetColumn(_state, 1);
+            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2, Children = { name, state } };
             Grid.SetColumn(text, 1);
             _button = new Button
             {
@@ -556,17 +563,17 @@ public sealed partial class SettingsWindow : Window
             }
             _button.Click += (_, _) => command(DeviceCommand.Toggle);
 
-            _useForSound.Click += (_, _) => command(DeviceCommand.UseForSound);
-            _keepAwake.Click += (_, _) => command(DeviceCommand.KeepAwake);
-            _disconnectOnLock.Click += (_, _) => command(DeviceCommand.DisconnectOnLock);
-            ToolTipService.SetToolTip(_keepAwake, Strings.DeviceKeepAwakeTip);
-            AutomationProperties.SetHelpText(_keepAwake, Strings.DeviceKeepAwakeTip);
-            var settings = new MenuFlyoutItem { Text = Strings.OpenSoundSettings };
+            _useForSound.Toggled += (_, _) => command(DeviceCommand.UseForSound);
+            _keepAwake.Toggled += (_, _) => command(DeviceCommand.KeepAwake);
+            _disconnectOnLock.Toggled += (_, _) => command(DeviceCommand.DisconnectOnLock);
+            ToolTipService.SetToolTip(_keepAwake.Item, Strings.DeviceKeepAwakeTip);
+            AutomationProperties.SetHelpText(_keepAwake.Item, Strings.DeviceKeepAwakeTip);
+            var settings = new MenuFlyoutItem { Text = Strings.OpenSoundSettings, Icon = new FontIcon { Glyph = "\uE8A7" } };
             settings.Click += (_, _) => Open(ui.SettingsPage);
             var menu = new MenuFlyout
             {
                 Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.BottomEdgeAlignedRight,
-                Items = { _useForSound, _keepAwake, _disconnectOnLock, new MenuFlyoutSeparator(), settings },
+                Items = { _useForSound.Item, _keepAwake.Item, _disconnectOnLock.Item, new MenuFlyoutSeparator(), settings },
             };
             MenuFade.Attach(menu);
             var more = new Button
@@ -617,9 +624,10 @@ public sealed partial class SettingsWindow : Window
             _state.TextWrapping = TextWrapping.NoWrap; // pointing at it mustn't change its height
             _state.TextTrimming = TextTrimming.CharacterEllipsis;
             _state.Text = action ? click : ui.State;
+            _playing.Visibility = ShowIf(ui.IsOutput && !action && !working);
 
             _useForSound.IsChecked = ui.IsOutput;
-            _useForSound.IsEnabled = connected && !working;
+            _useForSound.IsEnabled = connected && !working && !ui.IsOutput; // it's turned off by choosing another
             _keepAwake.IsChecked = ui.KeepAwake;
             _disconnectOnLock.IsChecked = ui.DisconnectOnLock;
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using System.Numerics;
+using BlueGuard.Tray;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -25,6 +26,9 @@ internal static class MenuFade
         <Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" IsHitTestVisible="False" Opacity="0"
                 Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}" />
         """;
+
+    private static MenuFlyoutPresenter? _open; // the last submenu opened, and its window
+    private static nint _submenu;
 
     // True while a menu is fading out.
     public static bool IsFading { get; private set; }
@@ -74,7 +78,22 @@ internal static class MenuFade
             fade.InsertKeyFrame(1, 0, visual.Compositor.CreateCubicBezierEasingFunction(new Vector2(0.5f, 0), new Vector2(1, 1)));
             ElementCompositionPreview.SetImplicitHideAnimation(frame, fade);
             Backing(menu)?.Opacity = 1;
+
+            // The first opening loads it twice; swapping twice would undo it.
+            if (_open == menu) return;
+            _open = menu;
+            CompositionTarget.Rendering += OnOpened;
         };
+    }
+
+    // Moving from one submenu to the next opens the new one over the old one's fade, which hides it, so the
+    // old one goes in front. A new menu's window has its place by the first frame, not when it loads.
+    private static void OnOpened(object? sender, object e)
+    {
+        CompositionTarget.Rendering -= OnOpened;
+        var window = MenuWindows.FrontMenu();
+        if (_submenu != window) MenuWindows.BringToFront(_submenu);
+        _submenu = window;
     }
 
     private static void FadeOut(XamlRoot root, Action close)

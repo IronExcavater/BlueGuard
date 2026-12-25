@@ -6,40 +6,47 @@ using System.Runtime.InteropServices;
 
 namespace BlueGuard.Tray;
 
-// A system-wide shortcut. Windows posts WM_HOTKEY to the window it's registered for, so that window
-// (the hidden host window) is subclassed to catch it. It also hears display changes for the tray.
+internal enum Shortcut { Protection = 1, Headphones }
+
+// The system-wide shortcuts. Windows posts WM_HOTKEY to the window they're registered for, so that window
+// (the hidden host window) is subclassed to catch it. It also hears display changes for the tray, and the
+// PC being locked.
 internal static unsafe partial class GlobalHotkey
 {
-    // RegisterHotKey's MOD_* flags; the default is Ctrl+Alt+B.
+    // RegisterHotKey's MOD_* flags; the defaults are Ctrl+Alt+B and Ctrl+Alt+H.
     public const int Alt = 0x1, Control = 0x2, Shift = 0x4;
-    public const int DefaultModifiers = Control | Alt, DefaultKey = 0x42;
+    public const int DefaultModifiers = Control | Alt;
+    public static int DefaultKey(Shortcut shortcut) => shortcut == Shortcut.Protection ? 'B' : 'H';
 
-    private const int Id = 1;
     private const uint WmHotkey = 0x0312;
     private const uint ModNoRepeat = 0x4000;
 
+    private const uint WmSessionChange = 0x02B1;
+    private const nint SessionLock = 7;
     private const uint WmDisplayChange = 0x007E, WmSettingChange = 0x001A, SpiSetWorkArea = 0x002F;
 
     private static nint _hwnd;
-    private static Action? _pressed;
+    private static readonly Dictionary<Shortcut, Action> Pressed = [];
 
     // Monitors were added, removed, woke up or changed resolution, or the taskbar moved.
     public static event Action? DisplayChanged;
+    public static event Action? Locked;
 
     public static void Attach(nint hwnd)
     {
         if (_hwnd != 0) return;
         _hwnd = hwnd;
         SetWindowSubclass(hwnd, &OnMessage, 1, 0);
+        WTSRegisterSessionNotification(hwnd, 0); // for this user's session
     }
 
     // False when another app already holds the shortcut.
     // Call Attach first.
-    public static bool Register(int modifiers, int key, Action pressed)
+    public static bool Register(Shortcut shortcut, int modifiers, int key, Action pressed)
     {
-        _pressed = pressed;
-        UnregisterHotKey(_hwnd, Id);
-        return RegisterHotKey(_hwnd, Id, (uint)modifiers | ModNoRepeat, (uint)key);
+        Pressed[shortcut] = pressed;
+        Unregister(shortcut);
+        return RegisterHotKey(_hwnd, (int)shortcut, (uint)modifiers | ModNoRepeat, (uint)key);
     }
 
     // Key names as this keyboard layout prints them ("Strg" on a German one), joined like "Ctrl+Alt+B".
@@ -63,15 +70,16 @@ internal static unsafe partial class GlobalHotkey
         return length > 0 ? new string(name, 0, length) : $"0x{key:X2}";
     }
 
-    public static void Unregister()
+    public static void Unregister(Shortcut shortcut)
     {
-        if (_hwnd != 0) UnregisterHotKey(_hwnd, Id);
+        if (_hwnd != 0) UnregisterHotKey(_hwnd, (int)shortcut);
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
     private static nint OnMessage(nint hwnd, uint msg, nint wParam, nint lParam, nuint id, nuint data)
     {
-        if (msg == WmHotkey && wParam == Id) _pressed?.Invoke();
+        if (msg == WmHotkey && Pressed.TryGetValue((Shortcut)(int)wParam, out var pressed)) pressed();
+        if (msg == WmSessionChange && wParam == SessionLock) Locked?.Invoke();
         if (msg == WmDisplayChange || (msg == WmSettingChange && wParam == SpiSetWorkArea)) DisplayChanged?.Invoke();
         return DefSubclassProc(hwnd, msg, wParam, lParam);
     }
@@ -83,6 +91,10 @@ internal static unsafe partial class GlobalHotkey
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool UnregisterHotKey(nint hwnd, int id);
+
+    [LibraryImport("wtsapi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool WTSRegisterSessionNotification(nint hwnd, uint flags);
 
     [LibraryImport("comctl32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

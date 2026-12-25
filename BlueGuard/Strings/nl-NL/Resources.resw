@@ -174,7 +174,7 @@
     <value>Gepauzeerd tot je hervat</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Sneltoets</value>
+    <value>Sneltoets voor bescherming</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Zet de bescherming overal aan of uit.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Verbinding verbreken</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Niet verbonden</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Instellingen openen</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Opties voor {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Gebruiken voor geluid</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Wakker houden</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Voorkomt dat het apparaat uitgaat of het begin van een geluid mist. Verbruikt meer van de batterij.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Verbinding verbreken bij vergrendelen</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Geluidsinstellingen</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Sneltoets voor koptelefoon</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Verbind of ontkoppel je koptelefoon vanaf elke plek.</value>
   </data>
 </root>

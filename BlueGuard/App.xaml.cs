@@ -3,6 +3,7 @@
 
 using System.Runtime.InteropServices;
 using BlueGuard.Common;
+using BlueGuard.Core.Devices;
 using BlueGuard.Core.Protection;
 using BlueGuard.Core.Settings;
 using BlueGuard.Core.Startup;
@@ -35,7 +36,8 @@ public partial class App : Application
     private TrayService _tray = null!;
     private DeviceService _devices = null!;
     private bool _startupEnabled;
-    private bool _hotkeyAvailable;
+    private KeepAwake _keepAwake = null!;
+    private readonly HashSet<Shortcut> _taken = []; // shortcuts another app holds
 
     public App() => InitializeComponent();
 
@@ -53,6 +55,7 @@ public partial class App : Application
         _startup = new StartupService();
         _tray = new TrayService();
         _devices = new DeviceService(_dispatcher);
+        _keepAwake = new KeepAwake(_dispatcher);
 
         _host = new HostWindow();
         _host.Activate();
@@ -60,7 +63,7 @@ public partial class App : Application
         _protection.Changed += (_, _) => _dispatcher.TryEnqueue(SyncUi);
         _protection.Restored += OnRestored;
 
-        _devices.Changed += (_, _) => SyncUi();
+        _devices.Changed += (_, _) => OnDevicesChanged();
         _devices.ConnectFailed += (_, name) =>
         {
             // The window says so itself; from the tray, its menu has usually closed by now.
@@ -84,7 +87,12 @@ public partial class App : Application
         var host = WinRT.Interop.WindowNative.GetWindowHandle(_host);
         GlobalHotkey.Attach(host);
         GlobalHotkey.DisplayChanged += () => _tray.OnDisplayChanged(host);
-        ApplyHotkey();
+        GlobalHotkey.Locked += () =>
+        {
+            foreach (var device in _devices.Devices.Where(d => d.CanConnect && _settings.DisconnectsOnLock(d.Id)))
+                _devices.SetConnected(device.Id, false);
+        };
+        ApplyShortcuts();
         _startupEnabled = await _startup.IsEnabledAsync();
         SyncUi();
         _devices.Start();
@@ -130,6 +138,44 @@ public partial class App : Application
         SyncUi();
     }
 
+    private void OnDevicesChanged()
+    {
+        if (_devices.Devices.FirstOrDefault(d => d.CanConnect && d.Connected) is { } headphones && headphones.Id != _settings.LastHeadphones)
+            _settings.LastHeadphones = headphones.Id;
+        SyncUi();
+    }
+
+    private void OnDeviceCommand(string id, DeviceCommand command)
+    {
+        switch (command)
+        {
+            case DeviceCommand.Toggle:
+                _devices.Toggle(id);
+                break;
+            case DeviceCommand.UseForSound:
+                if (_devices.OutputOf(id) is { } output) AudioOutputs.Use(output);
+                break;
+            case DeviceCommand.KeepAwake:
+                _settings.SetKeepsAwake(id, !_settings.KeepsAwake(id));
+                break;
+            case DeviceCommand.DisconnectOnLock:
+                _settings.SetDisconnectsOnLock(id, !_settings.DisconnectsOnLock(id));
+                break;
+        }
+        SyncUi();
+    }
+
+    private void ToggleHeadphones()
+    {
+        if (DeviceList.ForShortcut(_devices.Devices, _settings.LastHeadphones) is not { } device)
+        {
+            ShowSettings(); // none paired, or Bluetooth is off; the window shows which
+            return;
+        }
+        _notifications.ShowBrief(Strings.StatusLine(device.Name, device.Connected ? Strings.DeviceDisconnecting : Strings.DeviceConnecting));
+        ToggleDevice(device.Id);
+    }
+
     // The tray pauses or resumes every guarded radio at once; the window does one at a time.
     private void PauseAll(TimeSpan duration)
     {
@@ -143,23 +189,31 @@ public partial class App : Application
             _protection.Resume(radio);
     }
 
-    private int HotkeyModifiers => _settings.HotkeyModifiers is 0 ? GlobalHotkey.DefaultModifiers : _settings.HotkeyModifiers;
-    private int HotkeyKey => _settings.HotkeyKey is 0 ? GlobalHotkey.DefaultKey : _settings.HotkeyKey;
-
-    private void ApplyHotkey()
+    private (bool Enabled, int Modifiers, int Key) KeysOf(Shortcut shortcut)
     {
-        _hotkeyAvailable = true;
-        if (!_settings.HotkeyEnabled)
+        var (enabled, modifiers, key) = shortcut == Shortcut.Protection
+            ? (_settings.HotkeyEnabled, _settings.HotkeyModifiers, _settings.HotkeyKey)
+            : (_settings.HeadphonesHotkeyEnabled, _settings.HeadphonesHotkeyModifiers, _settings.HeadphonesHotkeyKey);
+        return (enabled, modifiers is 0 ? GlobalHotkey.DefaultModifiers : modifiers, key is 0 ? GlobalHotkey.DefaultKey(shortcut) : key);
+    }
+
+    private void ApplyShortcuts()
+    {
+        _taken.Clear();
+        // Nothing on screen changes much when the tray is hidden, so the shortcuts say what they did.
+        Apply(Shortcut.Protection, () =>
         {
-            GlobalHotkey.Unregister();
-            return;
-        }
-        _hotkeyAvailable = GlobalHotkey.Register(HotkeyModifiers, HotkeyKey, () =>
-        {
-            // Nothing on screen changes much when the tray is hidden, so the shortcut says what it did.
             SetProtection(!_settings.ProtectionEnabled);
             _notifications.ShowBrief(_settings.ProtectionEnabled ? Strings.StatusOn : Strings.StatusOff);
         });
+        Apply(Shortcut.Headphones, ToggleHeadphones);
+
+        void Apply(Shortcut shortcut, Action pressed)
+        {
+            var (enabled, modifiers, key) = KeysOf(shortcut);
+            if (!enabled) GlobalHotkey.Unregister(shortcut);
+            else if (!GlobalHotkey.Register(shortcut, modifiers, key, pressed)) _taken.Add(shortcut);
+        }
     }
 
     private void ShowSettings()
@@ -171,30 +225,38 @@ public partial class App : Application
             _window.RadioToggled += (_, e) => SetRadio(e.Radio, e.On);
             _window.PauseRequested += (_, e) => _protection.Pause(e.Radio, e.Duration);
             _window.ResumeRequested += (_, radio) => _protection.Resume(radio);
-            _window.DeviceToggled += (_, id) => ToggleDevice(id);
+            _window.DeviceCommanded += (_, e) => OnDeviceCommand(e.Id, e.Command);
             _window.AirplaneToggled += (_, on) => { _settings.RespectAirplaneMode = on; SyncUi(); };
             _window.NotifyToggled += (_, on) => { _settings.NotifyOnRestore = on; SyncUi(); };
             _window.ExitRequested += (_, _) => ExitApp();
             _window.StartupToggled += (_, on) => SetStartup(on);
             _window.ReopenToggled += (_, on) => { _settings.ReopenAfterToggle = on; SyncUi(); };
             _window.EnergySaverToggled += (_, on) => { _settings.PauseOnEnergySaver = on; _protection.OnEnergySaverChanged(); };
-            _window.HotkeyToggled += (_, on) => { _settings.HotkeyEnabled = on; ApplyHotkey(); SyncUi(); };
-            _window.ShortcutChanged += (_, keys) =>
+            _window.ShortcutToggled += (_, e) =>
             {
-                (_settings.HotkeyModifiers, _settings.HotkeyKey) = keys;
-                ApplyHotkey();
+                if (e.Shortcut == Shortcut.Protection) _settings.HotkeyEnabled = e.On;
+                else _settings.HeadphonesHotkeyEnabled = e.On;
+                ApplyShortcuts();
                 SyncUi();
             };
-            // While a new shortcut is being typed, the old one mustn't fire (and swallow the keys).
+            _window.ShortcutChanged += (_, e) =>
+            {
+                if (e.Shortcut == Shortcut.Protection) (_settings.HotkeyModifiers, _settings.HotkeyKey) = (e.Modifiers, e.Key);
+                else (_settings.HeadphonesHotkeyModifiers, _settings.HeadphonesHotkeyKey) = (e.Modifiers, e.Key);
+                ApplyShortcuts();
+                SyncUi();
+            };
+            // While a new shortcut is being typed, the old ones mustn't fire (and swallow the keys).
             _window.ShortcutRecording += (_, recording) =>
             {
-                if (recording) GlobalHotkey.Unregister();
-                else ApplyHotkey();
+                if (recording) UnregisterShortcuts();
+                else ApplyShortcuts();
                 SyncUi();
             };
             _window.Closed += (_, _) =>
             {
                 _window = null;
+                _devices.OnShow = false;
                 EfficiencyMode.Set(true);
             };
         }
@@ -202,6 +264,7 @@ public partial class App : Application
         EfficiencyMode.Set(false);
         SyncUi();
         _devices.Refresh();
+        _devices.OnShow = true;
         _window.Activate();
         // Activate alone leaves a window that's already open behind others.
         SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(_window));
@@ -214,6 +277,7 @@ public partial class App : Application
     // One place pushes state to the tray and the window, so neither can drift from the other.
     private void SyncUi()
     {
+        var output = AudioOutputs.Current;
         var state = new UiState(
             ProtectionOn: _protection.IsEnabled || _settings.ProtectionEnabled,
             Bluetooth: Radio(RadioType.Bluetooth, _settings.ProtectBluetooth),
@@ -222,14 +286,28 @@ public partial class App : Application
             NotifyOnRestore: _settings.NotifyOnRestore,
             Startup: _startupEnabled,
             ReopenAfterToggle: _settings.ReopenAfterToggle,
-            HotkeyEnabled: _settings.HotkeyEnabled,
-            Shortcut: GlobalHotkey.Describe(HotkeyModifiers, HotkeyKey),
-            HotkeyAvailable: _hotkeyAvailable,
+            ProtectionShortcut: Keys(Shortcut.Protection),
+            HeadphonesShortcut: Keys(Shortcut.Headphones),
             PauseOnEnergySaver: _settings.PauseOnEnergySaver,
-            Devices: [.. _devices.Devices.Select(d => new DeviceUi(d, _devices.ActivityOf(d.Id)))]);
+            Devices: [.. _devices.Devices.Select(d => new DeviceUi(d, _devices.ActivityOf(d.Id),
+                IsOutput: _devices.OutputOf(d.Id) is { } o && o == output,
+                KeepAwake: d.CanConnect && _settings.KeepsAwake(d.Id),
+                DisconnectOnLock: d.CanConnect && _settings.DisconnectsOnLock(d.Id)))]);
 
+        _keepAwake.Set(state.Devices.Where(d => d.KeepAwake && d.Device.Connected).Select(d => _devices.OutputOf(d.Device.Id)).OfType<string>());
         _tray.Update(state);
         _window?.Update(state);
+    }
+
+    private ShortcutUi Keys(Shortcut shortcut)
+    {
+        var (enabled, modifiers, key) = KeysOf(shortcut);
+        return new(enabled, GlobalHotkey.Describe(modifiers, key), !_taken.Contains(shortcut));
+    }
+
+    private static void UnregisterShortcuts()
+    {
+        foreach (var shortcut in Enum.GetValues<Shortcut>()) GlobalHotkey.Unregister(shortcut);
     }
 
     private RadioUi Radio(RadioType radio, bool enabled) =>
@@ -279,7 +357,7 @@ public partial class App : Application
     private void ExitApp()
     {
         _window?.Close();
-        GlobalHotkey.Unregister();
+        UnregisterShortcuts();
         _tray.Dispose();
         Exit();
     }

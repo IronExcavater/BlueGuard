@@ -44,4 +44,34 @@ public class DeviceListTests
         Assert.False(buds.Connected);
         Assert.Null(buds.Battery);
     }
+
+    [Fact]
+    public void PrefersTheLowEnergyBatteryWhichIsExact()
+    {
+        var phone = Assert.Single(DeviceList.Build(
+            [Link("phone", false, true, "Communication.Phone"), Link("phone", true, true, "Communication.Phone")],
+            [new("phone", false, 40), new("phone", true, 21)], new HashSet<string>()));
+        Assert.Equal(21, phone.Battery);
+    }
+
+    [Fact]
+    public void AudioCanReportItsBatteryOverLowEnergy()
+    {
+        var buds = Assert.Single(DeviceList.Build(
+            [Link("buds", false, true, "Audio.Headphone"), Link("buds", true, true, "Audio.Headphone")],
+            [new("buds", true, 70)], new HashSet<string> { "buds" }));
+        Assert.Equal(70, buds.Battery);
+    }
+
+    [Fact]
+    public void ShortcutTakesConnectedThenLastUsedThenFirst()
+    {
+        static BluetoothDevice Audio(string id, bool connected) => new(id, id, DeviceKind.Headphones, connected, null, true);
+        var mouse = new BluetoothDevice("mouse", "mouse", DeviceKind.Mouse, true, null, false);
+
+        Assert.Equal("b", DeviceList.ForShortcut([mouse, Audio("a", false), Audio("b", true)], lastUsed: "a")?.Id);
+        Assert.Equal("b", DeviceList.ForShortcut([mouse, Audio("a", false), Audio("b", false)], lastUsed: "b")?.Id);
+        Assert.Equal("a", DeviceList.ForShortcut([mouse, Audio("a", false), Audio("b", false)], lastUsed: "")?.Id);
+        Assert.Null(DeviceList.ForShortcut([mouse], lastUsed: ""));
+    }
 }

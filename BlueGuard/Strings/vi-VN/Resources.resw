@@ -174,7 +174,7 @@
     <value>Tạm dừng cho đến khi bạn tiếp tục</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Phím tắt</value>
+    <value>Phím tắt bảo vệ</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Bật hoặc tắt bảo vệ từ bất cứ đâu.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Ngắt kết nối</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Chưa kết nối</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Mở cài đặt</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Tùy chọn cho {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Dùng để phát âm thanh</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Giữ luôn hoạt động</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Giúp thiết bị không tự tắt hoặc bỏ lỡ phần đầu của âm thanh. Tốn pin của thiết bị hơn.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Ngắt kết nối khi khóa PC</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Cài đặt âm thanh</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Phím tắt tai nghe</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Kết nối hoặc ngắt kết nối tai nghe từ bất cứ đâu.</value>
   </data>
 </root>

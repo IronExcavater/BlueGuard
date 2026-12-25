@@ -174,7 +174,7 @@
     <value>Wstrzymano do czasu wznowienia</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Skrót klawiaturowy</value>
+    <value>Skrót do ochrony</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Włączaj i wyłączaj ochronę z dowolnego miejsca.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Rozłącz</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Nie połączono</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Otwórz ustawienia</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Opcje: {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Używaj do dźwięku</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Nie usypiaj</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Zapobiega wyłączaniu się urządzenia i ucinaniu początku dźwięków. Szybciej zużywa jego baterię.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Rozłącz po zablokowaniu komputera</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Ustawienia dźwięku</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Skrót do słuchawek</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Łącz i rozłączaj słuchawki z dowolnego miejsca.</value>
   </data>
 </root>

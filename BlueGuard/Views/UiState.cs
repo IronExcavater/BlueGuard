@@ -27,8 +27,8 @@ internal sealed record RadioUi(RadioType Radio, bool Enabled, ProtectionStatus S
     };
 }
 
-// A Bluetooth device as the tray and the settings window show it.
-internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity)
+// A Bluetooth device as the tray and the settings window show it. IsOutput: Windows plays sound through it.
+internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity, bool IsOutput = false, bool KeepAwake = false, bool DisconnectOnLock = false)
 {
     public string Glyph => Device.Kind switch
     {
@@ -59,16 +59,33 @@ internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity)
         _ => "",
     };
 
+    // What it's doing, as a whole: "Connected · 80%".
+    public string State => Progress.Length > 0 ? Progress
+        : !Device.Connected ? Strings.DeviceNotConnected
+        : Battery.Length > 0 ? $"{Strings.DeviceConnected} · {Battery}" : Strings.DeviceConnected;
+
+    // The page in Windows' Settings with the most to set for it.
+    public string SettingsPage => Device.Kind switch
+    {
+        _ when Device.CanConnect => "ms-settings:sound",
+        DeviceKind.Phone => "ms-settings:mobile-devices",
+        DeviceKind.Mouse => "ms-settings:mousetouchpad",
+        DeviceKind.Keyboard => "ms-settings:typing",
+        _ => "ms-settings:bluetooth",
+    };
+
     public string Battery => Device.Battery is { } percent ? (percent / 100.0).ToString("P0", CultureInfo.CurrentCulture) : "";
 
     // Low and critical at the levels where Windows warns by default.
     public string BatteryLevel => Device.Battery switch { <= 10 => "Critical", <= 20 => "Low", _ => "Good" };
 }
 
+internal sealed record ShortcutUi(bool Enabled, string Keys, bool Available);
+
 // Everything the tray and the settings window show, built in one place by App.SyncUi.
 internal sealed record UiState(
     bool ProtectionOn, RadioUi Bluetooth, RadioUi WiFi, bool RespectAirplaneMode, bool NotifyOnRestore, bool Startup,
-    bool ReopenAfterToggle, bool HotkeyEnabled, string Shortcut, bool HotkeyAvailable, bool PauseOnEnergySaver,
+    bool ReopenAfterToggle, ShortcutUi ProtectionShortcut, ShortcutUi HeadphonesShortcut, bool PauseOnEnergySaver,
     IReadOnlyList<DeviceUi> Devices)
 {
     public IEnumerable<RadioUi> Radios => [Bluetooth, WiFi];

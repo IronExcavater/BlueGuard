@@ -174,7 +174,7 @@
     <value>已暂停，直到你恢复</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>键盘快捷方式</value>
+    <value>保护快捷键</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>随时随地打开或关闭保护。</value>
@@ -183,7 +183,7 @@
     <value>请按键…</value>
   </data>
   <data name="SettingsHotkeyChange" xml:space="preserve">
-    <value>更改快捷方式：单击，然后按下新的按键</value>
+    <value>更改快捷键：单击，然后按下新的按键</value>
   </data>
   <data name="SettingsHotkeyInUse" xml:space="preserve">
     <value>{0} 已被其他应用使用。</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>断开连接</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>{0} 的选项</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>用于播放声音</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>保持唤醒</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>防止设备自动关机或漏掉声音的开头。会更耗设备电量。</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>电脑锁定时断开连接</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>声音设置</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>耳机快捷键</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>随时随地连接或断开耳机。</value>
   </data>
 </root>

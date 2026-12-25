@@ -5,6 +5,7 @@ using BlueGuard.Core.Devices;
 using Microsoft.UI.Dispatching;
 using Windows.Devices.Enumeration;
 using Windows.Devices.Radios;
+using Windows.Media.Devices;
 using Classic = Windows.Devices.Bluetooth.BluetoothDevice;
 using LowEnergy = Windows.Devices.Bluetooth.BluetoothLEDevice;
 
@@ -25,15 +26,17 @@ internal sealed class DeviceService
 
     private static readonly TimeSpan Settle = TimeSpan.FromMilliseconds(300);
     private static readonly TimeSpan BatteryDelay = TimeSpan.FromSeconds(5); // it's reported a little after connecting
+    private static readonly TimeSpan BatteryInterval = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(10);
 
     private readonly DispatcherQueue _dispatcher;
-    private readonly DispatcherQueueTimer _refresh, _lateRefresh;
+    private readonly DispatcherQueueTimer _refresh, _lateRefresh, _poll;
     private readonly Dictionary<string, (DeviceInformation Info, bool LowEnergy)> _links = [];
     private readonly Dictionary<string, DeviceActivity> _activity = [];
     private readonly List<DeviceWatcher> _watchers = []; // referenced, or they'd be collected and stop
     private IReadOnlyList<Radio> _radios = [];
     private ILookup<string, string> _audio = Array.Empty<string>().ToLookup(x => x);
+    private Dictionary<string, string> _outputs = [];
     private bool _refreshing;
 
     public DeviceService(DispatcherQueue dispatcher)
@@ -50,12 +53,30 @@ internal sealed class DeviceService
             timer.Tick += (_, _) => RefreshAsync();
             return timer;
         }
+
+        _poll = dispatcher.CreateTimer();
+        _poll.Interval = BatteryInterval;
+        _poll.Tick += (_, _) => RefreshAsync();
+        MediaDevice.DefaultAudioRenderDeviceChanged += (_, _) => dispatcher.TryEnqueue(() => _refresh.Start());
     }
 
     // Empty while Bluetooth is off.
     public IReadOnlyList<BluetoothDevice> Devices { get; private set; } = [];
 
     public DeviceActivity ActivityOf(string id) => _activity.GetValueOrDefault(id);
+
+    // The device's sound output, while it's connected.
+    public string? OutputOf(string id) => _outputs.GetValueOrDefault(id);
+
+    // Battery levels change without any event, so they're read again and again while they're on show.
+    public bool OnShow
+    {
+        set
+        {
+            if (value) _poll.Start();
+            else _poll.Stop();
+        }
+    }
 
     public event EventHandler? Changed;
     public event EventHandler<string>? ConnectFailed; // with the device's name
@@ -66,7 +87,7 @@ internal sealed class DeviceService
         Watch(LowEnergy.GetDeviceSelectorFromPairingState(true), lowEnergy: true);
     }
 
-    // For when the list is about to be looked at: battery levels change without any event.
+    // For when the list is about to be looked at.
     public void Refresh()
     {
         foreach (var id in _activity.Where(a => a.Value == DeviceActivity.Failed).Select(a => a.Key).ToList())
@@ -75,12 +96,13 @@ internal sealed class DeviceService
     }
 
     // Connects the device's audio, or disconnects it if it's connected.
-    public async void Toggle(string id)
+    public void Toggle(string id) => SetConnected(id, Devices.FirstOrDefault(d => d.Id == id) is { Connected: false });
+
+    public async void SetConnected(string id, bool connect)
     {
-        if (Devices.FirstOrDefault(d => d.Id == id) is not { CanConnect: true } device
+        if (Devices.FirstOrDefault(d => d.Id == id) is not { CanConnect: true } device || device.Connected == connect
             || ActivityOf(id) is DeviceActivity.Connecting or DeviceActivity.Disconnecting) return;
 
-        var connect = !device.Connected;
         _activity[id] = connect ? DeviceActivity.Connecting : DeviceActivity.Disconnecting;
         Changed?.Invoke(this, EventArgs.Empty);
 
@@ -136,6 +158,7 @@ internal sealed class DeviceService
         {
             var batteries = FindAsync("System.Devices.DeviceInstanceId:~<\"BTH\"", DeviceInformationKind.Device, BatteryProperty);
             var audio = FindAsync(BluetoothAudio.Selector, DeviceInformationKind.DeviceInterface);
+            var outputs = AudioOutputs.FindAsync();
             // Read afresh each time: a Radio from before sleep or a driver reset goes stale.
             var radios = (await Radio.GetRadiosAsync()).Where(r => r.Kind == RadioKind.Bluetooth).ToList();
             foreach (var radio in _radios) radio.StateChanged -= OnRadioChanged;
@@ -143,6 +166,7 @@ internal sealed class DeviceService
             _radios = radios;
 
             _audio = (await audio).Where(f => f.IsEnabled).ToLookup(f => Id(f, ContainerProperty), f => f.Id);
+            _outputs = await outputs;
             var levels = (await batteries)
                 .Where(d => d.Properties[BatteryProperty] is byte)
                 .Select(d => new DeviceBattery(Id(d, ContainerProperty), d.Id.StartsWith("BTHLE", StringComparison.OrdinalIgnoreCase), (byte)d.Properties[BatteryProperty]))

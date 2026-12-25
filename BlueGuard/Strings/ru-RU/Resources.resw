@@ -174,7 +174,7 @@
     <value>Приостановлено до возобновления</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Сочетание клавиш</value>
+    <value>Сочетание клавиш для защиты</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Включайте и выключайте защиту откуда угодно.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Отключить</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Открыть параметры</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Параметры: {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Использовать для звука</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Не давать засыпать</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Не даёт устройству выключиться или пропустить начало звука. Быстрее расходует его заряд.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Отключать при блокировке ПК</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Параметры звука</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Сочетание клавиш для наушников</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Подключайте и отключайте наушники откуда угодно.</value>
   </data>
 </root>

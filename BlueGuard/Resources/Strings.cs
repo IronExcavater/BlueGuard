@@ -69,6 +69,8 @@ internal static class Strings
     internal static string PauseUntilResumed => Loader.GetString(nameof(PauseUntilResumed));
     internal static string SettingsHotkeyHeader => Loader.GetString(nameof(SettingsHotkeyHeader));
     internal static string SettingsHotkeyDescription => Loader.GetString(nameof(SettingsHotkeyDescription));
+    internal static string SettingsHeadphonesHotkeyHeader => Loader.GetString(nameof(SettingsHeadphonesHotkeyHeader));
+    internal static string SettingsHeadphonesHotkeyDescription => Loader.GetString(nameof(SettingsHeadphonesHotkeyDescription));
     internal static string SettingsHotkeyRecording => Loader.GetString(nameof(SettingsHotkeyRecording));
     internal static string SettingsHotkeyChange => Loader.GetString(nameof(SettingsHotkeyChange));
     internal static string SettingsHotkeyInUse(string keys) => Format(nameof(SettingsHotkeyInUse), keys);
@@ -98,6 +100,15 @@ internal static class Strings
     internal static string DeviceConnectFailedBody(string device) => Format(nameof(DeviceConnectFailedBody), device);
     internal static string DeviceConnectTip(string device) => Format(nameof(DeviceConnectTip), device);
     internal static string DeviceDisconnectTip(string device) => Format(nameof(DeviceDisconnectTip), device);
+
+    internal static string DeviceNotConnected => Loader.GetString(nameof(DeviceNotConnected));
+    internal static string DeviceSettings => Loader.GetString(nameof(DeviceSettings));
+    internal static string DeviceOptions(string device) => Format(nameof(DeviceOptions), device);
+    internal static string DeviceUseForSound => Loader.GetString(nameof(DeviceUseForSound));
+    internal static string DeviceKeepAwake => Loader.GetString(nameof(DeviceKeepAwake));
+    internal static string DeviceKeepAwakeTip => Loader.GetString(nameof(DeviceKeepAwakeTip));
+    internal static string DeviceDisconnectOnLock => Loader.GetString(nameof(DeviceDisconnectOnLock));
+    internal static string OpenSoundSettings => Loader.GetString(nameof(OpenSoundSettings));
 
     internal static string SectionBehavior => Loader.GetString(nameof(SectionBehavior));
     internal static string SectionStartup => Loader.GetString(nameof(SectionStartup));

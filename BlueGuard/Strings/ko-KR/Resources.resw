@@ -174,7 +174,7 @@
     <value>다시 시작할 때까지 일시 중지됨</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>바로 가기 키</value>
+    <value>보호 바로 가기 키</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>어디서든 보호를 켜거나 끕니다.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>연결 끊기</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>연결 안 됨</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>설정 열기</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>{0} 옵션</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>소리에 사용</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>켜진 상태 유지</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>장치가 꺼지거나 소리의 시작 부분이 잘리는 것을 막습니다. 장치 배터리를 더 사용합니다.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>PC를 잠그면 연결 끊기</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>소리 설정</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>헤드폰 바로 가기 키</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>어디서나 헤드폰을 연결하거나 연결을 끊습니다.</value>
   </data>
 </root>

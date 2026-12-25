@@ -174,7 +174,7 @@
     <value>Pausiert, bis du fortsetzt</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Tastenkombination</value>
+    <value>Schutz-Tastenkombination</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Schaltet den Schutz von überall ein oder aus.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Trennen</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Nicht verbunden</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Optionen für {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Für Ton verwenden</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Wach halten</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Verhindert, dass sich das Gerät ausschaltet oder den Anfang eines Tons verpasst. Verbraucht mehr Akku.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Beim Sperren des PCs trennen</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Soundeinstellungen</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Kopfhörer-Tastenkombination</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Verbindet oder trennt deine Kopfhörer von überall.</value>
   </data>
 </root>

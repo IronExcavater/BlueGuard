@@ -174,7 +174,7 @@
     <value>Dijeda hingga Anda lanjutkan</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Pintasan keyboard</value>
+    <value>Pintasan perlindungan</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Aktifkan atau nonaktifkan perlindungan dari mana saja.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Putuskan</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Tidak terhubung</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Opsi untuk {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Gunakan untuk suara</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Tetap aktif</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Mencegah perangkat mati atau melewatkan awal suara. Lebih banyak memakai baterainya.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Putuskan saat PC dikunci</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Pengaturan suara</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Pintasan headphone</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Hubungkan atau putuskan headphone dari mana saja.</value>
   </data>
 </root>

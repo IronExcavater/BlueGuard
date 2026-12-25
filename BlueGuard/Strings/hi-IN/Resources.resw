@@ -174,7 +174,7 @@
     <value>आपके फिर शुरू करने तक रुका हुआ</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>कीबोर्ड शॉर्टकट</value>
+    <value>सुरक्षा शॉर्टकट</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>कहीं से भी सुरक्षा चालू या बंद करें।</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>डिस्कनेक्ट करें</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>कनेक्ट नहीं है</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>सेटिंग्स खोलें</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>{0} के विकल्प</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>ध्वनि के लिए इस्तेमाल करें</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>चालू रखें</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>इसे बंद होने या आवाज़ की शुरुआत छूटने से रोकता है। इसकी बैटरी ज़्यादा खर्च होती है।</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>PC लॉक होने पर डिस्कनेक्ट करें</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>ध्वनि सेटिंग्स</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>हेडफ़ोन शॉर्टकट</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>कहीं से भी अपना हेडफ़ोन कनेक्ट या डिस्कनेक्ट करें।</value>
   </data>
 </root>

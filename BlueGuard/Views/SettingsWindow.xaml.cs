@@ -5,9 +5,11 @@ using System.Text.RegularExpressions;
 using BlueGuard.Core.Protection;
 using BlueGuard.Devices;
 using BlueGuard.Resources;
+using BlueGuard.Tray;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
@@ -17,9 +19,12 @@ using Windows.ApplicationModel;
 using Windows.Foundation;
 using Windows.Graphics;
 using Windows.System;
+using Windows.UI.ViewManagement;
 using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace BlueGuard.Views;
+
+internal enum DeviceCommand { Toggle, UseForSound, KeepAwake, DisconnectOnLock }
 
 public sealed partial class SettingsWindow : Window
 {
@@ -39,14 +44,14 @@ public sealed partial class SettingsWindow : Window
     private readonly ToggleSwitch _notifySwitch = Switch();
     private readonly ToggleSwitch _startupSwitch = Switch();
     private readonly ToggleSwitch _reopenSwitch = Switch();
-    private readonly ToggleSwitch _hotkeySwitch = Switch();
-    private readonly Button _shortcutButton = new();
-    private bool _recording;
     private readonly ToggleSwitch _energySaverSwitch = Switch();
-    private readonly Row _hotkeyRow;
+    private readonly ShortcutRow _protectionKeys, _headphonesKeys;
+    private ShortcutRow? _recording;
 
     private readonly Dictionary<string, DeviceTile> _tiles = [];
     private string _tileKeys = "";
+    private int _tileColumns = 2;
+    private readonly UISettings _uiSettings = new(); // referenced, or its event would stop
 
     private string? _statusIcon;
     private string _overlayText = "";
@@ -56,13 +61,13 @@ public sealed partial class SettingsWindow : Window
     internal event EventHandler<(RadioType Radio, bool On)>? RadioToggled;
     internal event EventHandler<(RadioType Radio, TimeSpan Duration)>? PauseRequested;
     internal event EventHandler<RadioType>? ResumeRequested;
-    internal event EventHandler<string>? DeviceToggled;
+    internal event EventHandler<(string Id, DeviceCommand Command)>? DeviceCommanded;
     internal event EventHandler<bool>? AirplaneToggled;
     internal event EventHandler<bool>? NotifyToggled;
     internal event EventHandler<bool>? StartupToggled;
     internal event EventHandler<bool>? ReopenToggled;
-    internal event EventHandler<bool>? HotkeyToggled;
-    internal event EventHandler<(int Modifiers, int Key)>? ShortcutChanged;
+    internal event EventHandler<(Shortcut Shortcut, bool On)>? ShortcutToggled;
+    internal event EventHandler<(Shortcut Shortcut, int Modifiers, int Key)>? ShortcutChanged;
     internal event EventHandler<bool>? ShortcutRecording;
     internal event EventHandler<bool>? EnergySaverToggled;
     internal event EventHandler? ExitRequested;
@@ -84,11 +89,27 @@ public sealed partial class SettingsWindow : Window
             presenter.IsResizable = false;
             presenter.SetBorderAndTitleBar(hasBorder: true, hasTitleBar: false);
         }
-        RootGrid.Loaded += (_, _) => FitToContent(center: true);
+        RootGrid.Loaded += (_, _) =>
+        {
+            FitToContent(center: true);
+            // Dragged to a display with another scale, or the scale was changed.
+            var scale = RootGrid.XamlRoot.RasterizationScale;
+            RootGrid.XamlRoot.Changed += (root, _) =>
+            {
+                if (scale == root.RasterizationScale) return;
+                scale = root.RasterizationScale;
+                FitToContent(center: false);
+            };
+        };
+        _uiSettings.TextScaleFactorChanged += (_, _) => DispatcherQueue.TryEnqueue(() =>
+        {
+            if (RootGrid.IsLoaded) FitToContent(center: false);
+        });
         // An overlay set before the taskbar button exists is dropped, so it's applied again once shown.
         Activated += (_, _) => ApplyOverlay();
         ToolTipService.SetToolTip(CloseButton, Strings.CloseWindow);
         AutomationProperties.SetName(CloseButton, Strings.CloseWindow);
+        AutomationProperties.SetName(AppTitleBar, Strings.AppName);
         BuildMoreMenu();
 
         // The master switch sits in the title bar; the radios below dim while it's off.
@@ -104,12 +125,8 @@ public sealed partial class SettingsWindow : Window
         Add(BehaviorRows, "\uE709", _airplaneSwitch).Set(Strings.SettingsAirplaneHeader, Strings.SettingsAirplaneDescription);
         Add(BehaviorRows, "\uEC0A", _energySaverSwitch).Set(Strings.SettingsEnergySaverHeader, Strings.SettingsEnergySaverDescription);
         Add(BehaviorRows, "\uEA8F", _notifySwitch).Set(Strings.SettingsNotifyHeader, Strings.SettingsNotifyDescription);
-        _hotkeyRow = Add(BehaviorRows, "\uE765", _shortcutButton, _hotkeySwitch);
-        ToolTipService.SetToolTip(_shortcutButton, Strings.SettingsHotkeyChange);
-        AutomationProperties.SetName(_shortcutButton, Strings.SettingsHotkeyChange);
-        _shortcutButton.Click += (_, _) => SetRecording(true);
-        _shortcutButton.LostFocus += (_, _) => SetRecording(false);
-        _shortcutButton.PreviewKeyDown += OnShortcutKey;
+        _protectionKeys = AddShortcut(Shortcut.Protection, "\uE765", Strings.SettingsHotkeyHeader, Strings.SettingsHotkeyDescription);
+        _headphonesKeys = AddShortcut(Shortcut.Headphones, "\uE7F6", Strings.SettingsHeadphonesHotkeyHeader, Strings.SettingsHeadphonesHotkeyDescription);
 
         StartupHeader.Text = Strings.SectionStartup;
         Add(StartupRows, "\uE7E8", _startupSwitch).Set(Strings.TrayMenuStartup, Strings.SettingsStartupDescription);
@@ -120,7 +137,6 @@ public sealed partial class SettingsWindow : Window
         Wire(_notifySwitch, on => NotifyToggled?.Invoke(this, on));
         Wire(_startupSwitch, on => StartupToggled?.Invoke(this, on));
         Wire(_reopenSwitch, on => ReopenToggled?.Invoke(this, on));
-        Wire(_hotkeySwitch, on => HotkeyToggled?.Invoke(this, on));
         Wire(_energySaverSwitch, on => EnergySaverToggled?.Invoke(this, on));
         SwitchClick.Attach(ProtectionSwitch);
     }
@@ -149,7 +165,7 @@ public sealed partial class SettingsWindow : Window
 
         ProtectionSwitch.IsOn = state.ProtectionOn;
         var tip = Strings.ProtectionTip;
-        if (state.HotkeyEnabled && state.HotkeyAvailable) tip += $" ({state.Shortcut})";
+        if (state.ProtectionShortcut is { Enabled: true, Available: true } shortcut) tip += $" ({shortcut.Keys})";
         ToolTipService.SetToolTip(ProtectionSwitch, tip);
         _bluetooth.Update(state.Bluetooth, state.ProtectionOn);
         _wifi.Update(state.WiFi, state.ProtectionOn);
@@ -158,12 +174,9 @@ public sealed partial class SettingsWindow : Window
         _notifySwitch.IsOn = state.NotifyOnRestore;
         _startupSwitch.IsOn = state.Startup;
         _reopenSwitch.IsOn = state.ReopenAfterToggle;
-        _hotkeySwitch.IsOn = state.HotkeyEnabled;
         _energySaverSwitch.IsOn = state.PauseOnEnergySaver;
-        _shortcutButton.IsEnabled = state.HotkeyEnabled;
-        if (!_recording) _shortcutButton.Content = state.Shortcut;
-        _hotkeyRow.Set(Strings.SettingsHotkeyHeader, state.HotkeyAvailable
-            ? Strings.SettingsHotkeyDescription : Strings.SettingsHotkeyInUse(state.Shortcut));
+        _protectionKeys.Update(state.ProtectionShortcut, _recording == _protectionKeys);
+        _headphonesKeys.Update(state.HeadphonesShortcut, _recording == _headphonesKeys);
 
         _syncing = false;
         if (RootGrid.IsLoaded) FitToContent(center: false);
@@ -220,22 +233,35 @@ public sealed partial class SettingsWindow : Window
         MenuFade.Attach(MoreMenu);
     }
 
-    private void SetRecording(bool recording)
+    // A shortcut: its keys on a button that records new ones, and its switch.
+    private ShortcutRow AddShortcut(Shortcut shortcut, string glyph, string title, string description)
     {
-        if (_recording == recording) return;
-        _recording = recording;
-        if (recording) _shortcutButton.Content = Strings.SettingsHotkeyRecording;
-        ShortcutRecording?.Invoke(this, recording); // the app re-syncs, which puts the keys back
+        var (keys, toggle) = (new Button(), Switch());
+        var row = new ShortcutRow(Add(BehaviorRows, glyph, keys, toggle), keys, toggle, title, description);
+        ToolTipService.SetToolTip(keys, Strings.SettingsHotkeyChange);
+        AutomationProperties.SetHelpText(keys, Strings.SettingsHotkeyChange);
+        keys.Click += (_, _) => SetRecording(row);
+        keys.LostFocus += (_, _) => SetRecording(null);
+        keys.PreviewKeyDown += (_, e) => OnShortcutKey(shortcut, e);
+        Wire(toggle, on => ShortcutToggled?.Invoke(this, (shortcut, on)));
+        return row;
+    }
+
+    private void SetRecording(ShortcutRow? row)
+    {
+        if (_recording == row) return;
+        _recording = row;
+        ShortcutRecording?.Invoke(this, row is not null); // the app re-syncs, which updates the button
     }
 
     // Taken in PreviewKeyDown, ahead of the window's Esc-to-close accelerator and the button's own Enter/Space.
-    private void OnShortcutKey(object sender, KeyRoutedEventArgs e)
+    private void OnShortcutKey(Shortcut shortcut, KeyRoutedEventArgs e)
     {
-        if (!_recording) return;
+        if (_recording is null) return;
         e.Handled = true;
         if (e.Key == VirtualKey.Escape)
         {
-            SetRecording(false);
+            SetRecording(null);
             return;
         }
         if (e.Key is VirtualKey.Control or VirtualKey.Menu or VirtualKey.Shift or VirtualKey.LeftControl or VirtualKey.RightControl
@@ -245,30 +271,39 @@ public sealed partial class SettingsWindow : Window
 
         static bool Down(VirtualKey key) =>
             Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(global::Windows.UI.Core.CoreVirtualKeyStates.Down);
-        var modifiers = (Down(VirtualKey.Control) ? Tray.GlobalHotkey.Control : 0)
-            | (Down(VirtualKey.Menu) ? Tray.GlobalHotkey.Alt : 0)
-            | (Down(VirtualKey.Shift) ? Tray.GlobalHotkey.Shift : 0);
+        var modifiers = (Down(VirtualKey.Control) ? GlobalHotkey.Control : 0)
+            | (Down(VirtualKey.Menu) ? GlobalHotkey.Alt : 0)
+            | (Down(VirtualKey.Shift) ? GlobalHotkey.Shift : 0);
         // Ctrl or Alt is required, so a plain letter can't take over typing everywhere.
-        if ((modifiers & (Tray.GlobalHotkey.Control | Tray.GlobalHotkey.Alt)) == 0) return;
+        if ((modifiers & (GlobalHotkey.Control | GlobalHotkey.Alt)) == 0) return;
 
-        _recording = false;
-        ShortcutChanged?.Invoke(this, (modifiers, (int)e.Key));
+        _recording = null;
+        ShortcutChanged?.Invoke(this, (shortcut, modifiers, (int)e.Key));
         ShortcutRecording?.Invoke(this, false);
     }
 
-    // The window is as tall as its content, which changes as descriptions and devices do, or as the screen allows.
+    // The window is as tall as its content, which changes as descriptions and devices do, or as the screen
+    // allows. Larger text (Settings > Accessibility > Text size) gets a wider window, where the screen has room.
     private void FitToContent(bool center)
     {
-        RootGrid.Measure(new Size(WindowWidth, double.PositiveInfinity));
         var scale = RootGrid.XamlRoot.RasterizationScale;
         // ResizeClient would add a caption height the extended title bar doesn't have; the outer size
         // plus the frame's real thickness gives the exact client area.
         var frame = new SizeInt32(AppWindow.Size.Width - AppWindow.ClientSize.Width, AppWindow.Size.Height - AppWindow.ClientSize.Height);
         var work = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
+        var wanted = WindowWidth * (1 + (_uiSettings.TextScaleFactor - 1) / 2);
+        var width = Math.Min(wanted, (work.Width - frame.Width) / scale);
+        // Where it can't have the width it wants, the devices go in one column and the title bar keeps to its controls.
+        var narrow = width < wanted * 0.9;
+        SetTileColumns(narrow ? 1 : 2);
+        SubtitleText.Visibility = ShowIf(!narrow);
+        ProtectionLabel.Visibility = ShowIf(width >= wanted * 0.8);
+        RootGrid.Measure(new Size(width, double.PositiveInfinity));
+
         var height = (int)Math.Ceiling(RootGrid.DesiredSize.Height * scale) + frame.Height;
         // Shown only when needed, or the bar would flash each time the content grows ahead of the window.
         Scroller.VerticalScrollBarVisibility = height > work.Height ? ScrollBarVisibility.Auto : ScrollBarVisibility.Hidden;
-        AppWindow.Resize(new SizeInt32((int)(WindowWidth * scale) + frame.Width, Math.Min(height, work.Height)));
+        AppWindow.Resize(new SizeInt32((int)(width * scale) + frame.Width, Math.Min(height, work.Height)));
         // The measuring above was without a limit; the grid has to be laid out again within the window's.
         RootGrid.InvalidateMeasure();
 
@@ -283,10 +318,11 @@ public sealed partial class SettingsWindow : Window
     private RadioRow AddRadio(RadioType radio, string glyph)
     {
         var toggle = Switch();
-        var pause = new Button { Style = Style("IconButton"), Content = new FontIcon { Glyph = "\uF8AE", FontSize = 14 } };
+        var pause = new Button { Style = Style("IconButton"), Content = new FontIcon { Glyph = "\uF8AE", FontSize = 14, IsTextScaleFactorEnabled = false } };
         var privacy = new HyperlinkButton { Content = Strings.SettingsOpenPrivacySettings, NavigateUri = new Uri("ms-settings:privacy-radios") };
         // The same badges the taskbar button shows, so status reads the same everywhere.
         var badge = new Image { Width = 14, Height = 14, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, -6, -6) };
+        AutomationProperties.SetAccessibilityView(badge, AccessibilityView.Raw); // the row says the same in words
 
         var row = new RadioRow(AddRow(ProtectionRows, glyph, badge, privacy, pause, toggle), toggle, pause, privacy, badge);
 
@@ -317,28 +353,38 @@ public sealed partial class SettingsWindow : Window
             _tileKeys = keys;
             _tiles.Clear();
             DevicesGrid.Children.Clear();
-            DevicesGrid.RowDefinitions.Clear();
-            for (var i = 0; i < devices.Count; i++)
+            foreach (var device in devices)
             {
-                if (i % 2 == 0) DevicesGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                var tile = AddDevice(devices[i]);
-                Grid.SetRow(tile, i / 2);
-                Grid.SetColumn(tile, i % 2);
-                if (devices.Count == 1) Grid.SetColumnSpan(tile, 2);
-                DevicesGrid.Children.Add(tile);
+                var id = device.Device.Id;
+                var tile = _tiles[id] = new DeviceTile(device, Style, command => DeviceCommanded?.Invoke(this, (id, command)));
+                DevicesGrid.Children.Add(tile.Root);
             }
+            PlaceTiles();
         }
         foreach (var device in devices) _tiles[device.Device.Id].Update(device);
         DevicesSection.Visibility = ShowIf(devices.Count > 0);
     }
 
-    // Audio devices are buttons that connect or disconnect them; the rest are only shown.
-    private FrameworkElement AddDevice(DeviceUi device)
+    private void SetTileColumns(int columns)
     {
-        var tile = new DeviceTile(device, Style);
-        if (tile.Root is Button button) button.Click += (_, _) => DeviceToggled?.Invoke(this, device.Device.Id);
-        _tiles[device.Device.Id] = tile;
-        return tile.Root;
+        if (_tileColumns == columns) return;
+        _tileColumns = columns;
+        PlaceTiles();
+    }
+
+    private void PlaceTiles()
+    {
+        var columns = Math.Clamp(DevicesGrid.Children.Count, 1, _tileColumns);
+        DevicesGrid.ColumnDefinitions.Clear();
+        DevicesGrid.RowDefinitions.Clear();
+        for (var i = 0; i < columns; i++) DevicesGrid.ColumnDefinitions.Add(new ColumnDefinition());
+        for (var i = 0; i < DevicesGrid.Children.Count; i++)
+        {
+            if (i % columns == 0) DevicesGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            var tile = (FrameworkElement)DevicesGrid.Children[i];
+            Grid.SetRow(tile, i / columns);
+            Grid.SetColumn(tile, i % columns);
+        }
     }
 
     // A list row: icon, title, optional description, controls on the right.
@@ -429,27 +475,47 @@ public sealed partial class SettingsWindow : Window
             AutomationProperties.SetName(Description, description ?? "");
             Description.Visibility = ShowIf(description is not null);
             foreach (var toggle in Actions.OfType<ToggleSwitch>())
+            {
                 AutomationProperties.SetName(toggle, title);
+                AutomationProperties.SetHelpText(toggle, description ?? "");
+            }
         }
     }
 
-    // Icon in a battery ring, name, and state. Pointed at or focused, an audio device says what a click does.
+    private sealed record ShortcutRow(Row Row, Button Keys, ToggleSwitch Toggle, string Title, string Description)
+    {
+        public void Update(ShortcutUi shortcut, bool recording)
+        {
+            Toggle.IsOn = Keys.IsEnabled = shortcut.Enabled;
+            var keys = recording ? Strings.SettingsHotkeyRecording : shortcut.Keys;
+            Keys.Content = keys;
+            AutomationProperties.SetName(Keys, Strings.StatusLine(Title, keys));
+            Row.Set(Title, shortcut.Available ? Description : Strings.SettingsHotkeyInUse(shortcut.Keys));
+        }
+    }
+
+    // Icon in a battery ring, name, and state. A click connects or disconnects an audio device and opens
+    // Windows' settings for any other; pointed at or focused, the tile says which. Audio devices also have a menu.
     private sealed class DeviceTile
     {
         private const double RingSize = 40, RingStroke = 3;
 
         private readonly Func<string, Style> _style;
+        private readonly Button _button;
         private readonly Ellipse _track;
         private readonly Path _charge = new() { StrokeThickness = RingStroke, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };
         private readonly ProgressRing _busy = new() { Width = RingSize, Height = RingSize };
         private readonly FontIcon _icon;
-        private readonly TextBlock _state = new() { TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock _state = new();
+        private readonly ToggleMenuFlyoutItem _useForSound = new() { Text = Strings.DeviceUseForSound };
+        private readonly ToggleMenuFlyoutItem _keepAwake = new() { Text = Strings.DeviceKeepAwake };
+        private readonly ToggleMenuFlyoutItem _disconnectOnLock = new() { Text = Strings.DeviceDisconnectOnLock };
         private DeviceUi _ui;
         private bool _hot;
 
-        public FrameworkElement Root { get; }
+        public Grid Root { get; }
 
-        public DeviceTile(DeviceUi ui, Func<string, Style> style)
+        public DeviceTile(DeviceUi ui, Func<string, Style> style, Action<DeviceCommand> command)
         {
             (_ui, _style) = (ui, style);
             _track = new Ellipse { Style = style("BatteryTrack") };
@@ -462,28 +528,63 @@ public sealed partial class SettingsWindow : Window
                 FlowDirection = FlowDirection.LeftToRight, // clockwise in every language
                 Children = { _track, _charge, _busy, _icon },
             };
-            var name = new TextBlock { Text = ui.Device.Name, Style = style("BodyTextBlockStyle"), TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis };
+            var name = new TextBlock { Text = ui.Device.Name, Style = style("BodyTextBlockStyle"), TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2, Children = { name, _state } };
             Grid.SetColumn(text, 1);
-            var content = new Grid
+            _button = new Button
             {
-                Padding = new Thickness(12),
-                ColumnSpacing = 12,
-                ColumnDefinitions = { new ColumnDefinition { Width = GridLength.Auto }, new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) } },
-                Children = { ring, text },
+                Style = style("DeviceTile"),
+                VerticalAlignment = VerticalAlignment.Stretch,
+                Content = new Grid
+                {
+                    Padding = new Thickness(12, 12, ui.Device.CanConnect ? 34 : 12, 12),
+                    ColumnSpacing = 12,
+                    ColumnDefinitions = { new ColumnDefinition { Width = GridLength.Auto }, new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) } },
+                    Children = { ring, text },
+                },
             };
+            _button.PointerEntered += (_, _) => SetHot(true);
+            _button.PointerExited += (_, _) => SetHot(false);
+            _button.GotFocus += (_, _) => SetHot(_button.FocusState == FocusState.Keyboard);
+            _button.LostFocus += (_, _) => SetHot(false);
+            Root = new Grid { Children = { _button } };
+
             if (!ui.Device.CanConnect)
             {
-                Root = new Border { Style = style("Section"), Child = content };
+                _button.Click += (_, _) => Open(ui.SettingsPage);
                 return;
             }
-            var button = new Button { Style = style("DeviceTile"), Content = content };
-            button.PointerEntered += (_, _) => SetHot(true);
-            button.PointerExited += (_, _) => SetHot(false);
-            button.GotFocus += (_, _) => SetHot(button.FocusState == FocusState.Keyboard);
-            button.LostFocus += (_, _) => SetHot(false);
-            Root = button;
+            _button.Click += (_, _) => command(DeviceCommand.Toggle);
+
+            _useForSound.Click += (_, _) => command(DeviceCommand.UseForSound);
+            _keepAwake.Click += (_, _) => command(DeviceCommand.KeepAwake);
+            _disconnectOnLock.Click += (_, _) => command(DeviceCommand.DisconnectOnLock);
+            ToolTipService.SetToolTip(_keepAwake, Strings.DeviceKeepAwakeTip);
+            AutomationProperties.SetHelpText(_keepAwake, Strings.DeviceKeepAwakeTip);
+            var settings = new MenuFlyoutItem { Text = Strings.OpenSoundSettings };
+            settings.Click += (_, _) => Open(ui.SettingsPage);
+            var menu = new MenuFlyout
+            {
+                Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.BottomEdgeAlignedRight,
+                Items = { _useForSound, _keepAwake, _disconnectOnLock, new MenuFlyoutSeparator(), settings },
+            };
+            MenuFade.Attach(menu);
+            var more = new Button
+            {
+                Style = style("IconButton"),
+                Content = new FontIcon { Glyph = "\uE712", FontSize = 14, IsTextScaleFactorEnabled = false },
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 3, 0),
+                Flyout = menu,
+            };
+            ToolTipService.SetToolTip(more, Strings.DeviceOptions(ui.Device.Name));
+            AutomationProperties.SetName(more, Strings.DeviceOptions(ui.Device.Name));
+            _button.ContextFlyout = menu;
+            Root.Children.Add(more);
         }
+
+        private static async void Open(string page) => await Launcher.LaunchUriAsync(new Uri(page));
 
         private void SetHot(bool hot)
         {
@@ -493,6 +594,7 @@ public sealed partial class SettingsWindow : Window
 
         public void Update(DeviceUi ui)
         {
+            var changed = _ui.Activity != ui.Activity || _ui.Device.Connected != ui.Device.Connected;
             _ui = ui;
             var (name, connected) = (ui.Device.Name, ui.Device.Connected);
             var working = ui.Activity is DeviceActivity.Connecting or DeviceActivity.Disconnecting;
@@ -509,18 +611,30 @@ public sealed partial class SettingsWindow : Window
             _icon.Opacity = connected || working ? 1 : 0.5;
 
             // An action looks like one; a state doesn't.
-            var idle = ui.Progress.Length == 0;
-            var action = idle && (!connected || (_hot && ui.Device.CanConnect));
-            var state = !idle ? ui.Progress : ui.Battery.Length > 0 ? $"{Strings.DeviceConnected} · {ui.Battery}" : Strings.DeviceConnected;
+            var click = !ui.Device.CanConnect ? Strings.DeviceSettings : connected ? Strings.DeviceDisconnect : Strings.DeviceConnect;
+            var action = ui.Progress.Length == 0 && (_hot || !connected);
             _state.Style = _style(action ? "AccentCaption" : "RowDescription");
-            _state.TextWrapping = TextWrapping.NoWrap;
-            _state.Text = !action ? state : connected ? Strings.DeviceDisconnect : Strings.DeviceConnect;
+            _state.TextWrapping = TextWrapping.NoWrap; // pointing at it mustn't change its height
+            _state.TextTrimming = TextTrimming.CharacterEllipsis;
+            _state.Text = action ? click : ui.State;
+
+            _useForSound.IsChecked = ui.IsOutput;
+            _useForSound.IsEnabled = connected && !working;
+            _keepAwake.IsChecked = ui.KeepAwake;
+            _disconnectOnLock.IsChecked = ui.DisconnectOnLock;
 
             // The name is in the tip as well, as a long one is cut short.
-            var click = connected ? Strings.DeviceDisconnectTip(name) : Strings.DeviceConnectTip(name);
-            ToolTipService.SetToolTip(Root, ui.Activity == DeviceActivity.Failed ? Strings.DeviceConnectFailedBody(name) : ui.Device.CanConnect ? click : name);
-            AutomationProperties.SetName(Root, ui.Device.CanConnect ? click : name);
-            AutomationProperties.SetItemStatus(Root, connected || !idle ? state : "");
+            var tip = ui.Activity == DeviceActivity.Failed ? Strings.DeviceConnectFailedBody(name)
+                : !ui.Device.CanConnect ? Strings.StatusLine(name, click)
+                : connected ? Strings.DeviceDisconnectTip(name) : Strings.DeviceConnectTip(name);
+            ToolTipService.SetToolTip(_button, tip);
+            // Narrator says the device and how it is, then what a click does; and how a click went, when it's done.
+            var state = Strings.StatusLine(name, ui.State);
+            AutomationProperties.SetName(_button, state);
+            AutomationProperties.SetHelpText(_button, tip);
+            if (changed)
+                FrameworkElementAutomationPeer.FromElement(_button)?.RaiseNotificationEvent(
+                    AutomationNotificationKind.ActionCompleted, AutomationNotificationProcessing.MostRecent, state, "device");
         }
 
         // Clockwise from the top. A full circle would start where it ends and draw nothing, so it stops just short.

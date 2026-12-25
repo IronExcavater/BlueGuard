@@ -174,7 +174,7 @@
     <value>Pausado até você retomar</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Atalho de teclado</value>
+    <value>Atalho da proteção</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Ativa ou desativa a proteção de qualquer lugar.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Desconectar</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Não conectado</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Abrir configurações</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Opções de {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Usar para o som</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Manter ativo</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Evita que o dispositivo desligue ou perca o início de um som. Usa mais a bateria dele.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Desconectar ao bloquear o PC</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Configurações de som</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Atalho do fone</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Conecte ou desconecte seu fone de qualquer lugar.</value>
   </data>
 </root>

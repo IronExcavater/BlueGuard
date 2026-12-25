@@ -222,7 +222,7 @@ internal sealed class TrayService : IDisposable
         // A radio's status sits under its switch; "Protected" is what the switch already says.
         Bluetooth.Status = Detail(state.Bluetooth);
         WiFi.Status = Detail(state.WiFi);
-        Protection.Hint = state.HotkeyEnabled && state.HotkeyAvailable ? state.Shortcut : "";
+        Protection.Hint = state.ProtectionShortcut is { Enabled: true, Available: true } shortcut ? shortcut.Keys : "";
 
         var guarded = state.Radios.Where(r => r.IsGuarded).ToList();
         IEnumerable<string> lines = guarded.Count == 0 ? [Strings.StatusOff] : guarded.Select(r => Strings.StatusLine(r.Name, r.Summary));

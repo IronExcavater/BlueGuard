@@ -174,7 +174,7 @@
     <value>متوقف مؤقتًا حتى تستأنف الحماية</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>اختصار لوحة المفاتيح</value>
+    <value>اختصار الحماية</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>تشغيل الحماية أو إيقافها من أي مكان.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>قطع الاتصال</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>خيارات {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>استخدام للصوت</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>إبقاء الجهاز نشطًا</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>يمنع انطفاء الجهاز أو ضياع بداية الصوت. يستهلك المزيد من بطاريته.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>قطع الاتصال عند قفل الكمبيوتر</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>إعدادات الصوت</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>اختصار سماعات الرأس</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>وصل سماعات الرأس أو قطع اتصالها من أي مكان.</value>
   </data>
 </root>

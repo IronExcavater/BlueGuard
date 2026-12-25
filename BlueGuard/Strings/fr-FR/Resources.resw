@@ -174,7 +174,7 @@
     <value>Suspendu jusqu'à ce que vous repreniez</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Raccourci clavier</value>
+    <value>Raccourci de la protection</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Active ou désactive la protection depuis n'importe où.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Déconnecter</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Non connecté</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Options de {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Utiliser pour le son</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Garder actif</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Évite que l'appareil s'éteigne ou coupe le début des sons. Consomme davantage sa batterie.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Déconnecter au verrouillage du PC</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Paramètres de son</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Raccourci du casque</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Connecte ou déconnecte votre casque depuis n'importe où.</value>
   </data>
 </root>

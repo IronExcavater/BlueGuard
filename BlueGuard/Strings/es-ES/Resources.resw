@@ -174,7 +174,7 @@
     <value>En pausa hasta que la reanudes</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Método abreviado de teclado</value>
+    <value>Método abreviado de la protección</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Activa o desactiva la protección desde cualquier lugar.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Desconectar</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>No conectado</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Abrir configuración</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Opciones de {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Usar para el sonido</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Mantener activo</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Evita que se apague o se pierda el principio de un sonido. Gasta más batería del dispositivo.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Desconectar al bloquear el PC</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Configuración de sonido</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Método abreviado de los auriculares</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Conecta o desconecta tus auriculares desde cualquier lugar.</value>
   </data>
 </root>

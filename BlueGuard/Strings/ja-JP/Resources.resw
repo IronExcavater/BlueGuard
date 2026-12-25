@@ -174,7 +174,7 @@
     <value>再開するまで一時停止中</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>キーボード ショートカット</value>
+    <value>保護のショートカット</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>どこからでも保護のオンとオフを切り替えます。</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>切断する</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>未接続</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>{0} のオプション</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>サウンドに使用</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>スリープさせない</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>電源が切れたり、音の出だしが途切れたりするのを防ぎます。デバイスのバッテリー消費は増えます。</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>PC のロック時に切断</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>サウンドの設定</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>ヘッドホンのショートカット</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>どこからでもヘッドホンを接続または切断します。</value>
   </data>
 </root>

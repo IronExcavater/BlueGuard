@@ -68,6 +68,41 @@ public sealed class AppSettings(ISettingsStore store)
         set => store.Set(nameof(PauseOnEnergySaver), value);
     }
 
+    // The shortcut that connects or disconnects headphones; the default is Ctrl+Alt+H.
+    public bool HeadphonesHotkeyEnabled
+    {
+        get => store.Get(nameof(HeadphonesHotkeyEnabled), defaultValue: false);
+        set => store.Set(nameof(HeadphonesHotkeyEnabled), value);
+    }
+
+    public int HeadphonesHotkeyModifiers
+    {
+        get => store.Get(nameof(HeadphonesHotkeyModifiers), defaultValue: 0);
+        set => store.Set(nameof(HeadphonesHotkeyModifiers), value);
+    }
+
+    public int HeadphonesHotkeyKey
+    {
+        get => store.Get(nameof(HeadphonesHotkeyKey), defaultValue: 0);
+        set => store.Set(nameof(HeadphonesHotkeyKey), value);
+    }
+
+    // The headphones connected most recently, which the shortcut brings back.
+    public string LastHeadphones
+    {
+        get => store.Get(nameof(LastHeadphones), defaultValue: "");
+        set => store.Set(nameof(LastHeadphones), value);
+    }
+
+    // Per device, by its id.
+    public bool KeepsAwake(string device) => store.Get($"KeepAwake {device}", defaultValue: false);
+
+    public void SetKeepsAwake(string device, bool value) => store.Set($"KeepAwake {device}", value);
+
+    public bool DisconnectsOnLock(string device) => store.Get($"DisconnectOnLock {device}", defaultValue: false);
+
+    public void SetDisconnectsOnLock(string device, bool value) => store.Set($"DisconnectOnLock {device}", value);
+
     // A pause "until I resume" outlasts the app; timed pauses don't.
     public bool IsPausedUntilResumed(RadioType radio) => store.Get($"{radio}PausedUntilResumed", defaultValue: false);
 

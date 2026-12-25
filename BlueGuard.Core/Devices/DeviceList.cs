@@ -31,14 +31,20 @@ public static class DeviceList
             var name = connected.Concat(device.OrderBy(l => l.LowEnergy)).Select(l => l.Name).FirstOrDefault(n => n.Length > 0);
             if (name is null) continue;
 
-            // Windows keeps the last level after a disconnect, so only a live link's counts.
-            var battery = batteries.FirstOrDefault(b => b.Id == device.Key && b.Percent is >= 0 and <= 100
-                && connected.Any(l => l.LowEnergy == b.LowEnergy));
+            // Windows keeps the last level after a disconnect, so only a live link's counts. A phone reports over
+            // both: Low Energy gives the exact level, classic only bars, and not always when they change.
+            var battery = batteries.Where(b => b.Id == device.Key && b.Percent is >= 0 and <= 100
+                    && connected.Count > 0 && device.Any(l => l.Connected && l.LowEnergy == b.LowEnergy))
+                .OrderByDescending(b => b.LowEnergy).FirstOrDefault();
             devices.Add(new(device.Key, name, kind, connected.Count > 0, battery?.Percent, canConnect));
         }
         // By kind, then name: connecting one doesn't shuffle the rest.
         return [.. devices.OrderBy(d => d.Kind).ThenBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(d => d.Id)];
     }
+
+    // The device a shortcut means: headphones that are connected, or else the last ones that were.
+    public static BluetoothDevice? ForShortcut(IEnumerable<BluetoothDevice> devices, string lastUsed) =>
+        devices.Where(d => d.CanConnect).OrderByDescending(d => d.Connected).ThenByDescending(d => d.Id == lastUsed).FirstOrDefault();
 
     // Windows' own category names, such as Audio.Headphone or Communication.Headset.Bluetooth.
     private static DeviceKind KindOf(IEnumerable<string> categories)

@@ -174,7 +174,7 @@
     <value>Paused until you resume</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Keyboard shortcut</value>
+    <value>Protection shortcut</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Turn protection on or off from anywhere.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Disconnect</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Options for {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Use for sound</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Keep awake</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Stops it switching off or missing the start of a sound. Uses more of its battery.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Disconnect when this PC locks</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Sound settings</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Headphones shortcut</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Connect or disconnect your headphones from anywhere.</value>
   </data>
 </root>

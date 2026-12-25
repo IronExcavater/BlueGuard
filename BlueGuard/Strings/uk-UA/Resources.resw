@@ -174,7 +174,7 @@
     <value>Призупинено, доки ви не відновите</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Сполучення клавіш</value>
+    <value>Сполучення клавіш для захисту</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Вмикайте або вимикайте захист звідусіль.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Відключити</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Не підключено</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Відкрити параметри</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Параметри: {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Використовувати для звуку</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Не давати засинати</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Не дає пристрою вимкнутися або пропустити початок звуку. Швидше витрачає його заряд.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Відключати під час блокування ПК</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Параметри звуку</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Сполучення клавіш для навушників</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Підключайте й відключайте навушники звідусіль.</value>
   </data>
 </root>

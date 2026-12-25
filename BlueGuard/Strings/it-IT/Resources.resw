@@ -174,7 +174,7 @@
     <value>In pausa finché non riprendi</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Scelta rapida da tastiera</value>
+    <value>Scelta rapida per la protezione</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Attiva o disattiva la protezione da qualsiasi punto.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Disconnetti</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Non connesso</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>Opzioni per {0}</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Usa per l'audio</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Mantieni attivo</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Evita che si spenga o perda l'inizio di un suono. Consuma di più la sua batteria.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Disconnetti quando il PC si blocca</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Impostazioni audio</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Scelta rapida per le cuffie</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Connette o disconnette le cuffie da qualsiasi punto.</value>
   </data>
 </root>

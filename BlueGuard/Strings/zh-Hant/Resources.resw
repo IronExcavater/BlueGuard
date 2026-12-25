@@ -174,7 +174,7 @@
     <value>已暫停，直到你繼續</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>鍵盤快速鍵</value>
+    <value>保護快速鍵</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>隨時隨地開啟或關閉保護。</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>中斷連線</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>未連線</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>開啟設定</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>{0} 的選項</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>用於播放聲音</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>保持喚醒</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>避免裝置自動關機或漏掉聲音的開頭。會更耗裝置電量。</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>電腦鎖定時中斷連線</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>音效設定</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>耳機快速鍵</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>隨時隨地連線或中斷耳機。</value>
   </data>
 </root>

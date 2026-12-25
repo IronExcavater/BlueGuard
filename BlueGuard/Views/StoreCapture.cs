@@ -55,10 +55,11 @@ internal static class StoreCapture
         await Task.Delay(1500);
 
         var wifi = new RadioUi(RadioType.WiFi, true, ProtectionStatus.Active, null);
+        static ShortcutUi Keys(Shortcut shortcut, bool on) =>
+            new(on, GlobalHotkey.Describe(GlobalHotkey.DefaultModifiers, GlobalHotkey.DefaultKey(shortcut)), true);
         UiState Sample(RadioUi bluetooth) => new(true, bluetooth, wifi,
             RespectAirplaneMode: true, NotifyOnRestore: true, Startup: true, ReopenAfterToggle: true,
-            HotkeyEnabled: true, Shortcut: GlobalHotkey.Describe(GlobalHotkey.DefaultModifiers, GlobalHotkey.DefaultKey),
-            HotkeyAvailable: true, PauseOnEnergySaver: false,
+            ProtectionShortcut: Keys(Shortcut.Protection, true), HeadphonesShortcut: Keys(Shortcut.Headphones, true), PauseOnEnergySaver: false,
             Devices:
             [
                 new(new("1", "Studio Headphones", DeviceKind.Headphones, true, 80, true), DeviceActivity.None),

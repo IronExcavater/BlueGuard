@@ -174,7 +174,7 @@
     <value>Siz sürdürene kadar duraklatıldı</value>
   </data>
   <data name="SettingsHotkeyHeader" xml:space="preserve">
-    <value>Klavye kısayolu</value>
+    <value>Koruma kısayolu</value>
   </data>
   <data name="SettingsHotkeyDescription" xml:space="preserve">
     <value>Korumayı her yerden açın veya kapatın.</value>
@@ -235,5 +235,35 @@
   </data>
   <data name="DeviceDisconnect" xml:space="preserve">
     <value>Bağlantıyı kes</value>
+  </data>
+  <data name="DeviceNotConnected" xml:space="preserve">
+    <value>Bağlı değil</value>
+  </data>
+  <data name="DeviceSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="DeviceOptions" xml:space="preserve">
+    <value>{0} seçenekleri</value>
+  </data>
+  <data name="DeviceUseForSound" xml:space="preserve">
+    <value>Ses için kullan</value>
+  </data>
+  <data name="DeviceKeepAwake" xml:space="preserve">
+    <value>Uyanık tut</value>
+  </data>
+  <data name="DeviceKeepAwakeTip" xml:space="preserve">
+    <value>Kapanmasını veya seslerin başını kaçırmasını önler. Cihazın pilini daha çok kullanır.</value>
+  </data>
+  <data name="DeviceDisconnectOnLock" xml:space="preserve">
+    <value>Bilgisayar kilitlenince bağlantıyı kes</value>
+  </data>
+  <data name="OpenSoundSettings" xml:space="preserve">
+    <value>Ses ayarları</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyHeader" xml:space="preserve">
+    <value>Kulaklık kısayolu</value>
+  </data>
+  <data name="SettingsHeadphonesHotkeyDescription" xml:space="preserve">
+    <value>Kulaklığınızı her yerden bağlayın veya bağlantısını kesin.</value>
   </data>
 </root>

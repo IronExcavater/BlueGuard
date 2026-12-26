@@ -37,6 +37,7 @@ internal sealed class DeviceService
     private IReadOnlyList<Radio> _radios = [];
     private ILookup<string, string> _audio = Array.Empty<string>().ToLookup(x => x);
     private Dictionary<string, string> _outputs = [];
+    private ILookup<string, Microphone> _microphones = Array.Empty<Microphone>().ToLookup(m => m.Device);
     private bool _refreshing;
 
     public DeviceService(DispatcherQueue dispatcher)
@@ -68,6 +69,16 @@ internal sealed class DeviceService
     // The device's sound output, while it's connected.
     public string? OutputOf(string id) => _outputs.GetValueOrDefault(id);
 
+    // Whether apps are kept from using the device's microphone; null if it has none.
+    public bool? MicrophoneBlocked(string id) => _microphones[id].Any() ? _microphones[id].All(m => m.Blocked) : null;
+
+    public void BlockMicrophone(string id, bool block)
+    {
+        foreach (var microphone in _microphones[id]) Microphones.Block(microphone.Id, block);
+        _microphones = Microphones.Find().ToLookup(m => m.Device);
+        RefreshAsync(); // one already under way may have read them before
+    }
+
     // Battery levels change without any event, so they're read again and again while they're on show.
     public bool OnShow
     {
@@ -96,12 +107,16 @@ internal sealed class DeviceService
     }
 
     // Connects the device's audio, or disconnects it if it's connected.
-    public void Toggle(string id) => SetConnected(id, Devices.FirstOrDefault(d => d.Id == id) is { Connected: false });
+    public void Toggle(string id) => _ = SetConnectedAsync(id, Devices.FirstOrDefault(d => d.Id == id) is { Connected: false });
 
-    public async void SetConnected(string id, bool connect)
+    // Returns whether it's now as asked. Quiet keeps a failed connection to itself.
+    public async Task<bool> SetConnectedAsync(string id, bool connect, bool quiet = false)
     {
-        if (Devices.FirstOrDefault(d => d.Id == id) is not { CanConnect: true } device || device.Connected == connect
-            || ActivityOf(id) is DeviceActivity.Connecting or DeviceActivity.Disconnecting) return;
+        if (Devices.FirstOrDefault(d => d.Id == id) is not { CanConnect: true } device
+            || ActivityOf(id) is DeviceActivity.Connecting or DeviceActivity.Disconnecting) return false;
+        // Asked of the watchers, which know before the list does.
+        bool Done() => Build([]).Any(d => d.Id == id && d.Connected) == connect;
+        if (Done()) return true;
 
         _activity[id] = connect ? DeviceActivity.Connecting : DeviceActivity.Disconnecting;
         Changed?.Invoke(this, EventArgs.Empty);
@@ -109,18 +124,19 @@ internal sealed class DeviceService
         var filters = _audio[id].ToList();
         await Task.Run(() => filters.ForEach(f => BluetoothAudio.Request(f, connect)));
 
-        // Windows answers at once and connects in its own time, so the watchers tell how it went.
-        bool Done() => Build([]).Any(d => d.Id == id && d.Connected) == connect;
+        // Windows answers at once and connects in its own time.
         for (var waited = TimeSpan.Zero; waited < ConnectTimeout && !Done(); waited += Settle)
             await Task.Delay(Settle);
 
-        if (Done() || !connect) _activity.Remove(id);
+        var done = Done();
+        if (done || !connect || quiet) _activity.Remove(id);
         else
         {
             _activity[id] = DeviceActivity.Failed;
             ConnectFailed?.Invoke(this, device.Name);
         }
         RefreshAsync();
+        return done;
     }
 
     private void Watch(string selector, bool lowEnergy)
@@ -159,6 +175,7 @@ internal sealed class DeviceService
             var batteries = FindAsync("System.Devices.DeviceInstanceId:~<\"BTH\"", DeviceInformationKind.Device, BatteryProperty);
             var audio = FindAsync(BluetoothAudio.Selector, DeviceInformationKind.DeviceInterface);
             var outputs = AudioOutputs.FindAsync();
+            var microphones = Task.Run(Microphones.Find);
             // Read afresh each time: a Radio from before sleep or a driver reset goes stale.
             var radios = (await Radio.GetRadiosAsync()).Where(r => r.Kind == RadioKind.Bluetooth).ToList();
             foreach (var radio in _radios) radio.StateChanged -= OnRadioChanged;
@@ -167,6 +184,7 @@ internal sealed class DeviceService
 
             _audio = (await audio).Where(f => f.IsEnabled).ToLookup(f => Id(f, ContainerProperty), f => f.Id);
             _outputs = await outputs;
+            _microphones = (await microphones).ToLookup(m => m.Device);
             var levels = (await batteries)
                 .Where(d => d.Properties[BatteryProperty] is byte)
                 .Select(d => new DeviceBattery(Id(d, ContainerProperty), d.Id.StartsWith("BTHLE", StringComparison.OrdinalIgnoreCase), (byte)d.Properties[BatteryProperty]))

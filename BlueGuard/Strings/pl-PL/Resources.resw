@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>Na 4 godziny</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Wersja {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>Co nowego w {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Kod źródłowy</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Zapobiega wyłączaniu się urządzenia i ucinaniu początku dźwięków. Szybciej zużywa jego baterię.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Zablokuj mikrofon urządzenia</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Aplikacje używają innego mikrofonu, więc podczas nagrywania dźwięk nie spada do jakości rozmowy.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Rozłącz po zablokowaniu komputera</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Połącz ponownie po odblokowaniu komputera</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Ustawienia dźwięku</value>

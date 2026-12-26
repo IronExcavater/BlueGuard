@@ -10,7 +10,7 @@ internal enum Shortcut { Protection = 1, Headphones }
 
 // The system-wide shortcuts. Windows posts WM_HOTKEY to the window they're registered for, so that window
 // (the hidden host window) is subclassed to catch it. It also hears display changes for the tray, and the
-// PC being locked.
+// PC being locked and unlocked.
 internal static unsafe partial class GlobalHotkey
 {
     // RegisterHotKey's MOD_* flags; the defaults are Ctrl+Alt+B and Ctrl+Alt+H.
@@ -22,7 +22,7 @@ internal static unsafe partial class GlobalHotkey
     private const uint ModNoRepeat = 0x4000;
 
     private const uint WmSessionChange = 0x02B1;
-    private const nint SessionLock = 7;
+    private const nint SessionLock = 7, SessionUnlock = 8;
     private const uint WmDisplayChange = 0x007E, WmSettingChange = 0x001A, SpiSetWorkArea = 0x002F;
 
     private static nint _hwnd;
@@ -30,7 +30,7 @@ internal static unsafe partial class GlobalHotkey
 
     // Monitors were added, removed, woke up or changed resolution, or the taskbar moved.
     public static event Action? DisplayChanged;
-    public static event Action? Locked;
+    public static event Action? Locked, Unlocked;
 
     public static void Attach(nint hwnd)
     {
@@ -80,6 +80,7 @@ internal static unsafe partial class GlobalHotkey
     {
         if (msg == WmHotkey && Pressed.TryGetValue((Shortcut)(int)wParam, out var pressed)) pressed();
         if (msg == WmSessionChange && wParam == SessionLock) Locked?.Invoke();
+        if (msg == WmSessionChange && wParam == SessionUnlock) Unlocked?.Invoke();
         if (msg == WmDisplayChange || (msg == WmSettingChange && wParam == SpiSetWorkArea)) DisplayChanged?.Invoke();
         return DefSubclassProc(hwnd, msg, wParam, lParam);
     }

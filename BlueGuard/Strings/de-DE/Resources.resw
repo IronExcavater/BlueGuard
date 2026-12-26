@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>Für 4 Stunden</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Version {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>Neu in {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Quellcode</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Verhindert, dass sich das Gerät ausschaltet oder den Anfang eines Tons verpasst. Verbraucht mehr Akku.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Mikrofon blockieren</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Apps verwenden ein anderes Mikrofon, damit der Ton bei Aufnahmen nicht auf Telefonqualität sinkt.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Beim Sperren des PCs trennen</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Beim Entsperren des PCs wieder verbinden</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Soundeinstellungen</value>

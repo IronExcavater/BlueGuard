@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>4 saat</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Sürüm {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>{0} sürümündeki yenilikler</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Kaynak kodu</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Kapanmasını veya seslerin başını kaçırmasını önler. Cihazın pilini daha çok kullanır.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Mikrofonunu engelle</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Uygulamalar başka bir mikrofon kullanır; böylece kayıt sırasında ses, arama kalitesine düşmez.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Bilgisayar kilitlenince bağlantıyı kes</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Bilgisayarın kilidi açılınca yeniden bağlan</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Ses ayarları</value>

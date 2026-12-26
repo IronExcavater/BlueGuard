@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>لمدة 4 ساعات</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>الإصدار {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>الجديد في {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>الكود المصدري</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>يمنع انطفاء الجهاز أو ضياع بداية الصوت. يستهلك المزيد من بطاريته.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>حظر الميكروفون الخاص به</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>تستخدم التطبيقات ميكروفونًا آخر، فلا ينخفض صوت الجهاز إلى جودة المكالمات عند التسجيل.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>قطع الاتصال عند قفل الكمبيوتر</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>إعادة الاتصال عند إلغاء قفل الكمبيوتر</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>إعدادات الصوت</value>

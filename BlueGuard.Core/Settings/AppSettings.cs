@@ -103,6 +103,17 @@ public sealed class AppSettings(ISettingsStore store)
 
     public void SetDisconnectsOnLock(string device, bool value) => store.Set($"DisconnectOnLock {device}", value);
 
+    public bool ReconnectsOnUnlock(string device) => store.Get($"ReconnectOnUnlock {device}", defaultValue: false);
+
+    public void SetReconnectsOnUnlock(string device, bool value) => store.Set($"ReconnectOnUnlock {device}", value);
+
+    // The version whose news the user has been pointed to; empty before the first run.
+    public string SeenVersion
+    {
+        get => store.Get(nameof(SeenVersion), defaultValue: "");
+        set => store.Set(nameof(SeenVersion), value);
+    }
+
     // A pause "until I resume" outlasts the app; timed pauses don't.
     public bool IsPausedUntilResumed(RadioType radio) => store.Get($"{radio}PausedUntilResumed", defaultValue: false);
 

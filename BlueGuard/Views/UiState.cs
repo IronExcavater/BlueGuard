@@ -28,7 +28,9 @@ internal sealed record RadioUi(RadioType Radio, bool Enabled, ProtectionStatus S
 }
 
 // A Bluetooth device as the tray and the settings window show it. IsOutput: Windows plays sound through it.
-internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity, bool IsOutput = false, bool KeepAwake = false, bool DisconnectOnLock = false)
+// MicrophoneBlocked is null for one without a microphone.
+internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity, bool IsOutput = false, bool KeepAwake = false,
+    bool? MicrophoneBlocked = null, bool DisconnectOnLock = false, bool ReconnectOnUnlock = false)
 {
     public string Glyph => Device.Kind switch
     {
@@ -83,10 +85,11 @@ internal sealed record DeviceUi(BluetoothDevice Device, DeviceActivity Activity,
 internal sealed record ShortcutUi(bool Enabled, string Keys, bool Available);
 
 // Everything the tray and the settings window show, built in one place by App.SyncUi.
+// Updated: BlueGuard has a new version whose news the user hasn't been pointed to.
 internal sealed record UiState(
     bool ProtectionOn, RadioUi Bluetooth, RadioUi WiFi, bool RespectAirplaneMode, bool NotifyOnRestore, bool Startup,
     bool ReopenAfterToggle, ShortcutUi ProtectionShortcut, ShortcutUi HeadphonesShortcut, bool PauseOnEnergySaver,
-    IReadOnlyList<DeviceUi> Devices)
+    IReadOnlyList<DeviceUi> Devices, bool Updated = false)
 {
     public IEnumerable<RadioUi> Radios => [Bluetooth, WiFi];
 

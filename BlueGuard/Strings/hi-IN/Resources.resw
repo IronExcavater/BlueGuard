@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>4 घंटे के लिए</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>संस्करण {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>{0} में नया क्या है</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>सोर्स कोड</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>इसे बंद होने या आवाज़ की शुरुआत छूटने से रोकता है। इसकी बैटरी ज़्यादा खर्च होती है।</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>इसका माइक्रोफ़ोन ब्लॉक करें</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>ऐप्स दूसरा माइक्रोफ़ोन इस्तेमाल करते हैं, ताकि रिकॉर्डिंग के समय इसकी आवाज़ कॉल जैसी गुणवत्ता तक न गिरे।</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>PC लॉक होने पर डिस्कनेक्ट करें</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>PC अनलॉक होने पर फिर कनेक्ट करें</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>ध्वनि सेटिंग्स</value>

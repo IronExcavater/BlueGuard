@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>На 4 часа</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Версия {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>Что нового в {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Исходный код</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Не даёт устройству выключиться или пропустить начало звука. Быстрее расходует его заряд.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Блокировать его микрофон</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Приложения используют другой микрофон, поэтому при записи звук не ухудшается до качества звонка.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Отключать при блокировке ПК</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Подключать снова при разблокировке ПК</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Параметры звука</value>

@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>4시간 동안</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>버전 {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>{0}의 새로운 기능</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>소스 코드</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>장치가 꺼지거나 소리의 시작 부분이 잘리는 것을 막습니다. 장치 배터리를 더 사용합니다.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>마이크 차단</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>앱이 다른 마이크를 사용하므로 녹음할 때 소리가 통화 음질로 떨어지지 않습니다.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>PC를 잠그면 연결 끊기</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>PC 잠금을 해제하면 다시 연결</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>소리 설정</value>

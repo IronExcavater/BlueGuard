@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>Trong 4 giờ</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Phiên bản {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>Có gì mới trong {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Mã nguồn</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Giúp thiết bị không tự tắt hoặc bỏ lỡ phần đầu của âm thanh. Tốn pin của thiết bị hơn.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Chặn micrô của thiết bị</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Ứng dụng dùng micrô khác, nên khi ghi âm, âm thanh không bị giảm xuống chất lượng cuộc gọi.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Ngắt kết nối khi khóa PC</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Kết nối lại khi mở khóa PC</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Cài đặt âm thanh</value>

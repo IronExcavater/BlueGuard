@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>For 4 hours</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Version {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>What's new in {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Source code</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Stops it switching off or missing the start of a sound. Uses more of its battery.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Block its microphone</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Apps use another microphone, so recording doesn't drop its sound to call quality.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Disconnect when this PC locks</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Reconnect when this PC unlocks</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Sound settings</value>

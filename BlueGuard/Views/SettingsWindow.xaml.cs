@@ -16,7 +16,6 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Shapes;
-using Windows.ApplicationModel;
 using Windows.Foundation;
 using Windows.Graphics;
 using Windows.System;
@@ -25,7 +24,7 @@ using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace BlueGuard.Views;
 
-internal enum DeviceCommand { Toggle, UseForSound, KeepAwake, DisconnectOnLock }
+internal enum DeviceCommand { Toggle, UseForSound, KeepAwake, BlockMicrophone, DisconnectOnLock, ReconnectOnUnlock }
 
 public sealed partial class SettingsWindow : Window
 {
@@ -71,6 +70,7 @@ public sealed partial class SettingsWindow : Window
     internal event EventHandler<(Shortcut Shortcut, int Modifiers, int Key)>? ShortcutChanged;
     internal event EventHandler<bool>? ShortcutRecording;
     internal event EventHandler<bool>? EnergySaverToggled;
+    internal event EventHandler? NewsSeen;
     internal event EventHandler? ExitRequested;
     internal event EventHandler<(int Width, int Height)>? Resized;
 
@@ -174,6 +174,10 @@ public sealed partial class SettingsWindow : Window
         _bluetooth.Update(state.Bluetooth, state.ProtectionOn);
         _wifi.Update(state.WiFi, state.ProtectionOn);
         UpdateDevices(state.Devices);
+        NewsDot.Visibility = ShowIf(state.Updated);
+        var more = state.Updated ? Strings.StatusLine(Strings.MoreOptions, Strings.AboutWhatsNew(App.Version)) : Strings.MoreOptions;
+        ToolTipService.SetToolTip(MoreButton, more);
+        AutomationProperties.SetName(MoreButton, more);
         _airplaneSwitch.IsOn = state.RespectAirplaneMode;
         _notifySwitch.IsOn = state.NotifyOnRestore;
         _startupSwitch.IsOn = state.Startup;
@@ -200,10 +204,6 @@ public sealed partial class SettingsWindow : Window
     // Links that don't earn a row of their own.
     private void BuildMoreMenu()
     {
-        ToolTipService.SetToolTip(MoreButton, Strings.MoreOptions);
-
-        AutomationProperties.SetName(MoreButton, Strings.MoreOptions);
-
         MenuFlyoutItem Link(string glyph, string text, string uri)
         {
             var item = new MenuFlyoutItem { Text = text, Icon = new FontIcon { Glyph = glyph } };
@@ -214,14 +214,6 @@ public sealed partial class SettingsWindow : Window
         var exit = new MenuFlyoutItem { Text = Strings.TrayMenuExit, Icon = new FontIcon { Glyph = "\uE7E8" } };
         exit.Click += (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty);
 
-        var v = Package.Current.Id.Version;
-        var version = new MenuFlyoutItem
-        {
-            Text = Strings.AboutVersion($"{v.Major}.{v.Minor}.{v.Build}"),
-            Icon = new FontIcon { Glyph = "\uE946" },
-            IsEnabled = false,
-        };
-
         foreach (var item in new MenuFlyoutItemBase[]
         {
             Link("\uE7F6", Strings.OpenBluetoothSettings, "ms-settings:bluetooth"),
@@ -229,11 +221,16 @@ public sealed partial class SettingsWindow : Window
             new MenuFlyoutSeparator(),
             Link("\uE943", Strings.AboutSourceCode, "https://github.com/IronExcavater/BlueGuard"),
             Link("\uEBE8", Strings.AboutReportIssue, "https://github.com/IronExcavater/BlueGuard/issues"),
-            version,
+            // Every version's notes, newest first, for whoever skipped some.
+            Link("\uE789", Strings.AboutWhatsNew(App.Version), "https://github.com/IronExcavater/BlueGuard/releases"),
             new MenuFlyoutSeparator(),
             exit,
         })
             MoreMenu.Items.Add(item);
+        MoreMenu.Opened += (_, _) =>
+        {
+            if (NewsDot.Visibility == Visibility.Visible) NewsSeen?.Invoke(this, EventArgs.Empty);
+        };
         MenuFade.Attach(MoreMenu);
     }
 
@@ -585,6 +582,8 @@ public sealed partial class SettingsWindow : Window
         private readonly FontIcon _playing = new() { Glyph = "\uE767", FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) }; // sound comes from it
         private readonly MenuToggle _useForSound = new(Strings.DeviceUseForSound, MenuItemMinWidth, new FontIcon { Glyph = "\uE7F5" });
         private readonly MenuToggle _keepAwake = new(Strings.DeviceKeepAwake, MenuItemMinWidth, new FontIcon { Glyph = "\uEC32" });
+        private readonly MenuToggle _blockMicrophone = new(Strings.DeviceBlockMicrophone, MenuItemMinWidth, new FontIcon { Glyph = "\uF781" });
+        private readonly MenuToggle _reconnectOnUnlock = new(Strings.DeviceReconnectOnUnlock, MenuItemMinWidth, new FontIcon { Glyph = "\uE785" });
         private readonly MenuToggle _disconnectOnLock = new(Strings.DeviceDisconnectOnLock, MenuItemMinWidth, new FontIcon { Glyph = "\uE72E" });
         private DeviceUi _ui;
         private bool _hot;
@@ -641,6 +640,10 @@ public sealed partial class SettingsWindow : Window
             _useForSound.Toggled += (_, _) => command(DeviceCommand.UseForSound);
             _keepAwake.Toggled += (_, _) => command(DeviceCommand.KeepAwake);
             _disconnectOnLock.Toggled += (_, _) => command(DeviceCommand.DisconnectOnLock);
+            _blockMicrophone.Toggled += (_, _) => command(DeviceCommand.BlockMicrophone);
+            _reconnectOnUnlock.Toggled += (_, _) => command(DeviceCommand.ReconnectOnUnlock);
+            ToolTipService.SetToolTip(_blockMicrophone.Item, Strings.DeviceBlockMicrophoneTip);
+            AutomationProperties.SetHelpText(_blockMicrophone.Item, Strings.DeviceBlockMicrophoneTip);
             ToolTipService.SetToolTip(_keepAwake.Item, Strings.DeviceKeepAwakeTip);
             AutomationProperties.SetHelpText(_keepAwake.Item, Strings.DeviceKeepAwakeTip);
             var settings = new MenuFlyoutItem { Text = Strings.OpenSoundSettings, Icon = new FontIcon { Glyph = "\uE8A7" } };
@@ -648,7 +651,7 @@ public sealed partial class SettingsWindow : Window
             var menu = new MenuFlyout
             {
                 Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.BottomEdgeAlignedRight,
-                Items = { _useForSound.Item, _keepAwake.Item, _disconnectOnLock.Item, new MenuFlyoutSeparator(), settings },
+                Items = { _useForSound.Item, _keepAwake.Item, _blockMicrophone.Item, _disconnectOnLock.Item, _reconnectOnUnlock.Item, new MenuFlyoutSeparator(), settings },
             };
             MenuFade.Attach(menu);
             var more = new Button
@@ -704,7 +707,10 @@ public sealed partial class SettingsWindow : Window
             _useForSound.IsChecked = ui.IsOutput;
             _useForSound.IsEnabled = connected && !working && !ui.IsOutput; // it's turned off by choosing another
             _keepAwake.IsChecked = ui.KeepAwake;
+            _blockMicrophone.Item.Visibility = ShowIf(ui.MicrophoneBlocked is not null);
+            _blockMicrophone.IsChecked = ui.MicrophoneBlocked is true;
             _disconnectOnLock.IsChecked = ui.DisconnectOnLock;
+            _reconnectOnUnlock.IsChecked = ui.ReconnectOnUnlock;
 
             // The name is in the tip as well, as a long one is cut short.
             var tip = ui.Activity == DeviceActivity.Failed ? Strings.DeviceConnectFailedBody(name)

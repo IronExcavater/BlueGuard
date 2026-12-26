@@ -92,7 +92,12 @@
                     <ToggleSwitch x:Name="ProtectionSwitch" OnContent="" OffContent="" MinWidth="0" Width="52"
                                   Margin="0,0,-12,0" VerticalAlignment="Center" />
                     <Button x:Name="MoreButton" Style="{StaticResource IconButton}" Margin="4,0,0,0" VerticalAlignment="Center">
-                        <FontIcon Glyph="&#xE712;" FontSize="16" IsTextScaleFactorEnabled="False" />
+                        <Grid>
+                            <FontIcon Glyph="&#xE712;" FontSize="16" IsTextScaleFactorEnabled="False" />
+                            <!-- There's news about an update in the menu. -->
+                            <InfoBadge x:Name="NewsDot" Style="{ThemeResource AttentionDotInfoBadgeStyle}" Visibility="Collapsed"
+                                       Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-5,0" />
+                        </Grid>
                         <Button.Flyout>
                             <MenuFlyout x:Name="MoreMenu" Placement="BottomEdgeAlignedRight" />
                         </Button.Flyout>

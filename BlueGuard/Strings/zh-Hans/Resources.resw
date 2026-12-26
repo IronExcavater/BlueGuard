@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>4 小时</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>版本 {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>{0} 的新增内容</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>源代码</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>防止设备自动关机或漏掉声音的开头。会更耗设备电量。</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>阻止使用其麦克风</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>应用会使用其他麦克风，录音时音质不会降到通话水平。</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>电脑锁定时断开连接</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>电脑解锁时重新连接</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>声音设置</value>

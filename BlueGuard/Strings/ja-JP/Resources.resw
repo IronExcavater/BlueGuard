@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>4 時間</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>バージョン {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>{0} の新機能</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>ソース コード</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>電源が切れたり、音の出だしが途切れたりするのを防ぎます。デバイスのバッテリー消費は増えます。</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>マイクをブロック</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>アプリは別のマイクを使うため、録音中も音質が通話レベルに下がりません。</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>PC のロック時に切断</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>PC のロック解除時に再接続</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>サウンドの設定</value>

@@ -27,19 +27,25 @@ internal static partial class AudioOutputs
 
     public static string Current => MediaDevice.GetDefaultAudioRenderId(AudioDeviceRole.Default);
 
-    // ponytail: undocumented, but the same call Windows' own sound settings make, and there's no public one.
-    // If it goes, choosing an output does nothing.
-    public static unsafe void Use(string output)
+    public static void Use(string output)
     {
         // \\?\SWD#MMDEVAPI#{0.0.0.00000000}.{…}#{…}: the middle is the id Core Audio knows it by.
         if (output.Split('#') is not [_, _, var id, ..]) return;
+        for (var role = 0; role < 3; role++) SetPolicy(SetDefaultEndpoint, id, role); // general sound, media, calls
+    }
+
+    // Two methods of IPolicyConfig, by their place in the interface. Both take an endpoint's id and a number.
+    public const int SetDefaultEndpoint = 13, SetEndpointVisibility = 14;
+
+    // ponytail: undocumented, but the same calls Windows' own sound settings make, and there are no public ones.
+    // If they go, choosing an output does nothing.
+    public static unsafe void SetPolicy(int method, string id, int value)
+    {
         var policyConfigClient = new Guid("870AF99C-171D-4F9E-AF0D-E63DF40C2BC9");
         var policyConfig = new Guid("F8679F50-850A-41CF-9C72-430F290290C8");
         if (CoCreateInstance(in policyConfigClient, 0, 1, in policyConfig, out var config) != 0) return;
-        const int setDefaultEndpoint = 13; // its place in the interface
         fixed (char* name = id)
-            for (var role = 0; role < 3; role++) // general sound, media, calls
-                ((delegate* unmanaged[Stdcall]<nint, char*, int, int>)(*(nint**)config)[setDefaultEndpoint])(config, name, role);
+            ((delegate* unmanaged[Stdcall]<nint, char*, int, int>)(*(nint**)config)[method])(config, name, value);
         Marshal.Release(config);
     }
 

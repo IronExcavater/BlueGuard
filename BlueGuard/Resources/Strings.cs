@@ -83,7 +83,7 @@ internal static class Strings
     internal static string CloseWindow => Loader.GetString(nameof(CloseWindow));
     internal static string OpenBluetoothSettings => Loader.GetString(nameof(OpenBluetoothSettings));
     internal static string OpenWiFiSettings => Loader.GetString(nameof(OpenWiFiSettings));
-    internal static string AboutVersion(string version) => Format(nameof(AboutVersion), version);
+    internal static string AboutWhatsNew(string version) => Format(nameof(AboutWhatsNew), version);
     internal static string AboutSourceCode => Loader.GetString(nameof(AboutSourceCode));
     internal static string AboutReportIssue => Loader.GetString(nameof(AboutReportIssue));
 
@@ -107,7 +107,10 @@ internal static class Strings
     internal static string DeviceUseForSound => Loader.GetString(nameof(DeviceUseForSound));
     internal static string DeviceKeepAwake => Loader.GetString(nameof(DeviceKeepAwake));
     internal static string DeviceKeepAwakeTip => Loader.GetString(nameof(DeviceKeepAwakeTip));
+    internal static string DeviceBlockMicrophone => Loader.GetString(nameof(DeviceBlockMicrophone));
+    internal static string DeviceBlockMicrophoneTip => Loader.GetString(nameof(DeviceBlockMicrophoneTip));
     internal static string DeviceDisconnectOnLock => Loader.GetString(nameof(DeviceDisconnectOnLock));
+    internal static string DeviceReconnectOnUnlock => Loader.GetString(nameof(DeviceReconnectOnUnlock));
     internal static string OpenSoundSettings => Loader.GetString(nameof(OpenSoundSettings));
 
     internal static string SectionBehavior => Loader.GetString(nameof(SectionBehavior));

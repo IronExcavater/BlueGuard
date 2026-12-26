@@ -101,8 +101,8 @@
   <data name="PauseFor4Hours" xml:space="preserve">
     <value>Selama 4 jam</value>
   </data>
-  <data name="AboutVersion" xml:space="preserve">
-    <value>Versi {0}</value>
+  <data name="AboutWhatsNew" xml:space="preserve">
+    <value>Yang baru di {0}</value>
   </data>
   <data name="AboutSourceCode" xml:space="preserve">
     <value>Kode sumber</value>
@@ -254,8 +254,17 @@
   <data name="DeviceKeepAwakeTip" xml:space="preserve">
     <value>Mencegah perangkat mati atau melewatkan awal suara. Lebih banyak memakai baterainya.</value>
   </data>
+  <data name="DeviceBlockMicrophone" xml:space="preserve">
+    <value>Blokir mikrofonnya</value>
+  </data>
+  <data name="DeviceBlockMicrophoneTip" xml:space="preserve">
+    <value>Aplikasi memakai mikrofon lain, sehingga suaranya tidak turun ke kualitas panggilan saat merekam.</value>
+  </data>
   <data name="DeviceDisconnectOnLock" xml:space="preserve">
     <value>Putuskan saat PC dikunci</value>
+  </data>
+  <data name="DeviceReconnectOnUnlock" xml:space="preserve">
+    <value>Hubungkan lagi saat PC dibuka kuncinya</value>
   </data>
   <data name="OpenSoundSettings" xml:space="preserve">
     <value>Pengaturan suara</value>

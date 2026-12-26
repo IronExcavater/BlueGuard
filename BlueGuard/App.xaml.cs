@@ -18,12 +18,14 @@ using BlueGuard.Views;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Package = Windows.ApplicationModel.Package;
 
 namespace BlueGuard;
 
 public partial class App : Application
 {
     private static readonly TimeSpan PauseDuration = TimeSpan.FromHours(1);
+    private static readonly TimeSpan ReconnectDelay = TimeSpan.FromSeconds(5);
 
     private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
     private readonly NotificationService _notifications = new();
@@ -38,8 +40,19 @@ public partial class App : Application
     private bool _startupEnabled;
     private KeepAwake _keepAwake = null!;
     private readonly HashSet<Shortcut> _taken = []; // shortcuts another app holds
+    private bool _locked;
+    private List<string> _connectedAtLock = [];
 
     public App() => InitializeComponent();
+
+    internal static string Version
+    {
+        get
+        {
+            var v = Package.Current.Id.Version;
+            return $"{v.Major}.{v.Minor}.{v.Build}";
+        }
+    }
 
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -51,6 +64,7 @@ public partial class App : Application
         }
 #endif
         _settings = new AppSettings(new LocalSettingsStore());
+        if (_settings.SeenVersion.Length == 0) _settings.SeenVersion = Version; // nothing is news on a first run
         _protection = new ProtectionService(_settings);
         _startup = new StartupService();
         _tray = new TrayService();
@@ -87,11 +101,8 @@ public partial class App : Application
         var host = WinRT.Interop.WindowNative.GetWindowHandle(_host);
         GlobalHotkey.Attach(host);
         GlobalHotkey.DisplayChanged += () => _tray.OnDisplayChanged(host);
-        GlobalHotkey.Locked += () =>
-        {
-            foreach (var device in _devices.Devices.Where(d => d.CanConnect && _settings.DisconnectsOnLock(d.Id)))
-                _devices.SetConnected(device.Id, false);
-        };
+        GlobalHotkey.Locked += OnLocked;
+        GlobalHotkey.Unlocked += OnUnlocked;
         ApplyShortcuts();
         _startupEnabled = await _startup.IsEnabledAsync();
         SyncUi();
@@ -138,6 +149,30 @@ public partial class App : Application
         SyncUi();
     }
 
+    private void OnLocked()
+    {
+        _locked = true;
+        _connectedAtLock = [.. _devices.Devices.Where(d => d.CanConnect && d.Connected).Select(d => d.Id)];
+        foreach (var id in _connectedAtLock.Where(_settings.DisconnectsOnLock))
+            _ = _devices.SetConnectedAsync(id, false);
+    }
+
+    // Only what was connected when the PC locked, so headphones put away before that stay away.
+    private void OnUnlocked()
+    {
+        _locked = false;
+        foreach (var id in _connectedAtLock.Where(_settings.ReconnectsOnUnlock)) Reconnect(id);
+        _connectedAtLock = [];
+
+        // Tried again, as Bluetooth can take a while to wake up with the PC. The device may also just not
+        // be here, which is no reason for a message.
+        async void Reconnect(string id)
+        {
+            for (var tries = 0; tries < 3 && !_locked && !await _devices.SetConnectedAsync(id, true, quiet: true); tries++)
+                await Task.Delay(ReconnectDelay);
+        }
+    }
+
     private void OnDevicesChanged()
     {
         if (_devices.Devices.FirstOrDefault(d => d.CanConnect && d.Connected) is { } headphones && headphones.Id != _settings.LastHeadphones)
@@ -158,8 +193,14 @@ public partial class App : Application
             case DeviceCommand.KeepAwake:
                 _settings.SetKeepsAwake(id, !_settings.KeepsAwake(id));
                 break;
+            case DeviceCommand.BlockMicrophone:
+                _devices.BlockMicrophone(id, _devices.MicrophoneBlocked(id) is false);
+                break;
             case DeviceCommand.DisconnectOnLock:
                 _settings.SetDisconnectsOnLock(id, !_settings.DisconnectsOnLock(id));
+                break;
+            case DeviceCommand.ReconnectOnUnlock:
+                _settings.SetReconnectsOnUnlock(id, !_settings.ReconnectsOnUnlock(id));
                 break;
         }
         SyncUi();
@@ -229,6 +270,7 @@ public partial class App : Application
             _window.DeviceCommanded += (_, e) => OnDeviceCommand(e.Id, e.Command);
             _window.AirplaneToggled += (_, on) => { _settings.RespectAirplaneMode = on; SyncUi(); };
             _window.NotifyToggled += (_, on) => { _settings.NotifyOnRestore = on; SyncUi(); };
+            _window.NewsSeen += (_, _) => { _settings.SeenVersion = Version; SyncUi(); };
             _window.ExitRequested += (_, _) => ExitApp();
             _window.StartupToggled += (_, on) => SetStartup(on);
             _window.ReopenToggled += (_, on) => { _settings.ReopenAfterToggle = on; SyncUi(); };
@@ -293,7 +335,10 @@ public partial class App : Application
             Devices: [.. _devices.Devices.Select(d => new DeviceUi(d, _devices.ActivityOf(d.Id),
                 IsOutput: _devices.OutputOf(d.Id) is { } o && o == output,
                 KeepAwake: d.CanConnect && _settings.KeepsAwake(d.Id),
-                DisconnectOnLock: d.CanConnect && _settings.DisconnectsOnLock(d.Id)))]);
+                MicrophoneBlocked: _devices.MicrophoneBlocked(d.Id),
+                DisconnectOnLock: d.CanConnect && _settings.DisconnectsOnLock(d.Id),
+                ReconnectOnUnlock: d.CanConnect && _settings.ReconnectsOnUnlock(d.Id)))],
+            Updated: _settings.SeenVersion != Version);
 
         _keepAwake.Set(state.Devices.Where(d => d.KeepAwake && d.Device.Connected).Select(d => _devices.OutputOf(d.Device.Id)).OfType<string>());
         _tray.Update(state);

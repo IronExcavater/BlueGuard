@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Niclas Rogulski. All rights reserved.
 // SPDX-License-Identifier: MPL-2.0
 
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -67,7 +68,11 @@ internal static unsafe partial class GlobalHotkey
         var extended = key is >= 0x21 and <= 0x2E || key == 0x6F ? 1 << 24 : 0;
         var name = stackalloc char[64];
         var length = GetKeyNameText((int)(scan << 16) | extended, name, 64);
-        return length > 0 ? new string(name, 0, length) : $"0x{key:X2}";
+        if (length <= 0) return $"0x{key:X2}";
+        // Some layouts name their keys in capitals ("CTRL").
+        var text = new string(name, 0, length);
+        var invariant = CultureInfo.InvariantCulture.TextInfo;
+        return text == invariant.ToUpper(text) ? invariant.ToTitleCase(invariant.ToLower(text)) : text;
     }
 
     public static void Unregister(Shortcut shortcut)

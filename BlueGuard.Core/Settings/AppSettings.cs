@@ -108,6 +108,19 @@ public sealed class AppSettings(ISettingsStore store)
 
     public void SetPausedUntilResumed(RadioType radio, bool value) => store.Set($"{radio}PausedUntilResumed", value);
 
+    // The settings window's size if the user changed it; 0 is the window's own.
+    public int WindowWidth
+    {
+        get => store.Get(nameof(WindowWidth), defaultValue: 0);
+        set => store.Set(nameof(WindowWidth), value);
+    }
+
+    public int WindowHeight
+    {
+        get => store.Get(nameof(WindowHeight), defaultValue: 0);
+        set => store.Set(nameof(WindowHeight), value);
+    }
+
     public bool RespectAirplaneMode
     {
         get => store.Get(nameof(RespectAirplaneMode), defaultValue: true);

@@ -220,7 +220,8 @@ public partial class App : Application
     {
         if (_window is null)
         {
-            _window = new SettingsWindow();
+            _window = new SettingsWindow { UserSize = (_settings.WindowWidth, _settings.WindowHeight) };
+            _window.Resized += (_, size) => (_settings.WindowWidth, _settings.WindowHeight) = size;
             _window.ProtectionToggled += (_, on) => SetProtection(on);
             _window.RadioToggled += (_, e) => SetRadio(e.Radio, e.On);
             _window.PauseRequested += (_, e) => _protection.Pause(e.Radio, e.Duration);

@@ -3,6 +3,7 @@
 
 using System.Text.RegularExpressions;
 using BlueGuard.Core.Protection;
+using BlueGuard.Core.Settings;
 using BlueGuard.Devices;
 using BlueGuard.Resources;
 using BlueGuard.Tray;
@@ -28,8 +29,6 @@ internal enum DeviceCommand { Toggle, UseForSound, KeepAwake, DisconnectOnLock }
 
 public sealed partial class SettingsWindow : Window
 {
-    private const double WindowWidth = 500;
-
     // Shared with the tray's Pause submenu.
     internal static readonly (TimeSpan Duration, Func<string> Text)[] PauseOptions =
     [
@@ -51,6 +50,8 @@ public sealed partial class SettingsWindow : Window
     private readonly Dictionary<string, DeviceTile> _tiles = [];
     private string _tileKeys = "";
     private int _tileColumns = 2;
+    private readonly List<(Row Row, FrameworkElement Control)> _wideControls = [];
+    private bool _narrow, _dragging, _resized;
     private readonly UISettings _uiSettings = new(); // referenced, or its event would stop
 
     private string? _statusIcon;
@@ -71,6 +72,10 @@ public sealed partial class SettingsWindow : Window
     internal event EventHandler<bool>? ShortcutRecording;
     internal event EventHandler<bool>? EnergySaverToggled;
     internal event EventHandler? ExitRequested;
+    internal event EventHandler<(int Width, int Height)>? Resized;
+
+    // The size the user dragged the window to, without its border and before display scaling; 0 is the window's own.
+    internal (int Width, int Height) UserSize { get; set; }
 
     public SettingsWindow()
     {
@@ -83,12 +88,12 @@ public sealed partial class SettingsWindow : Window
         SystemBackdrop = new MicaBackdrop();
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
-            // A small tray utility: no resizing, and no system caption buttons (see CloseButton).
+            // A small tray utility without system caption buttons (see CloseButton).
             presenter.IsMaximizable = false;
             presenter.IsMinimizable = false;
-            presenter.IsResizable = false;
             presenter.SetBorderAndTitleBar(hasBorder: true, hasTitleBar: false);
         }
+        WindowDrag.Attach(this, Microsoft.UI.Win32Interop.GetWindowFromWindowId(AppWindow.Id));
         RootGrid.Loaded += (_, _) =>
         {
             FitToContent(center: true);
@@ -115,7 +120,6 @@ public sealed partial class SettingsWindow : Window
         // The master switch sits in the title bar; the radios below dim while it's off.
         ProtectionLabel.Text = Strings.TrayMenuProtection;
         AutomationProperties.SetName(ProtectionSwitch, Strings.TrayMenuProtection);
-        ProtectionHeader.Text = Strings.TrayMenuProtection;
         _bluetooth = AddRadio(RadioType.Bluetooth, "\uE7F6");
         _wifi = AddRadio(RadioType.WiFi, "\uE701");
 
@@ -244,6 +248,7 @@ public sealed partial class SettingsWindow : Window
         keys.LostFocus += (_, _) => SetRecording(null);
         keys.PreviewKeyDown += (_, e) => OnShortcutKey(shortcut, e);
         Wire(toggle, on => ShortcutToggled?.Invoke(this, (shortcut, on)));
+        _wideControls.Add((row.Row, keys));
         return row;
     }
 
@@ -282,36 +287,104 @@ public sealed partial class SettingsWindow : Window
         ShortcutRecording?.Invoke(this, false);
     }
 
-    // The window is as tall as its content, which changes as descriptions and devices do, or as the screen
-    // allows. Larger text (Settings > Accessibility > Text size) gets a wider window, where the screen has room.
+    private double TextFactor => 1 + (_uiSettings.TextScaleFactor - 1) / 2;
+
+    // What the window's border adds to its content. ResizeClient would also add a caption height the extended
+    // title bar doesn't have.
+    private SizeInt32 Frame => new(AppWindow.Size.Width - AppWindow.ClientSize.Width, AppWindow.Size.Height - AppWindow.ClientSize.Height);
+
+    private RectInt32 WorkArea => DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
+
+    // The window is as wide as the user made it, or by default wider with larger text (Settings > Accessibility >
+    // Text size). It's as tall as its content, which changes as descriptions and devices do, unless the user
+    // made it shorter. Both stay within the screen.
     private void FitToContent(bool center)
     {
-        var scale = RootGrid.XamlRoot.RasterizationScale;
-        // ResizeClient would add a caption height the extended title bar doesn't have; the outer size
-        // plus the frame's real thickness gives the exact client area.
-        var frame = new SizeInt32(AppWindow.Size.Width - AppWindow.ClientSize.Width, AppWindow.Size.Height - AppWindow.ClientSize.Height);
-        var work = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
-        var wanted = WindowWidth * (1 + (_uiSettings.TextScaleFactor - 1) / 2);
-        var width = Math.Min(wanted, (work.Width - frame.Width) / scale);
-        // Where it can't have the width it wants, the devices go in one column and the title bar keeps to its controls.
-        var narrow = width < wanted * 0.9;
-        SetTileColumns(narrow ? 1 : 2);
-        SubtitleText.Visibility = ShowIf(!narrow);
-        ProtectionLabel.Visibility = ShowIf(width >= wanted * 0.8);
-        RootGrid.Measure(new Size(width, double.PositiveInfinity));
-
-        var height = (int)Math.Ceiling(RootGrid.DesiredSize.Height * scale) + frame.Height;
-        // Shown only when needed, or the bar would flash each time the content grows ahead of the window.
-        Scroller.VerticalScrollBarVisibility = height > work.Height ? ScrollBarVisibility.Auto : ScrollBarVisibility.Hidden;
-        AppWindow.Resize(new SizeInt32((int)(width * scale) + frame.Width, Math.Min(height, work.Height)));
-        // The measuring above was without a limit; the grid has to be laid out again within the window's.
-        RootGrid.InvalidateMeasure();
+        if (_dragging) return;
+        var (scale, frame, work) = (RootGrid.XamlRoot.RasterizationScale, Frame, WorkArea);
+        var wanted = UserSize.Width > 0 ? UserSize.Width : WindowSizing.DefaultWidth * TextFactor;
+        var width = Math.Min((int)Math.Round(wanted * scale) + frame.Width, work.Width);
+        var content = LayOutFor(width);
+        var height = UserSize.Height > 0 ? (int)Math.Round(UserSize.Height * scale) + frame.Height : content;
+        height = Math.Min(Math.Min(height, content), work.Height);
+        ShowScrollBar(height < content);
+        AppWindow.Resize(new SizeInt32(width, height));
 
         var (position, size) = (AppWindow.Position, AppWindow.Size);
         if (center)
             AppWindow.Move(new PointInt32(work.X + (work.Width - size.Width) / 2, work.Y + (work.Height - size.Height) / 2));
         else if (position.Y >= work.Y && position.Y + size.Height > work.Y + work.Height)
             AppWindow.Move(new PointInt32(position.X, work.Y + work.Height - size.Height)); // grew past the bottom
+    }
+
+    // Arranges the content for a window this wide, and returns the window height that shows all of it.
+    private int LayOutFor(int windowWidth)
+    {
+        var (scale, frame) = (RootGrid.XamlRoot.RasterizationScale, Frame);
+        var width = (windowWidth - frame.Width) / scale;
+        var units = width / TextFactor;
+        SetTileColumns(WindowSizing.TileColumns(units));
+        SetNarrow(units < WindowSizing.NarrowBelow);
+        ProtectionLabel.Visibility = ShowIf(units >= WindowSizing.CompactBelow);
+
+        RootGrid.Measure(new Size(width, double.PositiveInfinity));
+        var height = (int)Math.Ceiling(RootGrid.DesiredSize.Height * scale) + frame.Height;
+        // That was without a limit; the grid has to be laid out again within the window's.
+        RootGrid.InvalidateMeasure();
+        return height;
+    }
+
+    // Shown only when needed, or the bar would flash each time the content grows ahead of the window.
+    private void ShowScrollBar(bool show) =>
+        Scroller.VerticalScrollBarVisibility = show ? ScrollBarVisibility.Auto : ScrollBarVisibility.Hidden;
+
+    private void SetNarrow(bool narrow)
+    {
+        if (_narrow == narrow) return;
+        _narrow = narrow;
+        SubtitleText.Visibility = ShowIf(!narrow);
+        // Controls with text in them go under the row's own text.
+        foreach (var (row, control) in _wideControls)
+        {
+            var (text, buttons) = ((StackPanel)row.Title.Parent, (StackPanel)row.Content.Children[^1]);
+            ((StackPanel)control.Parent).Children.Remove(control);
+            if (narrow) text.Children.Add(control);
+            else buttons.Children.Insert(0, control);
+            // A link's text is inset from its edge, and has to line up with the text above it.
+            control.Margin = narrow ? new Thickness(control is HyperlinkButton ? -12 : 0, 6, 0, 0) : new Thickness(0);
+        }
+    }
+
+    internal void OnDragStarted() => _dragging = true;
+
+    internal void OnDragging(int edge, ref WindowRect rect)
+    {
+        _resized = true;
+        var (scale, frame, work) = (RootGrid.XamlRoot.RasterizationScale, Frame, WorkArea);
+        int Pixels(double units) => (int)Math.Round(units * TextFactor * scale) + frame.Width;
+        var content = 0;
+        (rect.Left, rect.Top, rect.Right, rect.Bottom) = WindowSizing.Drag((rect.Left, rect.Top, rect.Right, rect.Bottom), edge,
+            Math.Min(Pixels(WindowSizing.MinWidth), work.Width), Math.Min(Pixels(WindowSizing.MaxWidth), work.Width),
+            (int)(WindowSizing.MinHeight * scale), fitted: UserSize.Height == 0,
+            width => Math.Min(content = LayOutFor(width), work.Height));
+        ShowScrollBar(rect.Bottom - rect.Top < content);
+    }
+
+    internal void OnDragEnded()
+    {
+        _dragging = false;
+        if (_resized)
+        {
+            _resized = false;
+            var (scale, client) = (RootGrid.XamlRoot.RasterizationScale, AppWindow.ClientSize);
+            var fits = AppWindow.Size.Height >= Math.Min(LayOutFor(AppWindow.Size.Width), WorkArea.Height);
+            var width = client.Width / scale;
+            // Near enough to its own size, the window goes back to it, and to following the text size and content.
+            var usual = Math.Abs(width - WindowSizing.DefaultWidth * TextFactor) < 8;
+            UserSize = (usual ? 0 : (int)Math.Round(width), fits ? 0 : (int)Math.Round(client.Height / scale));
+            Resized?.Invoke(this, UserSize);
+        }
+        FitToContent(center: false);
     }
 
     // A radio: its switch, a pause/resume button beside it, and a badge on the icon for its status.
@@ -324,7 +397,9 @@ public sealed partial class SettingsWindow : Window
         var badge = new Image { Width = 14, Height = 14, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, -6, -6) };
         AutomationProperties.SetAccessibilityView(badge, AccessibilityView.Raw); // the row says the same in words
 
-        var row = new RadioRow(AddRow(ProtectionRows, glyph, badge, privacy, pause, toggle), toggle, pause, privacy, badge);
+        var content = AddRow(ProtectionRows, glyph, badge, privacy, pause, toggle);
+        var row = new RadioRow(content, toggle, pause, privacy, badge);
+        _wideControls.Add((content, privacy));
 
         Wire(toggle, on => RadioToggled?.Invoke(this, (radio, on)));
 

@@ -129,10 +129,9 @@
             </TitleBar.RightHeader>
         </TitleBar>
 
-        <!-- Scrolls only on a screen too short for all of it. -->
+        <!-- Scrolls only when the window, or the screen, is too short for all of it. -->
         <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Hidden">
             <StackPanel Padding="20,4,20,20">
-                <TextBlock x:Name="ProtectionHeader" Style="{StaticResource SectionHeader}" />
                 <Border Style="{StaticResource Section}" Margin="0,0,0,24">
                     <StackPanel x:Name="ProtectionRows" />
                 </Border>
